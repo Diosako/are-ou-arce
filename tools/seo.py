@@ -21,6 +21,9 @@ PAGES = {
     "combien-facturer-freelance/": ("Combien facturer en freelance", "La méthode en 4 étapes", "guide"),
     "jours-factures-freelance/": ("Jours facturés par an", "Combien de jours facturables réellement", "guide"),
     "versement-liberatoire-micro-entreprise/": ("Versement libératoire", "Faut-il choisir cette option ?", "guide"),
+    "tjm/": ("Net selon le TJM", "Le revenu mensuel de 150 € à 800 € par jour", "guide"),
+    "tjm-ht-ou-ttc/": ("TJM HT ou TTC", "Ce qu'il faut annoncer et facturer", "guide"),
+    "micro-bnc/": ("Micro-BNC 2026", "Le net et l'impôt en activité libérale", "guide"),
 }
 
 APPS = {
@@ -30,8 +33,8 @@ APPS = {
 }
 
 
-MAJ = "2026-11-26"
-MAJ_TXT = "26 novembre 2026"
+MAJ = "2026-12-06"
+MAJ_TXT = "6 décembre 2026"
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
@@ -45,7 +48,8 @@ ANSWERS = {
          "<tr><td>Libéral (BNC)</td><td>28 %</td><td>720 €</td></tr><tr><td>Services (BIC)</td><td>23 %</td><td>770 €</td></tr><tr><td>Vente</td><td>13,4 %</td><td>866 €</td></tr></tbody></table>"),
     "tarif-journalier-freelance/": ("Comment calculer son tarif journalier (TJM) en freelance ?",
          "<p><strong>TJM = (revenu net mensuel visé + frais mensuels) × 12 ÷ (1 − taux de prélèvement) ÷ nombre de jours facturés par an.</strong> "
-         "Exemple : pour toucher 2 000 € net par mois en prestation de services (23 % de prélèvements avec versement libératoire) sur 180 jours facturés, il faut 31 169 € de chiffre d'affaires, soit <strong>environ 173 € par jour</strong>.</p>"),
+         "Exemple : pour toucher 2 000 € net par mois en prestation de services (23 % de prélèvements avec versement libératoire) sur 180 jours facturés, il faut 31 169 € de chiffre d'affaires, soit <strong>environ 173 € par jour</strong>.</p>"
+         "<p>Vous connaissez déjà votre tarif ? Les tableaux <a href=\"../tjm/\">net mensuel selon le TJM</a> donnent le résultat de 150 € à 800 € par jour.</p>"),
     "taux-horaire-freelance/": ("Comment calculer son taux horaire en freelance ?",
          "<p>Calculez d'abord votre tarif journalier, puis divisez-le par le nombre d'heures facturées dans une journée (souvent 7). "
          "Exemple : 2 000 € net visés par mois en prestation de services, 180 jours facturés par an, donnent un TJM d'environ 173 €, soit <strong>un taux horaire d'environ 25 €</strong>.</p>"),
@@ -90,8 +94,9 @@ def rel(depth, slug):
 def crumbs(slug, title):
     """Liste (nom, slug) du fil d'Ariane pour une page."""
     items = [("Accueil", "")]
-    if slug.startswith("net/") and slug != "net/":
-        items.append((PAGES["net/"][0], "net/"))
+    for hub in ("net/", "tjm/"):
+        if slug.startswith(hub) and slug != hub:
+            items.append((PAGES[hub][0], hub))
     if slug:
         items.append((PAGES.get(slug, (title,))[0], slug))
     return items
@@ -118,6 +123,7 @@ def process(path):
            f'<a href="{rel(depth, "revenu-net-micro-entrepreneur/")}">Revenu net</a>'
            f'<a href="{rel(depth, "tarif-journalier-freelance/")}">TJM</a>'
            f'<a href="{rel(depth, "net/")}">Tableaux</a>'
+           f'<a href="{rel(depth, "tjm/")}">Net par TJM</a>'
            f'<a href="{rel(depth, "")}">ARE / ARCE</a></nav>')
     html = put(html, "nav", nav, '<div class="wrap">', before=False)
 

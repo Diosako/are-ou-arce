@@ -18,3 +18,6 @@ Chiffres clés 2026 utilisés par le site (cotisations sociales sur le chiffre d
 - [Combien facturer en freelance](https://combien-net.fr/combien-facturer-freelance/)
 - [Jours facturés par an](https://combien-net.fr/jours-factures-freelance/)
 - [Versement libératoire](https://combien-net.fr/versement-liberatoire-micro-entreprise/)
+- [Net mensuel selon le TJM](https://combien-net.fr/tjm/): revenu net d'un freelance de 150 € à 800 € par jour, à 3, 4 ou 5 jours facturés par semaine
+- [TJM HT ou TTC](https://combien-net.fr/tjm-ht-ou-ttc/)
+- [Micro-BNC 2026](https://combien-net.fr/micro-bnc/): net, abattement de 34 % et impôt en activité libérale
