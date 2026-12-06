@@ -24,12 +24,14 @@ PAGES = {
     "tjm/": ("Net selon le TJM", "Le revenu mensuel de 150 € à 800 € par jour", "guide"),
     "tjm-ht-ou-ttc/": ("TJM HT ou TTC", "Ce qu'il faut annoncer et facturer", "guide"),
     "micro-bnc/": ("Micro-BNC 2026", "Le net et l'impôt en activité libérale", "guide"),
+    "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
 }
 
 APPS = {
     "": "Simulateur ARE ou ARCE 2026",
     "revenu-net-micro-entrepreneur/": "Simulateur de revenu net micro-entrepreneur 2026",
     "tarif-journalier-freelance/": "Calculateur de tarif journalier freelance 2026",
+    "salaire-brut-net/": "Simulateur salaire brut en net 2026",
 }
 
 
@@ -67,6 +69,9 @@ ANSWERS = {
     "versement-liberatoire-micro-entreprise/": ("Le versement libératoire est-il intéressant ?",
          "<p>En général, <strong>oui si votre foyer est imposable</strong> (tranche à 11 % ou plus) : le versement libératoire coûte 1 % du chiffre d'affaires en vente, 1,7 % en services et 2,2 % en libéral, moins que l'impôt au barème dans la plupart des cas. "
          "<strong>Non si vous êtes non imposable</strong> : vous paieriez un impôt que vous ne devriez pas. L'option est réservée aux foyers sous un plafond de revenu fiscal de référence.</p>"),
+    "salaire-brut-net/": ("Comment calculer son salaire net à partir du brut ?",
+         "<p>Retirez environ <strong>22 % du brut pour un salarié non-cadre</strong>, <strong>25 % pour un cadre</strong> et 15 à 17 % pour un fonctionnaire. "
+         "Exemple : <strong>2 500 € brut donnent environ 1 950 € net</strong> avant impôt pour un non-cadre, et 1 875 € pour un cadre. Le prélèvement à la source est ensuite retiré du net.</p>"),
     "net/": ("Combien reste-t-il net selon le chiffre d'affaires ?",
          "<p>Pour <strong>1 000 € de chiffre d'affaires mensuel</strong>, un micro-entrepreneur garde environ <strong>720 € en activité libérale</strong>, <strong>770 € en prestation de services</strong> et <strong>866 € en vente de marchandises</strong>, après cotisations, formation et versement libératoire (barèmes 2026). Les tableaux ci-dessous donnent le résultat de 500 € à 7 000 € par mois.</p>"),
 }
@@ -122,6 +127,7 @@ def process(path):
     nav = (f'<nav class="topnav" aria-label="Navigation principale"><a class="brand" href="{rel(depth, "")}">combien-net.fr</a>'
            f'<a href="{rel(depth, "revenu-net-micro-entrepreneur/")}">Revenu net</a>'
            f'<a href="{rel(depth, "tarif-journalier-freelance/")}">TJM</a>'
+           f'<a href="{rel(depth, "salaire-brut-net/")}">Brut / net salarié</a>'
            f'<a href="{rel(depth, "net/")}">Tableaux</a>'
            f'<a href="{rel(depth, "tjm/")}">Net par TJM</a>'
            f'<a href="{rel(depth, "")}">ARE / ARCE</a></nav>')

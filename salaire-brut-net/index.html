@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salaire brut en net 2026 : simulateur gratuit (cadre, non-cadre, fonction publique)</title>
+<meta name="description" content="Convertissez votre salaire brut en net (et le net en brut) en 2026 : non-cadre, cadre, fonction publique, avec le prélèvement à la source. Et combien facturer en freelance pour toucher le même net.">
+<link rel="canonical" href="https://combien-net.fr/salaire-brut-net/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "Salaire brut en net", "item": "https://combien-net.fr/salaire-brut-net/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur salaire brut en net 2026", "url": "https://combien-net.fr/salaire-brut-net/", "description": "Convertissez votre salaire brut en net (et le net en brut) en 2026 : non-cadre, cadre, fonction publique, avec le prélèvement à la source. Et combien facturer en freelance pour toucher le même net.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Salaire brut en net 2026 : simulateur gratuit (cadre, non-cadre, fonction publique)", "url": "https://combien-net.fr/salaire-brut-net/", "inLanguage": "fr-FR", "description": "Convertissez votre salaire brut en net (et le net en brut) en 2026 : non-cadre, cadre, fonction publique, avec le prélèvement à la source. Et combien facturer en freelance pour toucher le même net.", "dateModified": "2026-12-06", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-net.fr</a><a href="../revenu-net-micro-entrepreneur/">Revenu net</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../salaire-brut-net/">Brut / net salarié</a><a href="../net/">Tableaux</a><a href="../tjm/">Net par TJM</a><a href="../">ARE / ARCE</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Salaire brut en net</span></nav><!--/seo:crumbs-->
+<header>
+  <span class="tag">Simulateur gratuit · 2026</span>
+  <h1>Salaire brut en net : combien vous touchez vraiment ?</h1>
+  <p class="lead">Entrez votre salaire brut ou votre salaire net. Le simulateur fait la conversion selon votre statut, retire le prélèvement à la source et vous montre combien il faudrait facturer en freelance pour gagner pareil.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-06">6 décembre 2026</time> · barèmes Urssaf 2026</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Votre salaire</h2>
+    <div class="field">
+      <label for="brut">Salaire brut mensuel (€)</label>
+      <input type="number" id="brut" min="0" step="50" value="2500" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="netIn">ou salaire net mensuel avant impôt (€)</label>
+      <input type="number" id="netIn" min="0" step="50" inputmode="decimal">
+      <span class="hint">Remplissez l'un ou l'autre : l'autre champ se met à jour.</span>
+    </div>
+    <div class="field">
+      <label for="statut">Statut</label>
+      <select id="statut">
+        <option value="0.22">Salarié non-cadre du privé : environ 22 %</option>
+        <option value="0.25">Cadre du privé : environ 25 %</option>
+        <option value="0.16">Fonctionnaire : environ 15 à 17 %</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="pas">Taux du prélèvement à la source (%)</label>
+      <input type="number" id="pas" min="0" max="60" step="0.1" value="0" inputmode="decimal">
+      <span class="hint">Il figure sur votre fiche de paie ou dans votre espace impots.gouv.fr. Laissez 0 si vous n'êtes pas imposable.</span>
+    </div>
+    <div class="field">
+      <label for="mois">Nombre de salaires par an</label>
+      <select id="mois">
+        <option value="12">12 mois</option>
+        <option value="13">13 mois</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Net versé par mois</h3>
+        <div class="big" id="verse">–</div>
+        <ul><li id="verseAn"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Net avant impôt</h3>
+        <div class="big" id="net">–</div>
+        <ul><li id="taux"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Salaire brut</span><span id="rBrut"></span></div>
+      <div class="row"><span>Cotisations salariales</span><span id="rCotis"></span></div>
+      <div class="row"><span>Net avant impôt</span><span id="rNet"></span></div>
+      <div class="row"><span>Prélèvement à la source</span><span id="rPas"></span></div>
+      <div class="row total"><span>Net versé sur votre compte</span><span id="rVerse"></span></div>
+    </div>
+    <div class="verdict" id="freelance"></div>
+    <p class="note">Estimation indicative fondée sur des taux moyens. Le montant exact dépend de votre convention collective, de votre mutuelle et de votre prévoyance : seule votre fiche de paie fait foi.</p>
+  </div>
+</div>
+
+<!--seo:answer--><section class="answer" aria-label="Réponse courte">
+  <h2>Comment calculer son salaire net à partir du brut ?</h2>
+  <p>Retirez environ <strong>22 % du brut pour un salarié non-cadre</strong>, <strong>25 % pour un cadre</strong> et 15 à 17 % pour un fonctionnaire. Exemple : <strong>2 500 € brut donnent environ 1 950 € net</strong> avant impôt pour un non-cadre, et 1 875 € pour un cadre. Le prélèvement à la source est ensuite retiré du net.</p>
+</section><!--/seo:answer-->
+<section>
+  <h2>Comment passer du brut au net en 2026 ?</h2>
+  <p>Le salaire net avant impôt correspond au brut moins les cotisations salariales : retraite, assurance maladie, CSG et CRDS, et assurance chômage dans le privé. En moyenne, elles représentent <strong>environ 22 % du brut pour un salarié non-cadre</strong> et <strong>environ 25 % pour un cadre</strong>, qui cotise davantage pour la retraite complémentaire et la prévoyance. Dans la fonction publique, le taux est plus faible, autour de 15 à 17 %, car il n'y a pas de cotisation chômage.</p>
+  <p>Le prélèvement à la source est ensuite retiré du net avant impôt. Son taux dépend des revenus de votre foyer : c'est lui qui fait la différence entre le « net avant impôt » et le « net versé » de votre fiche de paie.</p>
+</section>
+
+<section>
+  <h2>Exemples de salaires brut en net</h2>
+  <div class="rows" id="exemples"></div>
+</section>
+
+<section>
+  <h2>Et si vous passiez freelance ?</h2>
+  <p>Un salaire et un chiffre d'affaires ne se comparent pas directement. En micro-entreprise, les cotisations et l'impôt sont pris sur ce que vous encaissez, et vous n'avez ni congés payés ni chômage. Le simulateur ci-dessus indique le chiffre d'affaires mensuel à facturer en prestation de services pour retrouver le même net avant impôt, avec le versement libératoire. Pour aller plus loin, utilisez le <a href="../revenu-net-micro-entrepreneur/">simulateur de revenu net micro-entrepreneur</a> ou le <a href="../tarif-journalier-freelance/">calculateur de tarif journalier</a>.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Quel est le net pour 2 000 € brut en 2026 ?</summary><p>Environ 1 560 € net avant impôt pour un salarié non-cadre (22 % de cotisations), et environ 1 500 € pour un cadre (25 %).</p></details>
+  <details><summary>Pourquoi un cadre touche-t-il moins de net pour le même brut ?</summary><p>Parce qu'il cotise davantage, surtout pour la retraite complémentaire et la prévoyance cadre. En contrepartie, ces cotisations ouvrent des droits supplémentaires.</p></details>
+  <details><summary>Quelle différence entre net avant impôt et net versé ?</summary><p>Le net avant impôt est ce qui reste après les cotisations sociales. Le net versé est ce qui arrive sur votre compte, une fois le prélèvement à la source retiré.</p></details>
+</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quel est le net pour 2 000 € brut en 2026 ?","acceptedAnswer":{"@type":"Answer","text":"Environ 1 560 € net avant impôt pour un salarié non-cadre (22 % de cotisations), et environ 1 500 € pour un cadre (25 %)."}},
+{"@type":"Question","name":"Pourquoi un cadre touche-t-il moins de net pour le même brut ?","acceptedAnswer":{"@type":"Answer","text":"Parce qu'il cotise davantage, surtout pour la retraite complémentaire et la prévoyance cadre."}},
+{"@type":"Question","name":"Quelle différence entre net avant impôt et net versé ?","acceptedAnswer":{"@type":"Answer","text":"Le net avant impôt est ce qui reste après les cotisations sociales. Le net versé est ce qui arrive sur votre compte, une fois le prélèvement à la source retiré."}}]}</script>
+
+<div class="cta">
+  <h2>Vous pensez à vous lancer en freelance ?</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="more">
+    <a href="../"><strong>ARE ou ARCE</strong><span>Capital ARCE ou maintien de l'ARE à la création</span></a>
+    <a href="../revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
+    <a href="../tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour à facturer pour votre revenu visé</span></a>
+    <a href="../net/"><strong>Net selon le chiffre d'affaires</strong><span>Tableaux de 500 € à 7 000 € par mois</span></a>
+    <a href="../brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
+    <a href="../taux-horaire-freelance/"><strong>Taux horaire freelance</strong><span>Calculer son prix de l'heure</span></a>
+    <a href="../combien-facturer-freelance/"><strong>Combien facturer en freelance</strong><span>La méthode en 4 étapes</span></a>
+    <a href="../jours-factures-freelance/"><strong>Jours facturés par an</strong><span>Combien de jours facturables réellement</span></a>
+    <a href="../versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
+    <a href="../tjm/"><strong>Net selon le TJM</strong><span>Le revenu mensuel de 150 € à 800 € par jour</span></a>
+    <a href="../tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer et facturer</span></a>
+    <a href="../micro-bnc/"><strong>Micro-BNC 2026</strong><span>Le net et l'impôt en activité libérale</span></a>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : <a href="https://www.urssaf.fr/" target="_blank" rel="noopener">Urssaf</a>, <a href="https://www.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public</a>. Taux moyens 2026.</span>
+  <span>Cet outil ne remplace pas votre fiche de paie. Aucune donnée saisie ne quitte votre navigateur.</span>
+</footer>
+</div>
+
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+var last='brut';
+function render(){
+  var t=parseFloat($('statut').value), pas=Math.min(val('pas'),60)/100, mois=parseInt($('mois').value,10);
+  var brut=last==='net'?val('netIn')/(1-t):val('brut');
+  var net=brut*(1-t);
+  if(last==='net') $('brut').value=Math.round(brut); else $('netIn').value=brut?Math.round(net):'';
+  var impot=net*pas, verse=net-impot;
+  $('verse').textContent=eur.format(verse);
+  $('verseAn').textContent=eur.format(verse*mois)+' par an sur '+mois+' mois';
+  $('net').textContent=eur.format(net);
+  $('taux').textContent='Cotisations : '+Math.round(t*100)+' % du brut';
+  $('rBrut').textContent=eur.format(brut);
+  $('rCotis').textContent='− '+eur.format(brut*t);
+  $('rNet').textContent=eur.format(net);
+  $('rPas').textContent='− '+eur.format(impot);
+  $('rVerse').textContent=eur.format(verse);
+  // services BIC avec versement libératoire : 21,2 % + 0,1 % + 1,7 % = 23 % ; même net annuel lissé sur 12 mois
+  var ca=net*mois/12/0.77;
+  $('freelance').className='verdict';
+  $('freelance').innerHTML='En freelance (prestation de services, micro-entreprise), il faudrait facturer environ <strong>'+eur.format(ca)+' par mois</strong> pour toucher le même net avant impôt, sans congés payés ni chômage. <a href="../revenu-net-micro-entrepreneur/">Vérifier avec le simulateur micro-entrepreneur</a>.';
+}
+$('brut').addEventListener('input',function(){last='brut';render()});
+$('netIn').addEventListener('input',function(){last='net';render()});
+['statut','pas','mois'].forEach(function(id){$(id).addEventListener('input',render)});
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+var ex=[1800,2000,2500,3000,3500,4000];
+$('exemples').innerHTML=ex.map(function(b){return '<div class="row"><span>'+eur.format(b)+' brut</span><span>'+eur.format(b*0.78)+' non-cadre · '+eur.format(b*0.75)+' cadre</span></div>'}).join('');
+render();
+</script>
+</body>
+</html>
