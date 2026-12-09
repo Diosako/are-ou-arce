@@ -60,8 +60,8 @@ def page(tjm):
     alerte = (f" Attention : à ce rythme, vous dépassez le plafond de la micro-entreprise ({eur(s['plafond'])} par an)."
               if tjm * 180 > s["plafond"] else "")
     title = f"TJM {tjm} € : combien net par mois en freelance ? (2026)"
-    desc = (f"Un TJM de {tjm} € sur 180 jours facturés donne environ {eur(r4['net'])} net par mois en micro-entreprise (prestation de services, 2026). "
-            f"Calcul par rythme de travail, libéral et services, TVA et plafond.")
+    desc = (f"Un TJM de {tjm} € sur 180 jours facturés donne environ {eur(r4['net'])} net par mois en micro-entreprise (services, 2026). "
+            f"Détail selon le rythme et l'activité.")
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}tjm/{tjm}-euros/", rel="../../")
 
     rows = []
@@ -158,7 +158,7 @@ def page(tjm):
 
 def hub():
     s = ACTS["prestation-de-services"]
-    title = "TJM freelance : combien net par mois selon votre tarif journalier (2026)"
+    title = "TJM freelance : combien net par mois selon votre tarif (2026)"
     desc = "Tableau 2026 du revenu net mensuel d'un freelance en micro-entreprise selon son TJM, de 150 € à 800 € par jour, à 3, 4 ou 5 jours facturés par semaine."
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}tjm/", rel="../")
     rows = "\n".join(

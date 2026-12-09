@@ -114,9 +114,10 @@ def page(ca, key):
     r_acre = calc(ca, a, acre=0.75)
     taux = (r["cotis"] + r["cfp"] + r["impot"]) / ca
     an = ca * 12
-    title = f"{eur(ca)} de chiffre d'affaires en {a['nom']} : combien net en 2026 ?"
-    desc = (f"Micro-entrepreneur en {a['nom']} : sur {eur(ca)} de chiffre d'affaires par mois, il reste environ "
-            f"{eur(r['net'])} après cotisations, formation et versement libératoire (barèmes 2026).")
+    court = {"activité libérale": "libéral", "prestation de services": "services", "vente de marchandises": "vente"}.get(a['nom'], a['nom'])
+    title = f"{eur(ca)} de CA en {court} : combien net en 2026 ?"
+    desc = (f"Micro-entrepreneur en {court} : sur {eur(ca)} de chiffre d'affaires par mois, il reste environ "
+            f"{eur(r['net'])} net après cotisations et impôt (2026).")
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}net/{slug(ca, key)}/", rel="../../")
     h += f"""
 <header>
@@ -254,7 +255,7 @@ def autres(ca, key):
 
 
 def hub():
-    title = "Micro-entrepreneur : combien net selon votre chiffre d'affaires (2026)"
+    title = "Micro-entrepreneur : combien net selon votre CA (2026)"
     desc = "Tableaux 2026 du revenu net d'un micro-entrepreneur selon le chiffre d'affaires mensuel, en activité libérale, prestation de services et vente."
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}net/", rel="../")
     h += """
