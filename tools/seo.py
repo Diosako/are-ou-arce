@@ -119,6 +119,16 @@ def process(path):
     h1 = re.sub("<[^>]+>", "", h1.group(1)) if h1 else title
     h1 = h1.split(" : ")[0]  # libellé court pour le fil d'Ariane
 
+    # 0a. Balises Open Graph / Twitter (aperçu des liens partagés)
+    dm = re.search(r'<meta name="description" content="([^"]*)"', html)
+    ogt = re.sub(r"\s+", " ", title).strip().replace('"', "&quot;")
+    ogd = dm.group(1) if dm else ""
+    og = (f'<meta property="og:type" content="website"><meta property="og:site_name" content="combien-net.fr">'
+          f'<meta property="og:locale" content="fr_FR"><meta property="og:title" content="{ogt}">'
+          f'<meta property="og:description" content="{ogd}"><meta property="og:url" content="{BASE + slug}">'
+          f'<meta name="twitter:card" content="summary">')
+    html = put(html, "og", og, "</head>")
+
     # 0. Pages avec CSS en ligne (accueil) : ajouter les styles de navigation
     if "assets/style.css" not in html:
         html = put(html, "css", "<style>" + CSS.replace("/*seo*/", "").replace("/*/seo*/", "") + "</style>", "</head>")
