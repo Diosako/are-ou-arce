@@ -161,7 +161,7 @@ def page(ca, key):
   <h2>Autres simulateurs</h2>
   <div class="more">
     <a href="../../tarif-journalier-freelance/"><strong>Tarif journalier freelance</strong><span>Le prix par jour à facturer pour atteindre le revenu que vous visez.</span></a>
-    <a href="../../"><strong>ARE ou ARCE</strong><span>Capital ou maintien mensuel de vos allocations chômage.</span></a>
+    <a href="../../are-ou-arce/"><strong>ARE ou ARCE</strong><span>Capital ou maintien mensuel de vos allocations chômage.</span></a>
   </div>
 </section>
 """

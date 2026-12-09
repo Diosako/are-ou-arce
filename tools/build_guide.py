@@ -30,7 +30,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div class="more">
     <a href="../tarif-journalier-freelance/"><strong>Tarif journalier freelance</strong><span>Le TJM et le taux horaire à facturer pour atteindre votre revenu net.</span></a>
     <a href="../revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il vous reste après cotisations, impôt et frais.</span></a>
-    <a href="../"><strong>ARE ou ARCE</strong><span>Capital ou maintien mensuel de vos allocations chômage.</span></a>
+    <a href="../are-ou-arce/"><strong>ARE ou ARCE</strong><span>Capital ou maintien mensuel de vos allocations chômage.</span></a>
   </div>
 </section>
 

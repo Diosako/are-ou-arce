@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Pages principales : slug -> (nom court, description courte, type)
 PAGES = {
-    "": ("ARE ou ARCE", "Capital ARCE ou maintien de l'ARE à la création", "outil"),
+    "are-ou-arce/": ("ARE ou ARCE", "Capital ARCE ou maintien de l'ARE à la création", "outil"),
     "revenu-net-micro-entrepreneur/": ("Revenu net micro-entrepreneur", "Ce qu'il reste après cotisations et impôt", "outil"),
     "tarif-journalier-freelance/": ("Tarif journalier (TJM)", "Le prix par jour à facturer pour votre revenu visé", "outil"),
     "net/": ("Net selon le chiffre d'affaires", "Tableaux de 500 € à 7 000 € par mois", "guide"),
@@ -28,7 +28,7 @@ PAGES = {
 }
 
 APPS = {
-    "": "Simulateur ARE ou ARCE 2026",
+    "are-ou-arce/": "Simulateur ARE ou ARCE 2026",
     "revenu-net-micro-entrepreneur/": "Simulateur de revenu net micro-entrepreneur 2026",
     "tarif-journalier-freelance/": "Calculateur de tarif journalier freelance 2026",
     "salaire-brut-net/": "Simulateur salaire brut en net 2026",
@@ -40,7 +40,7 @@ MAJ_TXT = "6 décembre 2026"
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
-    "": ("ARE ou ARCE : laquelle choisir ?",
+    "are-ou-arce/": ("ARE ou ARCE : laquelle choisir ?",
          "<p><strong>L'ARCE</strong> vous verse en capital 60 % de vos droits au chômage restants (moins 3 % de participation aux retraites complémentaires), en deux fois : à la création puis six mois plus tard. "
          "<strong>Le maintien de l'ARE</strong> continue de vous verser votre allocation chaque mois, réduite de 70 % de votre revenu (chiffre d'affaires après abattement). "
          "L'ARCE convient si vous avez besoin d'argent pour lancer l'activité ou si vous visez vite un bon chiffre d'affaires ; le maintien de l'ARE protège mieux si vos revenus démarrent lentement.</p>"),
@@ -140,7 +140,7 @@ def process(path):
            f'<a href="{rel(depth, "salaire-brut-net/")}">Brut / net salarié</a>'
            f'<a href="{rel(depth, "net/")}">Tableaux</a>'
            f'<a href="{rel(depth, "tjm/")}">Net par TJM</a>'
-           f'<a href="{rel(depth, "")}">ARE / ARCE</a></nav>')
+           f'<a href="{rel(depth, "are-ou-arce/")}">ARE / ARCE</a></nav>')
     html = put(html, "nav", nav, '<div class="wrap">', before=False)
 
     # 2. Fil d'Ariane visible + JSON-LD (sauf accueil)

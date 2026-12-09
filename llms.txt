@@ -6,7 +6,9 @@ Chiffres clés 2026 utilisés par le site (cotisations sociales sur le chiffre d
 
 ## Simulateurs
 
-- [ARE ou ARCE](https://combien-net.fr/): comparer le capital ARCE et le maintien mensuel de l'ARE à la création d'une micro-entreprise
+- [Accueil : calcul express du net](https://combien-net.fr/): salaire brut ou chiffre d'affaires micro-entrepreneur en net, en un clic
+
+- [ARE ou ARCE](https://combien-net.fr/are-ou-arce/): comparer le capital ARCE et le maintien mensuel de l'ARE à la création d'une micro-entreprise
 - [Revenu net micro-entrepreneur](https://combien-net.fr/revenu-net-micro-entrepreneur/): ce qu'il reste après cotisations, formation, impôt et frais
 - [Tarif journalier freelance](https://combien-net.fr/tarif-journalier-freelance/): le TJM à facturer pour atteindre un revenu net visé
 - [Salaire brut en net](https://combien-net.fr/salaire-brut-net/): conversion brut/net 2026 (non-cadre 22 %, cadre 25 %, fonction publique 15 à 17 %), prélèvement à la source, équivalent en chiffre d'affaires freelance
