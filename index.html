@@ -11,54 +11,98 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.hero{position:relative;display:grid;gap:22px;padding:34px 26px;border-radius:26px;overflow:hidden;
-  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--arce) 22%,transparent),transparent 60%),
-             radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 60%),var(--surface);
-  border:1px solid var(--line)}
-.hero h1{font-size:clamp(34px,7vw,58px)}
-.hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--arce) 35%,transparent) 62%)}
-.hero p.lead{margin:0;font-size:18px;color:var(--muted);max-width:52ch}
-.calc{display:grid;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
-.chips legend{font-weight:600;margin-bottom:8px}
-.chips label{cursor:pointer}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;transition:.15s}
-.chips input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.chips input:focus-visible+span{outline:3px solid var(--arce);outline-offset:2px}
-.amount{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.amount label{font-weight:600;width:100%}
-.amount input{font:600 28px var(--font-display);width:min(100%,240px);padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
-.amount input:focus{outline:none;border-color:var(--accent)}
-.amount small{color:var(--muted)}
-.result{display:grid;gap:10px;background:var(--surface);border-radius:16px;padding:18px;border:1px solid var(--line)}
-.result .big{font:800 clamp(40px,9vw,64px)/1 var(--font-display);color:var(--good);font-variant-numeric:tabular-nums}
-.result .big small{font-size:.4em;color:var(--muted);font-weight:600}
-.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
-.bar i{display:block;background:var(--good);transition:width .4s ease}
-.bar b{display:block;flex:1;background:var(--arce);opacity:.75}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+/* Accueil — mobile d'abord */
+.home .wrap{gap:36px;padding-top:18px}
+.home .topnav{gap:10px 16px}
+@media (max-width:719px){
+  .home .topnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px;
+    -webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .home .topnav::-webkit-scrollbar{display:none}
+  .home .topnav a{white-space:nowrap;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+  .home .topnav .brand{border:0;background:none;padding:8px 4px 8px 0}
+}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.hero-txt{display:grid;gap:14px;min-width:0}
+.hero .tag{margin:0;display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:6px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);font-size:12px}
+.hero .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero h1{font-size:clamp(34px,9.5vw,60px);letter-spacing:-.02em;line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--arce) 70%,transparent);
+  text-decoration-thickness:.12em;text-underline-offset:.12em}
+.hero p.lead{font-size:17px;line-height:1.5}
+.hero .maj{margin:0}
+.calc{min-width:0;display:grid;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 18px;
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+.who{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
+.who legend{font-weight:600;margin-bottom:10px;padding:0}
+.grp{display:grid;gap:6px}
+.grp small{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.seg label{cursor:pointer;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:grid;place-items:center;min-height:44px;padding:0 6px;border-radius:10px;font-size:15px;font-weight:500;color:var(--muted);text-align:center;transition:background .15s,color .15s}
+.seg input:checked+span{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--arce);outline-offset:1px}
+.amount{display:grid;gap:8px}
+.amount label{font-weight:600;font-size:16px}
+.money{position:relative}
+.money input{width:100%;font:700 30px/1 var(--font-display);padding:14px 96px 14px 16px;border-radius:14px;border:2px solid var(--line);
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.money input:focus{outline:none;border-color:var(--accent)}
+.money span{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.result{display:grid;gap:12px;padding-top:18px;border-top:1px dashed var(--line)}
+.result .lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.result .big{font:800 clamp(44px,13vw,68px)/1 var(--font-display);color:var(--good);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.result .big small{font-size:.32em;color:var(--muted);font-weight:600;letter-spacing:0}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);gap:3px}
+.bar i{display:block;background:var(--good);border-radius:99px;transition:width .4s ease}
+.bar b{display:block;flex:1;background:var(--arce);border-radius:99px;opacity:.85}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--good)}
 .legend span+span::before{background:var(--arce)}
-.result a.more{font-weight:600;color:var(--accent);white-space:nowrap;justify-self:start}
-.hero .maj{grid-column:1/-1;margin:0}
+.result .note{margin:0}
+a.go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;background:var(--accent);
+  color:var(--accent-ink);font-weight:600;text-decoration:none;text-align:center;transition:transform .15s,filter .15s}
+a.go:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.trust{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.trust div{display:grid;gap:2px;padding:14px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.trust b{font:800 22px/1.1 var(--font-display);color:var(--ink)}
+.trust span{font-size:12.5px;line-height:1.3;color:var(--muted)}
 .profiles{display:grid;gap:18px}
-.profiles>h2{margin:0}
-.cols{display:grid;gap:16px}
-@media (min-width:820px){.cols{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:44px 38px}}
-.col{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
-.col h3{margin:0;font-family:var(--font-display);font-size:21px;display:flex;align-items:center;gap:10px}
-.col h3 .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent)}
-.col a{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid transparent;transition:.15s}
-.col a:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,transparent);transform:translateX(3px)}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.col h3{margin:0;padding:16px 18px 10px;font-family:var(--font-display);font-size:20px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.col h3 span{display:flex;align-items:center;gap:10px}.col h3 span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.col h3 small{font:500 13px var(--font-body);color:var(--muted)}
+.col a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:12px 18px;min-height:56px;
+  text-decoration:none;color:var(--ink);border-top:1px solid var(--line);transition:background .15s}
+.col a::after{content:"→";grid-row:1/3;grid-column:2;color:var(--c);font-weight:700;transition:transform .15s}
+.col a:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.col a:hover::after{transform:translateX(3px)}
 .col a strong{font-weight:600}
 .col a span{font-size:14px;color:var(--muted)}
-.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--muted)}
-.trust span::before{content:"✓ ";color:var(--good);font-weight:700}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.faq details+details{margin-top:10px}
-.faq summary{cursor:pointer;font-weight:600}
-.faq p{margin:10px 0 0;color:var(--muted)}
+.kit{display:grid;gap:12px;padding:24px 20px;border-radius:22px;background:
+  radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--arce) 26%,transparent),transparent 55%),var(--surface);border:1px solid var(--line)}
+.kit .tag{margin:0;color:var(--arce)}
+.kit h2{font-size:clamp(24px,6vw,32px)}
+.kit p{color:var(--muted)}
+.kit a.go{background:var(--arce);color:#16203a;justify-self:stretch}
+.faq details{border-radius:16px}
+@media (min-width:720px){
+  .trust span{font-size:14px}
+  .kit{grid-template-columns:1fr auto;align-items:center;padding:30px 32px}
+  .kit .tag,.kit h2,.kit p{grid-column:1}
+  .kit a.go{grid-column:2;grid-row:1/4}
+}
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:20px 0}
+  .calc{padding:26px 24px}
+  .cols{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero-txt,.calc{animation:up .5s ease both}.calc{animation-delay:.08s}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Combien reste-t-il net sur un salaire brut ?","acceptedAnswer":{"@type":"Answer","text":"Environ 78 % du brut pour un salarié non-cadre et 75 % pour un cadre, avant prélèvement à la source. 2 500 € brut donnent environ 1 950 € net pour un non-cadre."}},
@@ -67,52 +111,65 @@
 <!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="combien-net.fr"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Combien il reste en net ? Simulateurs 2026 gratuits"><meta property="og:description" content="Salarié, micro-entrepreneur ou freelance : calculez en 5 secondes ce qu'il vous reste en net en 2026. Brut en net, revenu net, TJM, ARE ou ARCE."><meta property="og:url" content="https://combien-net.fr/"><meta name="twitter:card" content="summary"><!--/seo:og-->
 <!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "combien-net.fr", "url": "https://combien-net.fr/", "inLanguage": "fr-FR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Combien il reste en net ? Simulateurs 2026 gratuits", "url": "https://combien-net.fr/", "inLanguage": "fr-FR", "description": "Salarié, micro-entrepreneur ou freelance : calculez en 5 secondes ce qu'il vous reste en net en 2026. Brut en net, revenu net, TJM, ARE ou ARCE.", "dateModified": "2026-12-06", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
 </head>
-<body>
+<body class="home">
 <div class="wrap">
 <!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="./">combien-net.fr</a><a href="revenu-net-micro-entrepreneur/">Revenu net</a><a href="tarif-journalier-freelance/">TJM</a><a href="salaire-brut-net/">Brut / net salarié</a><a href="net/">Tableaux</a><a href="tjm/">Net par TJM</a><a href="are-ou-arce/">ARE / ARCE</a></nav><!--/seo:nav-->
 <header class="hero">
-  <div>
+  <div class="hero-txt">
     <p class="tag">Simulateurs gratuits · barèmes 2026</p>
     <h1>Combien il vous reste <em>vraiment</em> en net ?</h1>
-    <p class="lead">Salarié, micro-entrepreneur ou freelance : tapez un montant, vous avez la réponse tout de suite. Sans inscription.</p>
+    <p class="lead">Salarié, micro-entrepreneur ou freelance : tapez un montant, la réponse s'affiche tout de suite. Sans inscription.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-06">6 décembre 2026</time> · barèmes Urssaf 2026</p><!--/seo:maj-->
   </div>
 
   <form class="calc" id="quick" onsubmit="return false">
-    <fieldset class="chips">
+    <fieldset class="who">
       <legend>Vous êtes…</legend>
-      <label><input type="radio" name="st" value="nc" checked><span>Salarié non-cadre</span></label>
-      <label><input type="radio" name="st" value="ca"><span>Salarié cadre</span></label>
-      <label><input type="radio" name="st" value="se"><span>Micro · services</span></label>
-      <label><input type="radio" name="st" value="li"><span>Micro · libéral</span></label>
-      <label><input type="radio" name="st" value="ve"><span>Micro · vente</span></label>
+      <div class="grp"><small>Salarié</small>
+        <div class="seg">
+          <label><input type="radio" name="st" value="nc" checked><span>Non-cadre</span></label>
+          <label><input type="radio" name="st" value="ca"><span>Cadre</span></label>
+        </div>
+      </div>
+      <div class="grp"><small>Micro-entrepreneur</small>
+        <div class="seg">
+          <label><input type="radio" name="st" value="se"><span>Services</span></label>
+          <label><input type="radio" name="st" value="li"><span>Libéral</span></label>
+          <label><input type="radio" name="st" value="ve"><span>Vente</span></label>
+        </div>
+      </div>
     </fieldset>
     <div class="amount">
       <label for="amt" id="amt-label">Salaire brut mensuel</label>
-      <input id="amt" type="number" inputmode="decimal" min="0" step="50" value="2500"> <small>€ / mois</small>
+      <div class="money"><input id="amt" type="number" inputmode="decimal" min="0" step="50" value="2500"><span>€ / mois</span></div>
     </div>
     <div class="result" aria-live="polite">
+      <span class="lbl">Il vous reste</span>
       <div class="big"><span id="net">1 950</span> € <small>net / mois</small></div>
       <div class="bar"><i id="barnet" style="width:78%"></i><b></b></div>
       <div class="legend"><span id="lg-net">Pour vous : 78 %</span><span id="lg-pr">Cotisations : 22 %</span></div>
-      <small id="note" style="color:var(--muted)">Avant impôt sur le revenu.</small>
-      <a class="more" id="more" href="salaire-brut-net/">Affiner avec le simulateur complet →</a>
+      <p class="note" id="note">Avant impôt sur le revenu.</p>
+      <a class="go" id="more" href="salaire-brut-net/">Voir le calcul détaillé →</a>
     </div>
   </form>
-<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-06">6 décembre 2026</time> · barèmes Urssaf 2026</p><!--/seo:maj-->
 </header>
 
-<div class="trust"><span>À jour des taux Urssaf 2026</span><span>100 % gratuit</span><span>Calcul dans votre navigateur, rien n'est enregistré</span></div>
+<div class="trust">
+  <div><b>2026</b><span>Taux Urssaf à jour</span></div>
+  <div><b>0 €</b><span>Gratuit, sans compte</span></div>
+  <div><b>100 %</b><span>Rien n'est enregistré</span></div>
+</div>
 
 <section class="profiles">
   <h2>Choisissez votre situation</h2>
   <div class="cols">
     <div class="col" style="--c:var(--accent)">
-      <h3><span class="ico">💼</span>Salarié</h3>
+      <h3><span>Salarié</span> <small>2 outils</small></h3>
       <a href="salaire-brut-net/"><strong>Salaire brut en net</strong><span>Non-cadre, cadre, fonction publique</span></a>
       <a href="are-ou-arce/"><strong>ARE ou ARCE</strong><span>Vous quittez le salariat pour créer ? Comparez vos aides</span></a>
     </div>
     <div class="col" style="--c:var(--good)">
-      <h3><span class="ico">🧾</span>Micro-entrepreneur</h3>
+      <h3><span>Micro-entrepreneur</span> <small>5 outils</small></h3>
       <a href="revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
       <a href="net/"><strong>Tableaux du net</strong><span>De 500 € à 7 000 € de chiffre d'affaires</span></a>
       <a href="brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
@@ -120,7 +177,7 @@
       <a href="micro-bnc/"><strong>Micro-BNC 2026</strong><span>Le net en activité libérale</span></a>
     </div>
     <div class="col" style="--c:var(--arce)">
-      <h3><span class="ico">🚀</span>Freelance</h3>
+      <h3><span>Freelance</span> <small>6 outils</small></h3>
       <a href="tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour pour votre revenu visé</span></a>
       <a href="tjm/"><strong>Net selon le TJM</strong><span>De 150 € à 800 € par jour</span></a>
       <a href="taux-horaire-freelance/"><strong>Taux horaire</strong><span>Votre prix de l'heure</span></a>
@@ -129,6 +186,13 @@
       <a href="tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer</span></a>
     </div>
   </div>
+</section>
+
+<section class="kit">
+  <p class="tag">Pour les freelances</p>
+  <h2>Le bon calcul ne sert à rien sans clients.</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions.</p>
+  <a class="go" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit →</a>
 </section>
 
 <section class="faq">
