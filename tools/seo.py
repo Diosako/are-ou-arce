@@ -25,7 +25,63 @@ PAGES = {
     "tjm-ht-ou-ttc/": ("TJM HT ou TTC", "Ce qu'il faut annoncer et facturer", "guide"),
     "micro-bnc/": ("Micro-BNC 2026", "Le net et l'impôt en activité libérale", "guide"),
     "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
+    "facturation-electronique-micro-entrepreneur/": ("Facturation électronique", "Dates et obligations 2026-2027", "guide"),
+    "compte-pro-micro-entrepreneur/": ("Compte pro micro-entrepreneur", "Obligatoire ou pas, et quelle offre", "guide"),
 }
+
+# Partenaires recommandés. « aff » = lien affilié (None tant que le programme n'est pas validé).
+# Les pages guides citent le lien officiel en attendant ; l'encart sous les simulateurs n'apparaît qu'avec un lien affilié.
+PARTNERS = {
+    "shine":    {"nom": "Shine", "cat": "banque", "url": "https://www.shine.fr/", "aff": None,
+                 "desc": "Compte pro en ligne avec une offre gratuite (Shine Free) et une plateforme agréée gratuite pour recevoir les factures électroniques."},
+    "qonto":    {"nom": "Qonto", "cat": "banque", "url": "https://qonto.com/fr", "aff": None,
+                 "desc": "Compte pro en ligne à partir de 9 € HT par mois (paiement annuel), 30 jours d'essai gratuits, facturation et pré-comptabilité."},
+    "tide":     {"nom": "Tide", "cat": "banque", "url": "https://www.tide.co/fr-FR/", "aff": None,
+                 "desc": "Compte pro en ligne pour indépendants et petites entreprises, ouverture depuis l'application."},
+    "indy":     {"nom": "Indy", "cat": "facturation", "url": "https://www.indy.fr/", "aff": None,
+                 "desc": "Facturation électronique, comptabilité et déclarations Urssaf pour indépendants, avec une version gratuite."},
+    "fraispro": {"nom": "Fraispro Micro", "cat": "facturation", "url": None, "aff": None,
+                 "desc": "Logiciel de devis et factures pour auto-entrepreneurs, facturation électronique et e-reporting, dès 9 € par mois, 20 jours d'essai."},
+}
+OFFRES = {  # marqueur dans la page -> partenaires affichés
+    "offres-banque": ["shine", "qonto", "tide", "indy"],
+    "offres-facturation": ["indy", "shine", "qonto", "fraispro"],
+}
+OUTILS_PAGES = ["revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
+                "micro-bnc/", "versement-liberatoire-micro-entreprise/", "combien-facturer-freelance/", "net/"]
+
+
+def partner_link(p, label):
+    if p["aff"]:
+        return f'<a href="{p["aff"]}" target="_blank" rel="sponsored noopener">{label}</a>'
+    return f'<a href="{p["url"]}" target="_blank" rel="noopener nofollow">{label}</a>'
+
+
+def offres_html(keys):
+    keys = [k for k in keys if PARTNERS[k]["aff"] or PARTNERS[k]["url"]]  # sans lien vérifié, pas d'affichage
+    cards = "\n".join(
+        f'    <div class="offre"><strong>{PARTNERS[k]["nom"]}</strong><span>{PARTNERS[k]["desc"]}</span>'
+        f'{partner_link(PARTNERS[k], "Voir l\'offre " + PARTNERS[k]["nom"])}</div>'
+        for k in keys)
+    note = ('\n  <p class="note">Certains liens sont des liens partenaires : combien-net.fr peut recevoir une commission, sans surcoût pour vous.</p>'
+            if any(PARTNERS[k]["aff"] for k in keys) else "")
+    return f'<div class="offres">\n{cards}\n  </div>{note}'
+
+
+def outils_html(depth):
+    actifs = [k for k, p in PARTNERS.items() if p["aff"]]
+    if not actifs:
+        return ""
+    banque = [k for k in actifs if PARTNERS[k]["cat"] == "banque"][:2]
+    fact = [k for k in actifs if PARTNERS[k]["cat"] == "facturation"][:2]
+    cards = "\n".join(
+        f'    <div class="offre"><strong>{PARTNERS[k]["nom"]}</strong><span>{PARTNERS[k]["desc"]}</span>{partner_link(PARTNERS[k], "Voir l\'offre")}</div>'
+        for k in banque + fact)
+    return (f'<section class="outils">\n  <h2>Les outils pour gérer votre micro-entreprise</h2>\n'
+            f'  <p>Compte dédié obligatoire au-delà de 10 000 € de chiffre d\'affaires deux ans de suite, factures électroniques depuis septembre 2026 : '
+            f'voir <a href="{"../" * depth}compte-pro-micro-entrepreneur/">quel compte choisir</a> et <a href="{"../" * depth}facturation-electronique-micro-entrepreneur/">les obligations de facturation</a>.</p>\n'
+            f'  <div class="offres">\n{cards}\n  </div>\n'
+            f'  <p class="note">Liens partenaires : combien-net.fr peut recevoir une commission, sans surcoût pour vous.</p>\n</section>')
 
 APPS = {
     "are-ou-arce/": "Simulateur ARE ou ARCE 2026",
@@ -40,6 +96,8 @@ MAJ_TXT = "6 décembre 2026"
 # Pages mises à jour après la date générale : slug -> (date ISO, date en toutes lettres)
 MAJ_PAGES = {
     "tarif-journalier-freelance/": ("2026-12-14", "14 décembre 2026"),
+    "facturation-electronique-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
+    "compte-pro-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
 }
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
@@ -83,6 +141,12 @@ ANSWERS = {
     "salaire-brut-net/": ("Comment calculer son salaire net à partir du brut ?",
          "<p>Retirez environ <strong>22 % du brut pour un salarié non-cadre</strong>, <strong>25 % pour un cadre</strong> et 15 à 17 % pour un fonctionnaire. "
          "Exemple : <strong>2 500 € brut donnent environ 1 950 € net</strong> avant impôt pour un non-cadre, et 1 875 € pour un cadre. Le prélèvement à la source est ensuite retiré du net.</p>"),
+    "facturation-electronique-micro-entrepreneur/": ("La facturation électronique est-elle obligatoire pour un micro-entrepreneur ?",
+         "<p><strong>Oui.</strong> Depuis le <strong>1er septembre 2026</strong>, toute micro-entreprise doit pouvoir <strong>recevoir</strong> les factures électroniques de ses fournisseurs via une plateforme agréée, y compris en franchise de TVA. "
+         "À partir du <strong>1er septembre 2027</strong>, elle devra aussi <strong>émettre</strong> ses factures aux clients professionnels en format électronique et transmettre ses données de vente (e-reporting).</p>"),
+    "compte-pro-micro-entrepreneur/": ("Le compte pro est-il obligatoire pour un micro-entrepreneur ?",
+         "<p><strong>Non, une offre bancaire « pro » n'est pas obligatoire.</strong> Un <strong>compte dédié</strong> à l'activité (qui peut être un second compte personnel) devient obligatoire quand le chiffre d'affaires dépasse <strong>10 000 € pendant 2 années civiles consécutives</strong>. "
+         "Pour une activité commerciale (vente, achat-revente), le compte dédié est obligatoire dès le départ.</p>"),
     "net/": ("Combien reste-t-il net selon le chiffre d'affaires ?",
          "<p>Pour <strong>1 000 € de chiffre d'affaires mensuel</strong>, un micro-entrepreneur garde environ <strong>720 € en activité libérale</strong>, <strong>770 € en prestation de services</strong> et <strong>866 € en vente de marchandises</strong>, après cotisations, formation et versement libératoire (barèmes 2026). Les tableaux ci-dessous donnent le résultat de 500 € à 7 000 € par mois.</p>"),
 }
@@ -195,6 +259,20 @@ def process(path):
         else:
             html = put(html, "answer", bloc, "</header>", before=False)
 
+    # 3 quater. Offres partenaires dans les guides, encart outils sous les simulateurs
+    for name, keys in OFFRES.items():
+        full = re.compile(rf"<!--seo:{name}-->.*?<!--/seo:{name}-->", re.S)
+        if full.search(html):
+            html = full.sub(lambda m: block(name, offres_html(keys)), html)
+        elif f"<!--seo:{name}-->" in html:
+            html = html.replace(f"<!--seo:{name}-->", block(name, offres_html(keys)), 1)
+    if slug in OUTILS_PAGES:
+        o = outils_html(depth)
+        if o:
+            html = put(html, "outils", o, '<div class="cta">')
+        else:
+            html = re.sub(r"<!--seo:outils-->.*?<!--/seo:outils-->\n?", "", html, flags=re.S)
+
     # 4. Maillage : tous les outils et guides en bas de chaque page
     links = "\n".join(
         f'    <a href="{rel(depth, s)}"><strong>{n}</strong><span>{d}</span></a>'
@@ -224,6 +302,12 @@ CSS = """
 .answer-table th{font-weight:600;color:var(--muted);font-size:13px}
 .answer-table caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:6px}
 .table-wrap{overflow-x:auto}
+.offres{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:640px){.offres{grid-template-columns:1fr 1fr}}
+.offre{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.offre strong{font-size:17px}
+.offre span{font-size:14px;color:var(--muted)}
+.offre a{font-weight:600;color:var(--accent)}
 /*/seo*/
 """
 

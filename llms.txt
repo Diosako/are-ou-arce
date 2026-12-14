@@ -23,4 +23,6 @@ Chiffres clés 2026 utilisés par le site (cotisations sociales sur le chiffre d
 - [Versement libératoire](https://combien-net.fr/versement-liberatoire-micro-entreprise/)
 - [Net mensuel selon le TJM](https://combien-net.fr/tjm/): revenu net d'un freelance de 150 € à 800 € par jour, à 3, 4 ou 5 jours facturés par semaine
 - [TJM HT ou TTC](https://combien-net.fr/tjm-ht-ou-ttc/)
+- [Facturation électronique micro-entrepreneur](https://combien-net.fr/facturation-electronique-micro-entrepreneur/): réception obligatoire depuis le 1er septembre 2026 via une plateforme agréée, émission B2B et e-reporting au 1er septembre 2027, franchise de TVA comprise
+- [Compte pro micro-entrepreneur](https://combien-net.fr/compte-pro-micro-entrepreneur/): compte dédié obligatoire au-delà de 10 000 € de chiffre d'affaires 2 années civiles consécutives, ou dès le départ en activité commerciale ; offre « pro » non obligatoire
 - [Micro-BNC 2026](https://combien-net.fr/micro-bnc/): net, abattement de 34 % et impôt en activité libérale
