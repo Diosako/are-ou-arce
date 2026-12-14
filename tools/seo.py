@@ -37,6 +37,10 @@ APPS = {
 
 MAJ = "2026-12-06"
 MAJ_TXT = "6 décembre 2026"
+# Pages mises à jour après la date générale : slug -> (date ISO, date en toutes lettres)
+MAJ_PAGES = {
+    "tarif-journalier-freelance/": ("2026-12-14", "14 décembre 2026"),
+}
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
@@ -51,6 +55,13 @@ ANSWERS = {
     "tarif-journalier-freelance/": ("Comment calculer son tarif journalier (TJM) en freelance ?",
          "<p><strong>TJM = (revenu net mensuel visé + frais mensuels) × 12 ÷ (1 − taux de prélèvement) ÷ nombre de jours facturés par an.</strong> "
          "Exemple : pour toucher 2 000 € net par mois en prestation de services (23 % de prélèvements avec versement libératoire) sur 180 jours facturés, il faut 31 169 € de chiffre d'affaires, soit <strong>environ 173 € par jour</strong>.</p>"
+         "<div class=\"table-wrap\"><table class=\"answer-table\"><caption>TJM minimum selon le net visé (180 jours facturés par an, versement libératoire, sans frais)</caption>"
+         "<thead><tr><th>Net visé par mois</th><th>Prestation de services (BIC)</th><th>Activité libérale (BNC)</th></tr></thead><tbody>"
+         "<tr><td>1 500 €</td><td>130 €</td><td>139 €</td></tr>"
+         "<tr><td>2 000 €</td><td>173 €</td><td>185 €</td></tr>"
+         "<tr><td>2 500 €</td><td>216 €</td><td>231 €</td></tr>"
+         "<tr><td>3 000 €</td><td>260 €</td><td>278 €</td></tr>"
+         "<tr><td>4 000 €</td><td>346 €</td><td>370 €</td></tr></tbody></table></div>"
          "<p>Vous connaissez déjà votre tarif ? Les tableaux <a href=\"../tjm/\">net mensuel selon le TJM</a> donnent le résultat de 150 € à 800 € par jour.</p>"),
     "taux-horaire-freelance/": ("Comment calculer son taux horaire en freelance ?",
          "<p>Calculez d'abord votre tarif journalier, puis divisez-le par le nombre d'heures facturées dans une journée (souvent 7). "
@@ -165,13 +176,14 @@ def process(path):
                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}})
 
     # 3 bis. Date de mise à jour visible et dans les données structurées
+    maj, maj_txt = MAJ_PAGES.get(slug, (MAJ, MAJ_TXT))
     desc = re.search(r'<meta name="description" content="([^"]*)"', html)
     ld.append({"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": BASE + slug, "inLanguage": "fr-FR",
-               "description": desc.group(1) if desc else "", "dateModified": MAJ,
+               "description": desc.group(1) if desc else "", "dateModified": maj,
                "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": BASE}})
     payload = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     html = put(html, "ld", payload, "</head>")
-    html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{MAJ}">{MAJ_TXT}</time> · barèmes Urssaf 2026</p>', "</header>")
+    html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time> · barèmes Urssaf 2026</p>', "</header>")
 
     # 3 ter. Réponse courte sous le titre
     if slug in ANSWERS:
@@ -210,6 +222,8 @@ CSS = """
 .answer-table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 .answer-table th,.answer-table td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line)}
 .answer-table th{font-weight:600;color:var(--muted);font-size:13px}
+.answer-table caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:6px}
+.table-wrap{overflow-x:auto}
 /*/seo*/
 """
 
