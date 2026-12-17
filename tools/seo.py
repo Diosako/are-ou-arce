@@ -27,6 +27,7 @@ PAGES = {
     "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
     "facturation-electronique-micro-entrepreneur/": ("Facturation électronique", "Dates et obligations 2026-2027", "guide"),
     "compte-pro-micro-entrepreneur/": ("Compte pro micro-entrepreneur", "Obligatoire ou pas, et quelle offre", "guide"),
+    "salaire-auto-entrepreneur/": ("Salaire auto-entrepreneur", "Le net par mois et le maximum possible", "guide"),
 }
 
 # Partenaires recommandés. « aff » = lien affilié (None tant que le programme n'est pas validé).
@@ -98,10 +99,13 @@ MAJ_PAGES = {
     "tarif-journalier-freelance/": ("2026-12-14", "14 décembre 2026"),
     "facturation-electronique-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
     "compte-pro-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
+    "salaire-auto-entrepreneur/": ("2026-12-17", "17 décembre 2026"),
 }
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
+    "salaire-auto-entrepreneur/": ('Quel salaire net pour un auto-entrepreneur ?',
+         "<p>Le salaire net d'un auto-entrepreneur correspond à son chiffre d'affaires moins les cotisations (12,4 % en vente, 21,3 % en services, 25,8 % en libéral, formation professionnelle comprise). Pour 3 000 € encaissés par mois, il reste avant impôt <strong>2 628 € en vente</strong>, <strong>2 361 € en services</strong> et <strong>2 226 € en libéral</strong>. Le salaire net maximum, au plafond du régime, tourne autour de <strong>5 480 € par mois en services</strong> et <strong>5 170 € en libéral</strong>.</p>"),
     "are-ou-arce/": ("ARE ou ARCE : laquelle choisir ?",
          "<p><strong>L'ARCE</strong> vous verse en capital 60 % de vos droits au chômage restants (moins 3 % de participation aux retraites complémentaires), en deux fois : à la création puis six mois plus tard. "
          "<strong>Le maintien de l'ARE</strong> continue de vous verser votre allocation chaque mois, réduite de 70 % de votre revenu (chiffre d'affaires après abattement). "
