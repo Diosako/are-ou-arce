@@ -35,11 +35,11 @@ PAGES = {
 PARTNERS = {
     "shine":    {"nom": "Shine", "cat": "banque", "url": "https://www.shine.fr/", "aff": None,
                  "desc": "Compte pro en ligne avec une offre gratuite (Shine Free) et une plateforme agréée gratuite pour recevoir les factures électroniques."},
-    "qonto":    {"nom": "Qonto", "cat": "banque", "url": "https://qonto.com/fr", "aff": None,
+    "qonto":    {"nom": "Qonto", "cat": "banque", "url": "https://qonto.com/fr", "aff": "https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&amp;af=3726&amp;lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dcombien-net-fr",
                  "desc": "Compte pro en ligne à partir de 9 € HT par mois (paiement annuel), 30 jours d'essai gratuits, facturation et pré-comptabilité."},
     "tide":     {"nom": "Tide", "cat": "banque", "url": "https://www.tide.co/fr-FR/", "aff": None,
                  "desc": "Compte pro en ligne pour indépendants et petites entreprises, ouverture depuis l'application."},
-    "indy":     {"nom": "Indy", "cat": "facturation", "url": "https://www.indy.fr/", "aff": None,
+    "indy":     {"nom": "Indy", "cat": "facturation", "url": "https://www.indy.fr/", "aff": "https://www.indy.fr/?ae=2396",
                  "desc": "Facturation électronique, comptabilité et déclarations Urssaf pour indépendants, avec une version gratuite."},
     "fraispro": {"nom": "Fraispro Micro", "cat": "facturation", "url": None, "aff": None,
                  "desc": "Logiciel de devis et factures pour auto-entrepreneurs, facturation électronique et e-reporting, dès 9 € par mois, 20 jours d'essai."},
