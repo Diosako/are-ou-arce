@@ -202,7 +202,7 @@ def process(path):
     dm = re.search(r'<meta name="description" content="([^"]*)"', html)
     ogt = re.sub(r"\s+", " ", title).strip().replace('"', "&quot;")
     ogd = dm.group(1) if dm else ""
-    og = (f'<meta property="og:type" content="website"><meta property="og:site_name" content="combien-net.fr">'
+    og = (f'<meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net">'
           f'<meta property="og:locale" content="fr_FR"><meta property="og:title" content="{ogt}">'
           f'<meta property="og:description" content="{ogd}"><meta property="og:url" content="{BASE + slug}">'
           f'<meta name="twitter:card" content="summary">')
@@ -235,7 +235,7 @@ def process(path):
 
     # 3. Données structurées : site (accueil) et outils
     if not slug:
-        ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": "combien-net.fr", "url": BASE, "inLanguage": "fr-FR"})
+        ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": "Combien Net", "alternateName": ["combien-net.fr", "Combien-Net", "CombienNet"], "url": BASE, "inLanguage": "fr-FR"})
     if slug in APPS:
         desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
         ld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": APPS[slug], "url": BASE + slug,
