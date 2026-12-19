@@ -88,7 +88,7 @@ def outils_html(depth):
 
 # Google AdSense : renseigner l'identifiant éditeur (ex. "ca-pub-1234567890123456") pour activer les annonces automatiques
 # sur toutes les pages et générer ads.txt. None = aucune publicité, ads.txt supprimé.
-ADSENSE_ID = None
+ADSENSE_ID = "ca-pub-8619584213276132"
 
 
 def adsense_tag():
