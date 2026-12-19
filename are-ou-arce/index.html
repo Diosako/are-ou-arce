@@ -8,115 +8,9 @@
 <meta name="description" content="Comparez le capital ARCE et le maintien mensuel de l'ARE à la création de votre micro-entreprise. Simulateur gratuit 2026, plafond de 60 % inclus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* Layout : une colonne lisible, formulaire à gauche et résultats à droite au-delà de 860px */
-  --paper:#f3f5f9;
-  --surface:#ffffff;
-  --ink:#16203a;
-  --muted:#5b6682;
-  --line:#d6dbe7;
-  --accent:#1f4fd8;
-  --accent-ink:#ffffff;
-  --arce:#d9730d;
-  --are:#1f4fd8;
-  --good:#17794a;
-  --font-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
-  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0f1524;--surface:#182036;--ink:#e9edf7;--muted:#9aa5c0;--line:#2c3855;
-    --accent:#7da0ff;--accent-ink:#0f1524;--arce:#f0a04b;--are:#7da0ff;--good:#5fd39b;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0f1524;--surface:#182036;--ink:#e9edf7;--muted:#9aa5c0;--line:#2c3855;
-  --accent:#7da0ff;--accent-ink:#0f1524;--arce:#f0a04b;--are:#7da0ff;--good:#5fd39b;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 56px;display:flex;flex-direction:column;gap:28px}
-header{display:flex;flex-direction:column;gap:10px}
-.tag{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;text-wrap:balance}
-h2{font-family:var(--font-display);font-weight:600;font-size:24px;line-height:1.2;margin:0;text-wrap:balance}
-h3{font-size:16px;font-weight:600;margin:0}
-p{margin:0;max-width:65ch}
-.lead{font-size:18px;color:var(--muted)}
-.tool{display:grid;gap:18px;grid-template-columns:1fr}
-@media (min-width:860px){.tool{grid-template-columns:360px 1fr;align-items:start}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
-.field{display:flex;flex-direction:column;gap:6px}
-label{font-weight:500;font-size:15px}
-.hint{font-size:13px;color:var(--muted)}
-input[type=number],select{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-variant-numeric:tabular-nums}
-input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.check{display:flex;gap:10px;align-items:flex-start}
-.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
-.results{display:flex;flex-direction:column;gap:16px}
-.tiles{display:grid;gap:14px;grid-template-columns:1fr}
-@media (min-width:560px){.tiles{grid-template-columns:1fr 1fr}}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--line)}
-.tile.arce{border-top-color:var(--arce)}
-.tile.are{border-top-color:var(--are)}
-.tile .big{font-family:var(--font-display);font-weight:800;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
-.tile ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:3px}
-.verdict{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--good);border-radius:14px;padding:16px 18px;font-weight:500}
-.chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.chart svg{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted)}
-.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-section{display:flex;flex-direction:column;gap:14px}
-.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:65ch}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-summary{font-weight:600;cursor:pointer}
-details p{margin-top:10px;color:var(--muted)}
-.faq{display:flex;flex-direction:column;gap:10px}
-.cta{background:var(--ink);color:var(--paper);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.cta p{color:inherit;opacity:.85}
-.btn{display:inline-block;align-self:flex-start;background:var(--arce);color:#16203a;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:10px}
-.note{font-size:13px;color:var(--muted)}
-a{color:var(--accent)}
-footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
-.more{display:grid;gap:12px;grid-template-columns:1fr}
-@media (min-width:640px){.more{grid-template-columns:1fr 1fr}}
-.more a{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.more a strong{color:var(--accent)}
-.more a span{font-size:14px;color:var(--muted)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
 <!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "ARE ou ARCE", "item": "https://combien-net.fr/are-ou-arce/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur ARE ou ARCE 2026", "url": "https://combien-net.fr/are-ou-arce/", "description": "Comparez le capital ARCE et le maintien mensuel de l'ARE à la création de votre micro-entreprise. Simulateur gratuit 2026, plafond de 60 % inclus.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ARE ou ARCE : simulateur 2026 pour micro-entrepreneur", "url": "https://combien-net.fr/are-ou-arce/", "inLanguage": "fr-FR", "description": "Comparez le capital ARCE et le maintien mensuel de l'ARE à la création de votre micro-entreprise. Simulateur gratuit 2026, plafond de 60 % inclus.", "dateModified": "2026-12-06", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
-<!--seo:css--><style>
-
-.topnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;font-weight:500}
-.topnav a{color:var(--muted);text-decoration:none}
-.topnav a:hover{color:var(--accent)}
-.topnav .brand{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--ink);margin-right:auto}
-.crumbs{font-size:13px;color:var(--muted)}
-.crumbs a{color:var(--muted)}
-@media (min-width:640px){.allnav .more{grid-template-columns:1fr 1fr 1fr}}
-.maj{font-size:13px;color:var(--muted)}
-.answer{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:18px 20px;gap:10px}
-.answer h2{font-size:19px}
-.answer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
-.answer-table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-.answer-table th,.answer-table td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line)}
-.answer-table th{font-weight:600;color:var(--muted);font-size:13px}
-.answer-table caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:6px}
-.table-wrap{overflow-x:auto}
-.offres{display:grid;gap:12px;grid-template-columns:1fr}
-@media (min-width:640px){.offres{grid-template-columns:1fr 1fr}}
-.offre{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.offre strong{font-size:17px}
-.offre span{font-size:14px;color:var(--muted)}
-.offre a{font-weight:600;color:var(--accent)}
-
-</style><!--/seo:css-->
 <!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="ARE ou ARCE : simulateur 2026 pour micro-entrepreneur"><meta property="og:description" content="Comparez le capital ARCE et le maintien mensuel de l'ARE à la création de votre micro-entreprise. Simulateur gratuit 2026, plafond de 60 % inclus."><meta property="og:url" content="https://combien-net.fr/are-ou-arce/"><meta name="twitter:card" content="summary"><!--/seo:og-->
 </head>
 <body>
@@ -125,10 +19,10 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
 
 <!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">ARE ou ARCE</span></nav><!--/seo:crumbs-->
 <header>
-  <span class="tag">Simulateur gratuit · règles 2026</span>
-  <h1>ARE ou ARCE : que choisir quand on crée sa micro-entreprise ?</h1>
+  <span class="tag">Simulateur gratuit, règles 2026</span>
+  <h1>ARE ou ARCE : que choisir quand on crée sa micro-entreprise ?</h1>
   <p class="lead">Entrez vos droits au chômage et le chiffre d'affaires que vous visez. Le simulateur compare le capital ARCE et le maintien mensuel de l'ARE, mois par mois.</p>
-<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-06">6 décembre 2026</time> · barèmes Urssaf 2026</p><!--/seo:maj-->
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-06">6 décembre 2026</time> avec les barèmes Urssaf 2026</p><!--/seo:maj-->
 </header>
 
 <div class="tool">
@@ -221,19 +115,19 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
   <h2>Questions fréquentes</h2>
   <div class="faq">
     <details>
-      <summary>L'ARCE rapporte-t-elle moins que l'ARE ?</summary>
+      <summary>L'ARCE rapporte-t-elle moins que l'ARE ?</summary>
       <p>Quand le plafond de 60 % s'applique, les deux options puisent dans la même enveloppe. L'ARCE en verse 58,2 % en six mois, quel que soit votre chiffre d'affaires. Le maintien peut aller jusqu'à 60 %, mais étalé sur une durée qui dépend de vos revenus.</p>
     </details>
     <details>
-      <summary>Que se passe-t-il si j'arrête mon activité ?</summary>
+      <summary>Que se passe-t-il si j'arrête mon activité ?</summary>
       <p>Avec l'ARCE, vous pouvez demander la reprise des droits restants, diminués du capital déjà versé. Avec le maintien, vos allocations se poursuivent si vous restez inscrit. Faites confirmer votre cas par votre conseiller.</p>
     </details>
     <details>
-      <summary>Dois-je déclarer mon chiffre d'affaires chaque mois ?</summary>
+      <summary>Dois-je déclarer mon chiffre d'affaires chaque mois ?</summary>
       <p>Oui si vous gardez l'ARE : vous déclarez votre chiffre d'affaires à chaque actualisation. Avec l'ARCE, vous n'avez plus de revenu à déclarer à France Travail pour ce capital.</p>
     </details>
     <details>
-      <summary>Les mois sans chiffre d'affaires sont-ils perdus ?</summary>
+      <summary>Les mois sans chiffre d'affaires sont-ils perdus ?</summary>
       <p>Non. Un mois à zéro, l'allocation est versée en entier. Les jours non indemnisés un mois où vous facturez sont reportés et allongent la durée de vos droits, dans la limite du plafond.</p>
     </details>
   </div>

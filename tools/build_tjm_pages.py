@@ -103,7 +103,7 @@ def page(tjm):
 
     h += f"""
 <header>
-  <span class="tag">TJM · micro-entreprise 2026</span>
+  <span class="tag">TJM, micro-entreprise 2026</span>
   <h1>TJM de {eur(tjm)} : combien net par mois ?</h1>
   <p class="lead">À {eur(tjm)} par jour et 4 jours facturés par semaine, un micro-entrepreneur en prestation de services touche environ <strong>{eur(r4['net'])} net par mois</strong>, et {eur(rl4['net'])} en activité libérale.{alerte}</p>
 </header>
@@ -166,7 +166,7 @@ def hub():
         for t in TJMS)
     h += f"""
 <header>
-  <span class="tag">TJM · micro-entreprise 2026</span>
+  <span class="tag">TJM, micro-entreprise 2026</span>
   <h1>Combien net par mois selon votre TJM ?</h1>
   <p class="lead">Revenu net mensuel moyen d'un freelance en micro-entreprise (prestation de services, versement libératoire, barèmes 2026), à 3, 4 et 5 jours facturés par semaine.</p>
 </header>

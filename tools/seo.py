@@ -196,7 +196,7 @@ def process(path):
     title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
     h1 = re.search(r"<h1>(.*?)</h1>", html, re.S)
     h1 = re.sub("<[^>]+>", "", h1.group(1)) if h1 else title
-    h1 = h1.split(" : ")[0]  # libellé court pour le fil d'Ariane
+    h1 = h1.replace("\u00a0", " ").split(" : ")[0]  # libellé court pour le fil d'Ariane
 
     # 0a. Balises Open Graph / Twitter (aperçu des liens partagés)
     dm = re.search(r'<meta name="description" content="([^"]*)"', html)
@@ -251,7 +251,7 @@ def process(path):
                "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": BASE}})
     payload = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     html = put(html, "ld", payload, "</head>")
-    html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time> · barèmes Urssaf 2026</p>', "</header>")
+    html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time> avec les barèmes Urssaf 2026</p>', "</header>")
 
     # 3 ter. Réponse courte sous le titre
     if slug in ANSWERS:
@@ -290,28 +290,29 @@ def process(path):
 
 CSS = """
 /*seo*/
-.topnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;font-weight:500}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:15px;font-weight:500;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .topnav a{color:var(--muted);text-decoration:none}
-.topnav a:hover{color:var(--accent)}
-.topnav .brand{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--ink);margin-right:auto}
-.crumbs{font-size:13px;color:var(--muted)}
+.topnav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.topnav .brand{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);margin-right:auto}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:-18px}
 .crumbs a{color:var(--muted)}
 @media (min-width:640px){.allnav .more{grid-template-columns:1fr 1fr 1fr}}
-.maj{font-size:13px;color:var(--muted)}
-.answer{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:18px 20px;gap:10px}
-.answer h2{font-size:19px}
-.answer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
-.answer-table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-.answer-table th,.answer-table td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line)}
-.answer-table th{font-weight:600;color:var(--muted);font-size:13px}
-.answer-table caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:6px}
+.maj{font-size:14px;color:var(--muted)}
+.answer{border-left:3px solid var(--ink);padding:2px 0 2px 20px;gap:12px}
+.answer h2{font-size:21px}
+.answer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:66ch}
+.answer-table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.answer-table th,.answer-table td{text-align:left;padding:8px 20px 8px 0;border-bottom:1px solid var(--line)}
+.answer-table td+td{font-family:var(--font-num);font-size:15px}
+.answer-table th{font-weight:500;color:var(--muted);font-size:14px;border-bottom:2px solid var(--ink)}
+.answer-table caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
 .table-wrap{overflow-x:auto}
-.offres{display:grid;gap:12px;grid-template-columns:1fr}
+.offres{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.offres{grid-template-columns:1fr 1fr}}
-.offre{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.offre strong{font-size:17px}
-.offre span{font-size:14px;color:var(--muted)}
-.offre a{font-weight:600;color:var(--accent)}
+.offre{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.offre strong{font-size:18px}
+.offre span{font-size:15px;color:var(--muted)}
+.offre a{font-weight:600;color:var(--accent);align-self:flex-start}
 /*/seo*/
 """
 

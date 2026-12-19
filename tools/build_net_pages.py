@@ -83,7 +83,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="canonical" href="{canon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}assets/style.css">
 </head>
 <body>
@@ -121,7 +121,7 @@ def page(ca, key):
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}net/{slug(ca, key)}/", rel="../../")
     h += f"""
 <header>
-  <span class="tag">Micro-entreprise · barèmes 2026</span>
+  <span class="tag">Micro-entreprise, barèmes 2026</span>
   <h1>{eur(ca)} de chiffre d'affaires en {a['nom']} : combien vous reste-t-il ?</h1>
   <p class="lead">Avec {eur(ca)} encaissés dans le mois, un micro-entrepreneur en {a['nom']} garde environ <strong>{eur(r['net'])}</strong> après cotisations sociales, formation professionnelle et versement libératoire de l'impôt.</p>
 </header>
@@ -260,7 +260,7 @@ def hub():
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}net/", rel="../")
     h += """
 <header>
-  <span class="tag">Micro-entreprise · barèmes 2026</span>
+  <span class="tag">Micro-entreprise, barèmes 2026</span>
   <h1>Combien reste-t-il net selon votre chiffre d'affaires ?</h1>
   <p class="lead">Revenu net mensuel d'un micro-entrepreneur après cotisations sociales, formation professionnelle et versement libératoire, pour chaque type d'activité.</p>
 </header>

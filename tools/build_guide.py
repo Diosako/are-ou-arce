@@ -11,14 +11,14 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="canonical" href="https://combien-net.fr/{slug}/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <span class="tag">Guide gratuit · micro-entreprise 2026</span>
+  <span class="tag">Guide gratuit, micro-entreprise 2026</span>
   <h1>{h1}</h1>
   <p class="lead">{lead}</p>
 </header>
