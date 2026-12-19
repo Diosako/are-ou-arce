@@ -280,7 +280,10 @@ def process(path):
                "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": BASE}})
     payload = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     html = put(html, "ld", payload, "</head>")
-    html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time> avec les barèmes Urssaf 2026</p>', "</header>")
+    if slug == "confidentialite/":
+        html = re.sub(r"<!--seo:maj-->.*?<!--/seo:maj-->\n?", "", html, flags=re.S)
+    else:
+        html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time> avec les barèmes Urssaf 2026</p>', "</header>")
 
     # 3 ter. Réponse courte sous le titre
     if slug in ANSWERS:
@@ -311,7 +314,11 @@ def process(path):
         f'    <a href="{rel(depth, s)}"><strong>{n}</strong><span>{d}</span></a>'
         for s, (n, d, _) in PAGES.items() if s != slug)
     allnav = f'<section class="allnav">\n  <h2>Tous les simulateurs et guides</h2>\n  <div class="more">\n{links}\n  </div>\n</section>'
-    html = put(html, "all", allnav, "<footer>")
+    if slug != "confidentialite/":
+        html = put(html, "all", allnav, "<footer>")
+
+    # 5. Lien vers la page confidentialité et cookies dans le pied de page
+    html = put(html, "legal", f'<span><a href="{rel(depth, "confidentialite/")}">Confidentialité et cookies</a></span>', "</footer>")
 
     path.write_text(html, encoding="utf-8")
     return True
