@@ -86,6 +86,24 @@ def outils_html(depth):
             f'  <div class="offres">\n{cards}\n  </div>\n'
             f'  <p class="note">Liens partenaires : combien-net.fr peut recevoir une commission, sans surcoût pour vous.</p>\n</section>')
 
+# Google AdSense : renseigner l'identifiant éditeur (ex. "ca-pub-1234567890123456") pour activer les annonces automatiques
+# sur toutes les pages et générer ads.txt. None = aucune publicité, ads.txt supprimé.
+ADSENSE_ID = None
+
+
+def adsense_tag():
+    return (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" '
+            f'crossorigin="anonymous"></script>')
+
+
+def write_ads_txt():
+    f = ROOT / "ads.txt"
+    if ADSENSE_ID:
+        f.write_text(f"google.com, {ADSENSE_ID.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    elif f.exists():
+        f.unlink()
+
+
 APPS = {
     "are-ou-arce/": "Simulateur ARE ou ARCE 2026",
     "revenu-net-micro-entrepreneur/": "Simulateur de revenu net micro-entrepreneur 2026",
@@ -213,6 +231,12 @@ def process(path):
           f'<meta name="twitter:card" content="summary">')
     html = put(html, "og", og, "</head>")
 
+    # 0b. Annonces Google AdSense (automatiques), seulement si l'identifiant éditeur est renseigné
+    if ADSENSE_ID:
+        html = put(html, "adsense", adsense_tag(), "</head>")
+    else:
+        html = re.sub(r"<!--seo:adsense-->.*?<!--/seo:adsense-->\n?", "", html, flags=re.S)
+
     # 0. Pages avec CSS en ligne (accueil) : ajouter les styles de navigation
     if "assets/style.css" not in html:
         html = put(html, "css", "<style>" + CSS.replace("/*seo*/", "").replace("/*/seo*/", "") + "</style>", "</head>")
@@ -326,6 +350,7 @@ def main():
     css = ROOT / "assets" / "style.css"
     s = re.sub(r"\n/\*seo\*/.*?/\*/seo\*/\n", "", css.read_text(encoding="utf-8"), flags=re.S)
     css.write_text(s.rstrip("\n") + "\n" + CSS, encoding="utf-8")
+    write_ads_txt()
     n = sum(process(p) for p in sorted(ROOT.rglob("index.html")) if ".git" not in p.parts)
     print(n, "pages traitées")
 
