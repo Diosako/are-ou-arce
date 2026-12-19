@@ -25,6 +25,8 @@ PAGES = {
     "tjm-ht-ou-ttc/": ("TJM HT ou TTC", "Ce qu'il faut annoncer et facturer", "guide"),
     "micro-bnc/": ("Micro-BNC 2026", "Le net et l'impôt en activité libérale", "guide"),
     "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
+    "brut-net/": ("Brut en net par montant", "Tableau de 1 500 € à 5 000 € brut par mois", "guide"),
+    "smic-net/": ("SMIC net 2026", "Le montant au 1er décembre 2026", "guide"),
     "facturation-electronique-micro-entrepreneur/": ("Facturation électronique", "Dates et obligations 2026-2027", "guide"),
     "compte-pro-micro-entrepreneur/": ("Compte pro micro-entrepreneur", "Obligatoire ou pas, et quelle offre", "guide"),
     "salaire-auto-entrepreneur/": ("Salaire auto-entrepreneur", "Le net par mois et le maximum possible", "guide"),
@@ -100,7 +102,10 @@ MAJ_PAGES = {
     "facturation-electronique-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
     "compte-pro-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
     "salaire-auto-entrepreneur/": ("2026-12-17", "17 décembre 2026"),
+    "smic-net/": ("2026-12-19", "19 décembre 2026"),
+    "brut-net/": ("2026-12-19", "19 décembre 2026"),
 }
+MAJ_PAGES.update({f"brut-net/{m}-euros/": ("2026-12-19", "19 décembre 2026") for m in range(1500, 5001, 100)})
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
@@ -178,7 +183,7 @@ def rel(depth, slug):
 def crumbs(slug, title):
     """Liste (nom, slug) du fil d'Ariane pour une page."""
     items = [("Accueil", "")]
-    for hub in ("net/", "tjm/"):
+    for hub in ("net/", "tjm/", "brut-net/"):
         if slug.startswith(hub) and slug != hub:
             items.append((PAGES[hub][0], hub))
     if slug:

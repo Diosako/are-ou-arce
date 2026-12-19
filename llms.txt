@@ -15,6 +15,9 @@ Chiffres clés 2026 utilisés par le site (cotisations sociales sur le chiffre d
 
 ## Guides
 
+- [SMIC net 2026](https://combien-net.fr/smic-net/): depuis le 1er décembre 2026, 12,51 € brut de l'heure, 1 897,35 € brut par mois (35 h), environ 1 502 € net ; historique des revalorisations 2026
+- [Salaire brut en net par montant](https://combien-net.fr/brut-net/): tableau de 1 500 € à 5 000 € brut par mois (non-cadre, cadre, fonction publique), une page par montant avec annuel, horaire et prélèvement à la source
+
 - [Revenu net selon le chiffre d'affaires](https://combien-net.fr/net/): tableaux de 500 € à 7 000 € par mois, par type d'activité
 - [Brut / net auto-entrepreneur](https://combien-net.fr/brut-net-auto-entrepreneur/)
 - [Taux horaire freelance](https://combien-net.fr/taux-horaire-freelance/)

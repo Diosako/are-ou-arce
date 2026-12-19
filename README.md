@@ -8,5 +8,6 @@ En ligne : https://combien-net.fr/
 
 ```
 python3 tools/build_net_pages.py   # tableaux /net/
+python3 tools/build_brut_net_pages.py   # /brut-net/ (1 500 € à 5 000 € brut) et /smic-net/
 python3 tools/seo.py               # navigation, fil d'Ariane, maillage, données structurées (toujours en dernier)
 ```
