@@ -104,11 +104,27 @@ def write_ads_txt():
         f.unlink()
 
 
+FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">')
+
+# Simulateurs où le résultat parle d'une activité indépendante : une ligne partenaire juste sous la fiche,
+# au moment où le visiteur voit son net (c'est là qu'il se demande comment se lancer).
+AFF_PAGES = ["revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
+
+
+def aff_html():
+    q, i = PARTNERS["qonto"], PARTNERS["indy"]
+    return ('<p class="aff">Pour encaisser vos clients, un compte dédié devient vite obligatoire : '
+            f'{partner_link(q, "Qonto, 30 jours d\'essai")} pour le compte pro, '
+            f'{partner_link(i, "Indy, version gratuite")} pour les factures et les déclarations Urssaf. '
+            '<small>Liens partenaires, sans surcoût pour vous.</small></p>')
+
+
 APPS = {
     "are-ou-arce/": "Simulateur ARE ou ARCE 2026",
     "revenu-net-micro-entrepreneur/": "Simulateur de revenu net micro-entrepreneur 2026",
     "tarif-journalier-freelance/": "Calculateur de tarif journalier freelance 2026",
     "salaire-brut-net/": "Simulateur salaire brut en net 2026",
+    "micro-bnc/": "Simulateur micro-BNC 2026",
 }
 
 
@@ -121,6 +137,7 @@ MAJ_PAGES = {
     "compte-pro-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
     "salaire-auto-entrepreneur/": ("2026-12-17", "17 décembre 2026"),
     "smic-net/": ("2026-12-19", "19 décembre 2026"),
+    "micro-bnc/": ("2026-12-19", "19 décembre 2026"),
     "brut-net/": ("2026-12-19", "19 décembre 2026"),
 }
 MAJ_PAGES.update({f"brut-net/{m}-euros/": ("2026-12-19", "19 décembre 2026") for m in range(1500, 5001, 100)})
@@ -221,6 +238,15 @@ def process(path):
     h1 = re.sub("<[^>]+>", "", h1.group(1)) if h1 else title
     h1 = h1.replace("\u00a0", " ").split(" : ")[0]  # libellé court pour le fil d'Ariane
 
+    # 00. Normalisations du gabarit (refonte bulletin de paie) : polices allégées, pas d'étiquette au-dessus du titre
+    html = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">', FONTS, html)
+    html = re.sub(r'\s*<span class="tag">.*?</span>', "", html)
+    if '<div class="results" aria-live="polite">' in html:
+        html = put(html, "sheet", '<div class="sheet-head"><strong>Détail du calcul</strong><span>' + ("Règles France Travail 2026" if slug == "are-ou-arce/" else "Barèmes Urssaf 2026") + '</span></div>',
+                   '<div class="results" aria-live="polite">', before=False)
+    if slug in AFF_PAGES:
+        html = put(html, "aff", aff_html(), '<p class="note">Estimation' if '<p class="note">Estimation' in html else '<p class="note">Montants bruts')
+
     # 0a. Balises Open Graph / Twitter (aperçu des liens partagés)
     dm = re.search(r'<meta name="description" content="([^"]*)"', html)
     ogt = re.sub(r"\s+", " ", title).strip().replace('"', "&quot;")
@@ -242,7 +268,7 @@ def process(path):
         html = put(html, "css", "<style>" + CSS.replace("/*seo*/", "").replace("/*/seo*/", "") + "</style>", "</head>")
 
     # 1. Barre de navigation en haut de page
-    nav = (f'<nav class="topnav" aria-label="Navigation principale"><a class="brand" href="{rel(depth, "")}">combien-net.fr</a>'
+    nav = (f'<nav class="topnav" aria-label="Navigation principale"><a class="brand" href="{rel(depth, "")}">combien-<b>net</b>.fr</a>'
            f'<a href="{rel(depth, "revenu-net-micro-entrepreneur/")}">Revenu net</a>'
            f'<a href="{rel(depth, "tarif-journalier-freelance/")}">TJM</a>'
            f'<a href="{rel(depth, "salaire-brut-net/")}">Brut / net salarié</a>'
@@ -314,8 +340,10 @@ def process(path):
         f'    <a href="{rel(depth, s)}"><strong>{n}</strong><span>{d}</span></a>'
         for s, (n, d, _) in PAGES.items() if s != slug)
     allnav = f'<section class="allnav">\n  <h2>Tous les simulateurs et guides</h2>\n  <div class="more">\n{links}\n  </div>\n</section>'
-    if slug != "confidentialite/":
+    if slug not in ("confidentialite/", ""):
         html = put(html, "all", allnav, "<footer>")
+    else:
+        html = re.sub(r"<!--seo:all-->.*?<!--/seo:all-->\n?", "", html, flags=re.S)
 
     # 5. Lien vers la page confidentialité et cookies dans le pied de page
     html = put(html, "legal", f'<span><a href="{rel(depth, "confidentialite/")}">Confidentialité et cookies</a></span>', "</footer>")
@@ -326,21 +354,23 @@ def process(path):
 
 CSS = """
 /*seo*/
-.topnav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:15px;font-weight:500;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:15px;font-weight:500;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .topnav a{color:var(--muted);text-decoration:none}
 .topnav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
-.topnav .brand{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);margin-right:auto}
-.crumbs{font-size:14px;color:var(--muted);margin-bottom:-18px}
+.topnav .brand{font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink);margin-right:auto}
+.topnav .brand b{font-weight:700;color:var(--good)}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:-20px}
 .crumbs a{color:var(--muted)}
 @media (min-width:640px){.allnav .more{grid-template-columns:1fr 1fr 1fr}}
 .maj{font-size:14px;color:var(--muted)}
-.answer{border-left:3px solid var(--ink);padding:2px 0 2px 20px;gap:12px}
-.answer h2{font-size:21px}
-.answer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:66ch}
-.answer-table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
-.answer-table th,.answer-table td{text-align:left;padding:8px 20px 8px 0;border-bottom:1px solid var(--line)}
-.answer-table td+td{font-family:var(--font-num);font-size:15px}
-.answer-table th{font-weight:500;color:var(--muted);font-size:14px;border-bottom:2px solid var(--ink)}
+.answer{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 18px;gap:12px}
+.answer h2{font-size:20px}
+.answer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.answer-table{border-collapse:collapse;font-size:16px;background:var(--surface);border:1px solid var(--ink)}
+.answer-table th,.answer-table td{text-align:left;padding:8px 18px 8px 12px;border-bottom:1px dotted var(--line)}
+.answer-table td+td{text-align:right;font-weight:500}
+.answer-table th{font-weight:500;color:var(--muted);font-size:14px;background:var(--band);border-bottom:1px solid var(--ink)}
+.answer-table th+th{text-align:right}
 .answer-table caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
 .table-wrap{overflow-x:auto}
 .offres{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
@@ -349,6 +379,8 @@ CSS = """
 .offre strong{font-size:18px}
 .offre span{font-size:15px;color:var(--muted)}
 .offre a{font-weight:600;color:var(--accent);align-self:flex-start}
+.aff{padding:12px 18px;border-top:1px solid var(--line);font-size:15px;max-width:none}
+.aff small{color:var(--muted);font-size:13px}
 /*/seo*/
 """
 
