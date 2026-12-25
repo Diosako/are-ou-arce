@@ -7,6 +7,8 @@ import json
 import pathlib
 import re
 
+from rubriques import POPULAIRES, RUB, rubrique
+
 BASE = "https://combien-net.fr/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -54,13 +56,7 @@ PAGES = {
 }
 
 # Rubriques du bas de page et de l'accueil : (titre, pages dans l'ordre)
-RUBRIQUES = [
-    ("Salariés", ["salaire-brut-net/", "net-en-brut/", "brut-annuel/", "brut-net/", "smic-net/", "taux-horaire-brut-net/", "heures-supplementaires-net/", "prime-brut-net/", "salaire-interim-net/", "prime-precarite-cdd/", "impot-2027/"]),
-    ("Micro-entrepreneurs", ["revenu-net-micro-entrepreneur/", "net/", "brut-net-auto-entrepreneur/", "salaire-auto-entrepreneur/", "micro-entrepreneur-2027/", "acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "cotisations-plateformes-2027/", "uber-eats-urssaf-2027/", "malt-urssaf-2027/", "versement-liberatoire-micro-entreprise/", "micro-bnc/"]),
-    ("Factures et TVA", ["facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "tva-non-applicable-cibs/", "seuil-tva-auto-entrepreneur/", "logiciel-facturation-gratuit-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/"]),
-    ("Freelances", ["tarif-journalier-freelance/", "tjm/", "taux-horaire-freelance/", "combien-facturer-freelance/", "jours-factures-freelance/", "tjm-ht-ou-ttc/"]),
-    ("Aides et chômage", ["prime-activite/", "allocation-chomage/", "are-ou-arce/"]),
-]
+RUBRIQUES = [(d["nom"], [p for _, g in d["groupes"] for p in g]) for d in RUB.values()]
 assert sorted(p for _, l in RUBRIQUES for p in l) == sorted(PAGES), set(PAGES) ^ {p for _, l in RUBRIQUES for p in l}
 
 # Partenaires recommandés. « aff » = lien affilié (None tant que le programme n'est pas validé).
@@ -279,10 +275,6 @@ def visuel(slug):
     return n if (ROOT / "assets" / "partage" / f"{n}.png").exists() else "accueil"
 
 
-MENU = [("salaire-brut-net/", "Salaire net"), ("brut-annuel/", "Salaire annuel"), ("revenu-net-micro-entrepreneur/", "Micro-entrepreneur"), ("facture-auto-entrepreneur/", "Facture gratuite"),
-        ("tarif-journalier-freelance/", "TJM"), ("prime-activite/", "Prime d'activité"), ("allocation-chomage/", "Chômage")]
-
-
 def block(name, content):
     return f"<!--seo:{name}-->{content}<!--/seo:{name}-->"
 
@@ -308,6 +300,11 @@ def crumbs(slug, title):
     for hub in ("net/", "tjm/", "brut-net/", "net-en-brut/", "brut-annuel/", "smic-net/"):
         if slug.startswith(hub) and slug != hub:
             items.append((PAGES[hub][0], hub))
+    rub = rubrique(slug) if slug else None
+    if rub and rub != slug:
+        items.insert(1, (RUB[rub]["nom"], rub))
+    if slug in RUB:
+        title = RUB[slug]["nom"]
     if slug:
         items.append((PAGES.get(slug, (title,))[0], slug))
     return items
@@ -380,24 +377,24 @@ def process(path):
     else:
         html = re.sub(r"<!--seo:adsense-->.*?<!--/seo:adsense-->\n?", "", html, flags=re.S)
 
-    # 0. Pages avec CSS en ligne (accueil) : ajouter les styles de navigation
-    if "assets/style.css" not in html:
-        html = put(html, "css", "<style>" + CSS.replace("/*seo*/", "").replace("/*/seo*/", "") + "</style>", "</head>")
-
-    # 1. Barre de navigation en haut de page
-    nav = (f'<nav class="topnav" aria-label="Navigation principale"><a class="brand" href="{rel(depth, "")}">combien-<b>net</b>.fr</a>'
-           + "".join(f'<a href="{rel(depth, p)}">{t}</a>' for p, t in MENU) + '</nav>')
-    html = put(html, "nav", nav, '<div class="wrap">', before=False)
+    # 1. En-tête du site : marque, cinq rubriques, recherche
+    html = re.sub(r"<!--seo:nav-->.*?<!--/seo:nav-->\n?", "", html, flags=re.S)
+    ici = rubrique(slug) if slug else None
+    nav = (f'<div class="tete"><div class="in"><a class="brand" href="{rel(depth, "")}">combien-<b>net</b>.fr</a><nav class="menu" aria-label="Navigation principale">'
+           + "".join(f'<a href="{rel(depth, r)}"{" aria-current=\"true\"" if r == ici else ""}>{d["menu"]}</a>' for r, d in RUB.items())
+           + f'</nav><a class="chercher" href="{rel(depth, "")}#outils"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>Rechercher</a></div></div>')
+    html = html.replace('<div class="wrap">', block("nav", nav) + '\n<div class="wrap">', 1)
+    html = put(html, "js", f'<script defer src="{rel(depth, "")}assets/site.js"></script>', "</head>")
 
     # 2. Fil d'Ariane visible + JSON-LD (sauf accueil)
     items = crumbs(slug, h1)
     if slug:
         vis = " › ".join(
-            f'<a href="{rel(depth, s)}">{n}</a>' if i < len(items) - 1 else f'<span aria-current="page">{n if s in PAGES else h1}</span>'
+            f'<a href="{rel(depth, s)}">{n}</a>' if i < len(items) - 1 else f'<span aria-current="page">{n if s in PAGES or s in RUB else h1}</span>'
             for i, (n, s) in enumerate(items))
         html = put(html, "crumbs", f'<nav class="crumbs" aria-label="Fil d\'Ariane">{vis}</nav>', "<header>")
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": (n if (s in PAGES or i < len(items) - 1) else h1), "item": BASE + s}
+        {"@type": "ListItem", "position": i + 1, "name": (n if (s in PAGES or s in RUB or i < len(items) - 1) else h1), "item": BASE + s}
         for i, (n, s) in enumerate(items)]}] if slug else []
 
     # 3. Données structurées : site (accueil) et outils
@@ -447,72 +444,53 @@ def process(path):
         else:
             html = re.sub(r"<!--seo:outils-->.*?<!--/seo:outils-->\n?", "", html, flags=re.S)
 
-    # 4. Maillage : tous les outils et guides en bas de chaque page
-    cols = "\n".join(
-        f'    <div><h3>{t}</h3><ul>' + "".join(f'<li><a href="{rel(depth, p)}">{PAGES[p][0]}</a></li>' if p != slug else f'<li><span aria-current="page">{PAGES[p][0]}</span></li>' for p in l) + "</ul></div>"
-        for t, l in RUBRIQUES)
-    allnav = f'<section class="allnav">\n  <h2>Tous les simulateurs et guides</h2>\n  <div class="themes">\n{cols}\n  </div>\n</section>'
-    if slug not in SITE + ("",):
-        html = put(html, "all", allnav, "<footer>")
-    else:
-        html = re.sub(r"<!--seo:all-->.*?<!--/seo:all-->\n?", "", html, flags=re.S)
+    # 4. Corps de page : sommaire à gauche, contenu à droite
+    html = re.sub(r"<!--seo:(all|corps|fincorps|pied|legal)-->.*?<!--/seo:\1-->\n?", "", html, flags=re.S)
+    html = re.sub(r'<h2 id="s-\d+">', "<h2>", html)
+    if slug:  # remplacé par « Calculs proches »
+        html = re.sub(r"<section>\s*<h2>(?:Autres simulateurs|Autres outils)[^<]*</h2>(?:(?!</section>).)*</section>\n*", "", html, flags=re.S)
 
-    # 5. Lien vers la page confidentialité et cookies dans le pied de page
-    html = put(html, "legal", f'<span><a href="{rel(depth, "a-propos/")}">À propos</a> · <a href="{rel(depth, "contact/")}">Contact</a> · <a href="{rel(depth, "confidentialite/")}">Confidentialité et cookies</a></span>', "</footer>")
+    def aligner(m):  # colonnes de texte : alignées à gauche, seuls les montants vont à droite
+        cel = [re.sub("<[^>]+>", "", c) for r in re.findall(r"<tr>(.*?)</tr>", m.group(1), re.S) for c in re.findall(r"<td>(.*?)</td>", r, re.S)[1:]]
+        return ('<table class="answer-table gauche">' if any(len(c) > 32 for c in cel) else '<table class="answer-table">') + m.group(1) + "</table>"
+    html = re.sub(r'<table class="answer-table">(.*?)</table>', aligner, html, flags=re.S)
+    if slug and slug not in RUB:
+        proches = ""
+        if slug not in SITE:
+            r = rubrique(slug)
+            hub = slug.split("/")[0] + "/"
+            groupe = next(g for _, g in RUB[r]["groupes"] if hub in g)
+            tous = [p for _, g in RUB[r]["groupes"] for p in g]
+            choix = [p for p in dict.fromkeys(groupe + RUB[r]["vedettes"] + tous) if p != slug][:4]
+            proches = ('<section class="proches">\n  <h2>Calculs proches</h2>\n  <ul class="outils-liste">\n'
+                       + "\n".join(f'    <li><a href="{rel(depth, p)}"><strong>{PAGES[p][0]}</strong><span>{PAGES[p][1]}</span></a></li>' for p in choix)
+                       + f'\n  </ul>\n  <p><a class="tout" href="{rel(depth, r)}">Tous les outils « {RUB[r]["nom"]} »</a></p>\n</section>\n')
+        deb = re.search(r"\n(?:<!--seo:answer-->)?<section", html)
+        fin = html.index("<footer>")
+        avant, corps, apres = html[:deb.start() + 1], html[deb.start() + 1:fin], html[fin:]
+        k, liens = [0], []
+
+        def ancre(m):
+            k[0] += 1
+            liens.append((k[0], re.sub("<[^>]+>", "", m.group(2))))
+            return f'{m.group(1)}<h2 id="s-{k[0]}">{m.group(2)}</h2>'
+        corps = re.sub(r'(<section(?: class="(?:faq|outils)")?>\s*)<h2>(.*?)</h2>', ancre, corps, flags=re.S)
+        som = ('<nav class="sommaire" aria-label="Sur cette page"><p>Sur cette page</p>' + "".join(f'<a href="#s-{i}">{x}</a>' for i, x in liens) + "</nav>") if len(liens) > 1 else '<div class="sommaire"></div>'
+        html = avant + block("corps", f'<div class="corps">{som}<div class="contenu">') + "\n" + corps + block("fincorps", proches + "</div></div>") + "\n" + apres
+
+    # 5. Pied de page du site
+    ul = lambda l: "<ul>" + "".join(f'<li><a href="{rel(depth, p)}">{n}</a></li>' for p, n in l) + "</ul>"
+    pied = ('<div class="pied"><div class="in"><div class="mot"><a class="brand" href="' + rel(depth, "") + '">combien-<b>net</b>.fr</a><p>Site indépendant, sans lien avec l\'administration. Estimations indicatives, calculées dans votre navigateur.</p></div>'
+            + "<div><h2>Rubriques</h2>" + ul([(r, d["nom"]) for r, d in RUB.items()]) + "</div>"
+            + "<div><h2>Les plus utiles</h2>" + ul([(p, PAGES[p][0]) for p in POPULAIRES]) + "</div>"
+            + "<div><h2>Le site</h2>" + ul([("a-propos/", "À propos"), ("contact/", "Contact"), ("confidentialite/", "Confidentialité et cookies")]) + "</div></div></div>")
+    html = re.sub(r"</footer>\s*</div>\n?", lambda m: "</footer>\n</div>\n" + block("pied", pied) + "\n", html, count=1)
 
     path.write_text(typo(html), encoding="utf-8")
     return True
 
 
-CSS = """
-/*seo*/
-.topnav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:15px;font-weight:500;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.topnav a{color:var(--muted);text-decoration:none}
-.topnav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
-.topnav .brand{font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink);margin-right:auto}
-.topnav .brand b{font-weight:700;color:var(--good)}
-.crumbs{font-size:14px;color:var(--muted);margin-bottom:-20px}
-.crumbs a{color:var(--muted)}
-.themes{columns:1;column-gap:28px}
-.themes>div{break-inside:avoid;padding-bottom:26px}
-@media (min-width:560px){.themes{columns:2}}
-@media (min-width:960px){.themes{columns:4}}
-.themes h3{font-size:16px;padding-bottom:7px;border-bottom:2px solid var(--ink)}
-.themes ul{list-style:none;margin:0;padding:0}
-.themes li a,.themes li span{display:block;padding:9px 0;border-bottom:1px dotted var(--line);font-size:15.5px;line-height:1.35;color:var(--ink);text-decoration:none}
-.themes li span{color:var(--muted)}
-.themes li a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.15em}
-.maj{font-size:14px;color:var(--muted)}
-.answer{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 18px;gap:12px}
-.answer h2{font-size:20px}
-.answer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
-.answer-table{border-collapse:collapse;font-size:16px;background:var(--surface);border:1px solid var(--ink)}
-.answer-table th,.answer-table td{text-align:left;padding:8px 18px 8px 12px;border-bottom:1px dotted var(--line)}
-.answer-table td+td{text-align:right;font-weight:500}
-.answer-table th{font-weight:500;color:var(--muted);font-size:14px;background:var(--band);border-bottom:1px solid var(--ink)}
-.answer-table th+th{text-align:right}
-.answer-table caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
-.table-wrap{overflow-x:auto}
-@media (max-width:480px){.answer-table{font-size:15px;width:100%}.answer-table th,.answer-table td{padding:8px 7px 8px 9px}.answer-table th{font-size:13px;line-height:1.3}}
-.nb{white-space:nowrap}
-@media (max-width:760px){.answer-table.large thead{display:none}.answer-table.large tr{display:block;padding:12px;border-bottom:1px solid var(--ink)}.answer-table.large td{display:block;padding:2px 0;border:0;text-align:left}.answer-table.large td:first-child{font-size:18px;font-weight:600}
-.answer-table.large td:nth-child(2)::before{content:"Offre à 0 € : ";color:var(--muted)}.answer-table.large td:nth-child(4)::before{content:"Émission électronique : ";color:var(--muted)}.answer-table.large td:nth-child(5)::before{content:"Première offre payante : ";color:var(--muted)}}
-.offres{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:640px){.offres{grid-template-columns:1fr 1fr}}
-.offre{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
-.offre strong{font-size:18px}
-.offre span{font-size:15px;color:var(--muted)}
-.offre a{font-weight:600;color:var(--accent);align-self:flex-start}
-.aff{padding:12px 18px;border-top:1px solid var(--line);font-size:15px;max-width:none}
-.aff small{color:var(--muted);font-size:13px}
-/*/seo*/
-"""
-
-
 def main():
-    css = ROOT / "assets" / "style.css"
-    s = re.sub(r"\n/\*seo\*/.*?/\*/seo\*/\n", "", css.read_text(encoding="utf-8"), flags=re.S)
-    css.write_text(s.rstrip("\n") + "\n" + CSS, encoding="utf-8")
     write_ads_txt()
     n = sum(process(p) for p in sorted(ROOT.rglob("index.html")) if ".git" not in p.parts)
     print(n, "pages traitées")

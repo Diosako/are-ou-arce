@@ -83,5 +83,15 @@ with sync_playwright() as pw:
               ("malt-urssaf-2027/", [("tjm", 500), ("j", 10), ("act", "cipav"), ("acre", "avant"), ("vl", True)], ["vir", "rU", "rV"]),
               ("cotisations-plateformes-2027/", [("ca", 600), ("com", 16.6667), ("act", "bicCom"), ("vl", True), ("direct", 100)], ["rVir", "pre", "rDirU"])]:
         print(a[0] or "accueil", a[1], "→", go(*a))
+    # Recherche et changement de profil sur l'accueil
+    pg.goto("http://127.0.0.1:8765/"); pg.locator("input[value=ae]").check(force=True); pg.fill("#amt", "3000")
+    if re.sub(r"\s", " ", pg.inner_text("#net")) != "2 361 €": err.append("accueil auto-entrepreneur : " + pg.inner_text("#net"))
+    for q, attendu in [("35 000 brut par an", "brut-annuel/35000-euros/"), ("2000 net en brut", "net-en-brut/2000-euros/"), ("35k", "brut-annuel/35000-euros/"), ("chomage", "allocation-chomage/"), ("faire une facture", "facture-auto-entrepreneur/"),
+                       ("caf", "prime-activite/"), ("tjm 400", "tjm/400-euros/"), ("smic", "smic-net/"), ("livreur", "uber-eats-urssaf-2027/"), ("impot", "impot-2027/"), ("salaire net", "salaire-brut-net/"), ("fiche de paie", "salaire-brut-net/")]:
+        pg.fill(".accueil-cherche input", q); pg.wait_for_timeout(120)
+        r = pg.eval_on_selector_all(".accueil-cherche .trouve a", "l=>l.map(a=>a.getAttribute('href'))")
+        print("recherche", q, "→", [x.split("8765/")[1] for x in r[:3]])
+        if not r or not r[0].endswith("/" + attendu): err.append(f"recherche {q} : {r[:1]}")
+    pg.goto("http://127.0.0.1:8765/salarie/"); pg.click(".chercher"); pg.fill("dialog input", "devis"); pg.wait_for_timeout(150); pg.keyboard.press("Enter"); pg.wait_for_url("**/devis-auto-entrepreneur/")
     err += js; b.close()
 print(len(pages), "pages contrôlées,", len(err), "problème(s)"); print("\n".join(err[:60]))

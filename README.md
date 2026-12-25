@@ -15,5 +15,6 @@ tools/regenerer.sh sans-test   # sans les tests
 python3 tests/test_facture.py  # factures et devis PDF (Playwright + Chrome)
 ```
 
+`tools/rubriques.py` définit les cinq rubriques (menu, pages de rubrique, accueil, pied de page, recherche).
 `tools/seo.py` passe toujours en dernier : navigation, maillage, données structurées.
-Pour ajouter une page : la créer dans un générateur, puis l'ajouter à `PAGES` et `RUBRIQUES` dans `tools/seo.py`, à `index.html` et à `llms.txt`.
+Pour ajouter une page : la créer dans un générateur, puis l'ajouter à `PAGES` dans `tools/seo.py`, à un groupe de `tools/rubriques.py` et à `llms.txt`.

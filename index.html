@@ -11,55 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<style>
-/* Accueil : le simulateur rapide est une fiche de paie */
-.home .wrap{gap:40px}
-.home header{gap:8px}
-.slip{display:grid;grid-template-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
-.slip-in{display:grid;gap:18px;padding:18px;border-bottom:1px solid var(--ink)}
-.who{border:0;padding:0;margin:0;display:grid;gap:12px;min-width:0}
-.who legend{font-weight:600;margin-bottom:8px;padding:0;font-size:16px}
-.grp{display:grid;gap:5px}
-.grp small{font-size:14px;color:var(--muted)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--ink)}
-.seg label{cursor:pointer;min-width:0}
-.seg label+label{border-left:1px solid var(--ink)}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:grid;place-items:center;min-height:44px;padding:0 6px;font-size:15px;font-weight:500;text-align:center}
-.seg input:checked+span{background:var(--ink);color:var(--surface);font-weight:600}
-.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:-3px}
-.amount{display:grid;gap:6px}
-.amount label{font-weight:600}
-.money{position:relative}
-.money input{font-size:28px;font-weight:600;padding:12px 88px 12px 12px}
-.money span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
-.slip-out{display:flex;flex-direction:column}
-.bul{width:100%;border-collapse:collapse;font-size:16px}
-.bul th{font-weight:500;font-size:14px;color:var(--muted);text-align:left;background:var(--band);padding:9px 18px;border-bottom:1px solid var(--ink)}
-.bul td{padding:11px 18px;border-bottom:1px dotted var(--line)}
-.bul th+th,.bul td+td{text-align:right;white-space:nowrap}
-.bul .minus td:last-child{color:var(--minus)}
-.netbox{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 18px 8px;padding:12px 14px;border:2px solid var(--ink)}
-.netbox span{font-weight:600}
-.netbox output{font-size:clamp(34px,8vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1;padding:0 .14em;margin-right:-.14em;
-  background:linear-gradient(98deg,transparent .12em,var(--fluo) .16em,var(--fluo) calc(100% - .16em),transparent calc(100% - .12em)) 0 70%/100% 58% no-repeat}
-.netbox output small{font-size:16px;font-weight:500;letter-spacing:0}
-.slip-out .note{padding:4px 18px 0}
-a.go{display:flex;align-items:center;justify-content:center;min-height:46px;margin:14px 18px 18px;padding:0 18px;background:var(--ink);color:var(--surface);font-weight:600;text-decoration:none}
-a.go:hover{background:var(--accent);color:var(--accent-ink)}
-.cols{display:grid;gap:28px 32px;grid-template-columns:minmax(0,1fr)}
-.col h3{font-size:19px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.col h3 small{font-size:14px;font-weight:400;color:var(--muted)}
-.col a{display:grid;gap:2px;padding:11px 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
-.col a strong{font-weight:600}
-.col a:hover strong{color:var(--accent);text-decoration:underline;text-underline-offset:.15em}
-.col a span{font-size:15px;color:var(--muted)}
-@media (min-width:820px){
-  .slip{grid-template-columns:320px minmax(0,1fr)}
-  .slip-in{border-bottom:0;border-right:1px solid var(--ink);padding:20px}
-  .cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:36px 40px}
-}
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Combien reste-t-il net sur un salaire brut ?","acceptedAnswer":{"@type":"Answer","text":"Environ 79 % du brut dans le privé, avant la mutuelle et le prélèvement à la source. En 2027, 2 500 € brut donnent 1 979 € net, cadre ou non-cadre."}},
 {"@type":"Question","name":"Combien reste-t-il net à un micro-entrepreneur ?","acceptedAnswer":{"@type":"Answer","text":"Avant impôt, environ 87,6 % du chiffre d'affaires en vente de marchandises, 78,7 % en prestations de services et 74,2 % en activité libérale, après cotisations sociales et formation professionnelle 2027."}},
@@ -67,118 +18,90 @@ a.go:hover{background:var(--accent);color:var(--accent-ink)}
 <!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Combien Net : brut en net, revenu net freelance et TJM 2027"><meta property="og:description" content="Combien Net : salarié, micro-entrepreneur ou freelance, calculez en 5 secondes ce qu'il vous reste en net en 2027. Brut en net, revenu net, TJM, ARE ou ARCE."><meta property="og:url" content="https://combien-net.fr/"><meta property="og:image" content="https://combien-net.fr/assets/partage/accueil.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large"><!--/seo:og-->
 <!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Combien Net", "alternateName": ["combien-net.fr", "Combien-Net", "CombienNet"], "url": "https://combien-net.fr/", "inLanguage": "fr-FR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Combien Net : brut en net, revenu net freelance et TJM 2027", "url": "https://combien-net.fr/", "inLanguage": "fr-FR", "description": "Combien Net : salarié, micro-entrepreneur ou freelance, calculez en 5 secondes ce qu'il vous reste en net en 2027. Brut en net, revenu net, TJM, ARE ou ARCE.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
 <!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:js--><script defer src="./assets/site.js"></script><!--/seo:js-->
 </head>
 <body class="home">
+<!--seo:nav--><div class="tete"><div class="in"><a class="brand" href="./">combien-<b>net</b>.fr</a><nav class="menu" aria-label="Navigation principale"><a href="salarie/">Salarié</a><a href="auto-entrepreneur/">Auto-entrepreneur</a><a href="facturation/">Factures</a><a href="freelance/">Freelance</a><a href="aides-chomage/">Aides</a></nav><a class="chercher" href="./#outils"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>Rechercher</a></div></div><!--/seo:nav-->
 <div class="wrap">
-<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="./">combien-<b>net</b>.fr</a><a href="salaire-brut-net/">Salaire net</a><a href="brut-annuel/">Salaire annuel</a><a href="revenu-net-micro-entrepreneur/">Micro-entrepreneur</a><a href="facture-auto-entrepreneur/">Facture gratuite</a><a href="tarif-journalier-freelance/">TJM</a><a href="prime-activite/">Prime d'activité</a><a href="allocation-chomage/">Chômage</a></nav><!--/seo:nav-->
 <header>
   <h1>Combien il vous reste en net</h1>
-  <p class="lead">Salarié, micro-entrepreneur ou freelance : tapez un montant, la fiche se remplit. Gratuit, sans compte, le calcul reste dans votre navigateur.</p>
+  <p class="lead">Entrez votre salaire ou votre chiffre d'affaires. Gratuit et sans compte.</p>
 <!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
 </header>
 
-<form class="slip" id="quick" onsubmit="return false">
-  <div class="slip-in">
-    <fieldset class="who">
+<form class="rapide" id="quick" onsubmit="return false">
+  <div class="gauche">
+    <fieldset>
       <legend>Vous êtes</legend>
-      <div class="grp"><small>Salarié</small>
-        <div class="seg">
-          <label><input type="radio" name="st" value="nc" checked><span>Non-cadre</span></label>
-          <label><input type="radio" name="st" value="ca"><span>Cadre</span></label>
-        </div>
-      </div>
-      <div class="grp"><small>Micro-entrepreneur</small>
-        <div class="seg">
-          <label><input type="radio" name="st" value="se"><span>Services</span></label>
-          <label><input type="radio" name="st" value="li"><span>Libéral</span></label>
-          <label><input type="radio" name="st" value="ve"><span>Vente</span></label>
-        </div>
+      <div class="seg">
+        <label><input type="radio" name="pr" value="sal" checked><span>Salarié</span></label>
+        <label><input type="radio" name="pr" value="ae"><span>Auto-entrepreneur</span></label>
       </div>
     </fieldset>
-    <div class="amount">
+    <fieldset id="g-sal">
+      <legend>Votre statut</legend>
+      <div class="seg">
+        <label><input type="radio" name="st" value="nc" checked><span>Non-cadre</span></label>
+        <label><input type="radio" name="st" value="ca"><span>Cadre</span></label>
+      </div>
+    </fieldset>
+    <fieldset id="g-ae" hidden>
+      <legend>Votre activité</legend>
+      <div class="seg">
+        <label><input type="radio" name="st" value="se"><span>Services</span></label>
+        <label><input type="radio" name="st" value="li"><span>Libéral</span></label>
+        <label><input type="radio" name="st" value="ve"><span>Vente</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
       <label for="amt" id="amt-label">Salaire brut mensuel</label>
-      <div class="money"><input id="amt" type="number" inputmode="decimal" min="0" step="50" value="2500"><span>€ par mois</span></div>
+      <div class="money"><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="2500"><span>€ par mois</span></div>
     </div>
   </div>
-  <div class="slip-out" aria-live="polite">
-    <table class="bul">
-      <thead><tr><th>Libellé</th><th>Taux</th><th>Montant</th></tr></thead>
-      <tbody>
-        <tr><td id="l-in">Salaire brut</td><td></td><td id="v-in">2 500 €</td></tr>
-        <tr class="minus"><td id="l-out">Cotisations salariales</td><td id="t-out">20,8 %</td><td id="v-out">− 521 €</td></tr>
-      </tbody>
-    </table>
-    <div class="netbox"><span id="l-net">Net à payer avant impôt</span><output id="net">1 979 <small>€</small></output></div>
-    <p class="note" id="note">Montant mensuel, avant prélèvement à la source et hors mutuelle.</p>
-    <a class="go" id="more" href="salaire-brut-net/">Voir le calcul détaillé</a>
+  <div class="netbox" aria-live="polite">
+    <span id="l-net">Net par mois, avant impôt</span>
+    <output id="net">1 979 €</output>
+    <p><span id="l-out">Cotisations salariales</span> : <span id="v-out">521 €</span>, soit <span id="t-out">20,8 %</span></p>
+    <a class="go" id="more" href="salaire-brut-net/">Affiner avec impôt et mutuelle</a>
   </div>
 </form>
 
-<section class="profiles">
-  <h2>Tous les calculs, selon votre situation</h2>
-  <div class="cols">
-    <div class="col">
-      <h3>Salarié <small>11 outils</small></h3>
-      <a href="salaire-brut-net/"><strong>Salaire brut en net</strong><span>Non-cadre, cadre, fonction publique</span></a>
-      <a href="net-en-brut/"><strong>Net en brut</strong><span>Le brut à demander pour le net voulu</span></a>
-      <a href="brut-annuel/"><strong>Salaire annuel brut en net</strong><span>En k€, sur 12, 13 ou 14 mois, après impôt</span></a>
-      <a href="brut-net/"><strong>Tableau brut en net</strong><span>De 1 500 € à 10 000 € brut par mois</span></a>
-      <a href="smic-net/"><strong>SMIC net 2027</strong><span>Temps plein, temps partiel, 39 heures</span></a>
-      <a href="prime-brut-net/"><strong>Prime brute en net</strong><span>13e mois, prime exceptionnelle, prime Macron</span></a>
-      <a href="heures-supplementaires-net/"><strong>Heures supplémentaires</strong><span>Le net avec majoration et exonération</span></a>
-      <a href="taux-horaire-brut-net/"><strong>Taux horaire brut en net</strong><span>Le net de l'heure et du mois</span></a>
-      <a href="salaire-interim-net/"><strong>Salaire intérim</strong><span>Avec IFM et congés payés</span></a>
-      <a href="prime-precarite-cdd/"><strong>Prime de précarité CDD</strong><span>Le net versé à la fin du contrat</span></a>
-      <a href="impot-2027/"><strong>Impôt 2027</strong><span>Votre impôt sur les revenus de 2026</span></a>
+<section id="outils">
+  <h2>Que <span class="nb">voulez-vous</span> calculer ?</h2>
+  <div class="cherche accueil-cherche" id="recherche" hidden>
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+    <input type="search" aria-label="Rechercher un calcul" placeholder="Ex. : 35 000 brut par an" autocomplete="off">
+    <ul class="trouve" data-vide="1"></ul>
+  </div>
+  <div class="familles">
+    <!--gen:familles-->
+    <div class="famille">
+      <h3><a href="salarie/">Salarié</a></h3>
+      <ul><li><a href="salaire-brut-net/">Salaire brut en net</a></li><li><a href="net-en-brut/">Net en brut</a></li><li><a href="brut-annuel/">Salaire annuel brut en net</a></li><li><a href="smic-net/">SMIC net 2027</a></li></ul>
+      <a class="tout" href="salarie/">Voir les 11 outils</a>
     </div>
-    <div class="col">
-      <h3>Micro-entrepreneur <small>12 outils</small></h3>
-      <a href="revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
-      <a href="micro-entrepreneur-2027/"><strong>Ce qui change en 2027</strong><span>Plateformes, factures, TVA</span></a>
-      <a href="acre-auto-entrepreneur/"><strong>ACRE 2027</strong><span>Taux, durée et cotisations économisées</span></a>
-      <a href="plafond-auto-entrepreneur/"><strong>Plafond de chiffre d'affaires</strong><span>83 600 € ou 203 100 €, au prorata</span></a>
-      <a href="cotisations-plateformes-2027/"><strong>Plateformes 2027</strong><span>Le virement après commission et Urssaf</span></a>
-      <a href="uber-eats-urssaf-2027/"><strong>Uber Eats et Urssaf</strong><span>Le virement et le revenu de l'heure</span></a>
-      <a href="malt-urssaf-2027/"><strong>Malt et Urssaf</strong><span>Ce que vous recevrez par mission</span></a>
-      <a href="net/"><strong>Tableaux du net</strong><span>De 500 € à 7 000 € de chiffre d'affaires</span></a>
-      <a href="brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
-      <a href="salaire-auto-entrepreneur/"><strong>Salaire auto-entrepreneur</strong><span>Le net par mois et le maximum possible</span></a>
-      <a href="versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
-      <a href="micro-bnc/"><strong>Micro-BNC 2027</strong><span>Le net en activité libérale</span></a>
+    <div class="famille">
+      <h3><a href="auto-entrepreneur/">Auto-entrepreneur</a></h3>
+      <ul><li><a href="revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="acre-auto-entrepreneur/">ACRE 2027</a></li><li><a href="plafond-auto-entrepreneur/">Plafond micro-entreprise 2027</a></li><li><a href="micro-entrepreneur-2027/">Micro-entrepreneur 2027</a></li></ul>
+      <a class="tout" href="auto-entrepreneur/">Voir les 12 outils</a>
     </div>
-    <div class="col">
-      <h3>Factures et TVA <small>7 outils</small></h3>
-      <a href="facture-auto-entrepreneur/"><strong>Facture gratuite</strong><span>PDF, Excel ou Word, sans compte</span></a>
-      <a href="devis-auto-entrepreneur/"><strong>Devis gratuit</strong><span>Prêt à signer, puis transformé en facture</span></a>
-      <a href="tva-non-applicable-cibs/"><strong>Mention de TVA 2027</strong><span>Art. <span class="nb">L. 233-3</span> du CIBS, à copier</span></a>
-      <a href="seuil-tva-auto-entrepreneur/"><strong>Seuil de TVA 2027</strong><span>Quand devrez-vous la facturer ?</span></a>
-      <a href="logiciel-facturation-gratuit-auto-entrepreneur/"><strong>Logiciels de facturation gratuits</strong><span>6 plateformes agréées comparées</span></a>
-      <a href="facturation-electronique-micro-entrepreneur/"><strong>Facturation électronique</strong><span>Dates, obligations et outils</span></a>
-      <a href="compte-pro-micro-entrepreneur/"><strong>Compte pro</strong><span>Obligatoire ou pas, et quelle offre</span></a>
+    <div class="famille">
+      <h3><a href="facturation/">Factures et TVA</a></h3>
+      <ul><li><a href="facture-auto-entrepreneur/">Facture gratuite</a></li><li><a href="devis-auto-entrepreneur/">Devis gratuit</a></li><li><a href="tva-non-applicable-cibs/">Mention TVA 2027</a></li></ul>
+      <a class="tout" href="facturation/">Voir les 7 outils</a>
     </div>
-    <div class="col">
-      <h3>Freelance <small>6 outils</small></h3>
-      <a href="tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour pour votre revenu visé</span></a>
-      <a href="tjm/"><strong>Net selon le TJM</strong><span>De 150 € à 800 € par jour</span></a>
-      <a href="taux-horaire-freelance/"><strong>Taux horaire</strong><span>Votre prix de l'heure</span></a>
-      <a href="combien-facturer-freelance/"><strong>Combien facturer</strong><span>La méthode en 4 étapes</span></a>
-      <a href="jours-factures-freelance/"><strong>Jours facturés par an</strong><span>Combien de jours réellement</span></a>
-      <a href="tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer</span></a>
+    <div class="famille">
+      <h3><a href="freelance/">Freelance</a></h3>
+      <ul><li><a href="tarif-journalier-freelance/">Tarif journalier (TJM)</a></li><li><a href="tjm/">Net selon le TJM</a></li><li><a href="taux-horaire-freelance/">Taux horaire freelance</a></li></ul>
+      <a class="tout" href="freelance/">Voir les 6 outils</a>
     </div>
-    <div class="col">
-      <h3>Aides et chômage <small>3 outils</small></h3>
-      <a href="prime-activite/"><strong>Prime d'activité</strong><span>Montant et salaire maximum selon votre foyer</span></a>
-      <a href="allocation-chomage/"><strong>Allocation chômage</strong><span>Montant net et durée selon votre salaire</span></a>
-      <a href="are-ou-arce/"><strong>ARE ou ARCE</strong><span>Vous quittez le salariat pour créer ? Comparez vos aides</span></a>
+    <div class="famille">
+      <h3><a href="aides-chomage/">Aides et chômage</a></h3>
+      <ul><li><a href="prime-activite/">Prime d'activité 2027</a></li><li><a href="allocation-chomage/">Allocation chômage</a></li><li><a href="are-ou-arce/">ARE ou ARCE</a></li></ul>
     </div>
+    <!--/gen:familles-->
   </div>
 </section>
-
-<div class="cta">
-  <h2>Un bon calcul ne sert à rien sans clients</h2>
-  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
-  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
-</div>
 
 <section class="faq">
   <h2>Questions fréquentes</h2>
@@ -187,27 +110,33 @@ a.go:hover{background:var(--accent);color:var(--accent-ink)}
   <details><summary>Les simulateurs sont-ils gratuits ?</summary><p>Oui, tous les simulateurs sont gratuits, sans inscription, et les calculs se font dans votre navigateur.</p></details>
 </section>
 
+<div class="cta">
+  <h2>Un bon calcul ne sert à rien sans clients</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
 <footer>
   <span>Sources : <a href="https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/les-cotisations-sociales/taux-cotisations-ae-ac.html" target="_blank" rel="noopener">Urssaf</a>, <a href="https://www.service-public.fr/particuliers/vosdroits/F2302" target="_blank" rel="noopener">Service-Public</a>. Estimations indicatives, mises à jour en décembre 2026.</span>
-<!--seo:legal--><span><a href="a-propos/">À propos</a> · <a href="contact/">Contact</a> · <a href="confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
 </footer>
 </div>
+<!--seo:pied--><div class="pied"><div class="in"><div class="mot"><a class="brand" href="./">combien-<b>net</b>.fr</a><p>Site indépendant, sans lien avec l'administration. Estimations indicatives, calculées dans votre navigateur.</p></div><div><h2>Rubriques</h2><ul><li><a href="salarie/">Salarié</a></li><li><a href="auto-entrepreneur/">Auto-entrepreneur</a></li><li><a href="facturation/">Factures et TVA</a></li><li><a href="freelance/">Freelance</a></li><li><a href="aides-chomage/">Aides et chômage</a></li></ul></div><div><h2>Les plus utiles</h2><ul><li><a href="salaire-brut-net/">Salaire brut en net</a></li><li><a href="net-en-brut/">Net en brut</a></li><li><a href="revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="facture-auto-entrepreneur/">Facture gratuite</a></li><li><a href="prime-activite/">Prime d'activité 2027</a></li><li><a href="allocation-chomage/">Allocation chômage</a></li></ul></div><div><h2>Le site</h2><ul><li><a href="a-propos/">À propos</a></li><li><a href="contact/">Contact</a></li><li><a href="confidentialite/">Confidentialité et cookies</a></li></ul></div></div></div><!--/seo:pied-->
 <script src="assets/paie.js"></script>
 <script>
 (function(){
-  var paie=function(c){return function(v){return salairePrive(v,c).net}},taux=function(t){return function(v){return v*t}};
-  var R={nc:[paie(false),"Salaire brut mensuel","salaire-brut-net/","Salaire brut","Cotisations salariales"],ca:[paie(true),"Salaire brut mensuel","salaire-brut-net/","Salaire brut","Cotisations salariales"],
-         se:[taux(.787),"Chiffre d'affaires mensuel","revenu-net-micro-entrepreneur/","Chiffre d'affaires encaissé","Cotisations Urssaf et formation"],li:[taux(.742),"Chiffre d'affaires mensuel","revenu-net-micro-entrepreneur/","Chiffre d'affaires encaissé","Cotisations Urssaf et formation"],
-         ve:[taux(.876),"Chiffre d'affaires mensuel","revenu-net-micro-entrepreneur/","Chiffre d'affaires encaissé","Cotisations Urssaf et formation"]};
-  var f=document.getElementById("quick"),amt=document.getElementById("amt");
-  var $=function(id){return document.getElementById(id)};
-  var fmt=function(n){return Math.round(n).toLocaleString("fr-FR")};
-  function up(){var r=R[f.st.value],v=Math.max(0,parseFloat(amt.value)||0),n=r[0](v),p=v?Math.round((1-n/v)*1000)/10:0,sal=f.st.value.length&&(f.st.value=="nc"||f.st.value=="ca");
-    $("amt-label").textContent=r[1];$("more").href=r[2];
-    $("l-in").textContent=r[3];$("v-in").textContent=fmt(v)+" €";
-    $("l-out").textContent=r[4];$("t-out").textContent=String(p).replace(".",",")+" %";$("v-out").textContent="− "+fmt(v-n)+" €";
-    $("l-net").textContent=sal?"Net à payer avant impôt":"Revenu net avant impôt";
-    $("net").innerHTML=fmt(n)+" <small>€</small>"}
+  var C="Cotisations salariales",U="Cotisations Urssaf",$=function(id){return document.getElementById(id)},f=$("quick"),amt=$("amt"),avant="sal";
+  var R={nc:function(v){return salairePrive(v,false).net},ca:function(v){return salairePrive(v,true).net},se:function(v){return v*.787},li:function(v){return v*.742},ve:function(v){return v*.876}};
+  var fmt=function(n){return Math.round(n).toLocaleString("fr-FR")+"\u00a0€"};
+  function up(){
+    var sal=f.pr.value==="sal";
+    if(f.pr.value!==avant){avant=f.pr.value;f.st.value=sal?"nc":"se"}
+    $("g-sal").hidden=!sal;$("g-ae").hidden=sal;
+    var v=Math.max(0,parseFloat(amt.value)||0),n=R[f.st.value](v);
+    $("amt-label").textContent=sal?"Salaire brut mensuel":"Chiffre d'affaires mensuel";
+    $("more").href=sal?"salaire-brut-net/":"revenu-net-micro-entrepreneur/";
+    $("more").textContent=sal?"Affiner avec impôt et mutuelle":"Affiner avec impôt et ACRE";
+    $("l-out").textContent=sal?C:U;$("v-out").textContent=fmt(v-n);$("t-out").textContent=(v?Math.round((1-n/v)*1000)/10:0).toLocaleString("fr-FR")+"\u00a0%";
+    $("net").textContent=fmt(n)}
   f.addEventListener("input",up);f.addEventListener("change",up);up();
 })();
 </script>
