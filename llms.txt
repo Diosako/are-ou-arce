@@ -28,6 +28,7 @@ Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (coti
 
 ## Guides
 
+- [Logiciels de facturation gratuits pour auto-entrepreneur](https://combien-net.fr/logiciel-facturation-gratuit-auto-entrepreneur/): Abby, Indy, Pennylane, Qonto, Shine et Tiime comparés (offres à 0 €, plateformes agréées, émission électronique)
 - [Mention « TVA non applicable » en 2027](https://combien-net.fr/tva-non-applicable-cibs/): « TVA non applicable, art. L. 233-3 du CIBS » à partir du 1er janvier 2027 (et non L. 223-3) ; l'ancienne mention art. 293 B du CGI est acceptée jusqu'au 30 juin 2028
 
 - [Micro-entrepreneur 2027](https://combien-net.fr/micro-entrepreneur-2027/): ce qui change au 1er janvier (plateformes, mention de TVA art. L. 233-3 du CIBS, facture électronique)

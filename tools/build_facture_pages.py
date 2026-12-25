@@ -72,7 +72,7 @@ ELEC = """
 <section>
   <h2>Facture PDF ou facture électronique ?</h2>
   <p>Jusqu'au 31 août 2027, vous pouvez envoyer vos factures en PDF par mail, à des clients professionnels ou particuliers. À partir du <strong>1er septembre 2027</strong>, les factures aux clients professionnels établis en France devront être émises par une plateforme agréée. Un PDF envoyé par mail ne suffira plus pour eux. Pour un particulier, le PDF reste possible, mais vos ventes devront être transmises par la plateforme.</p>
-  <p>Vous devez déjà avoir une plateforme agréée pour recevoir les factures de vos fournisseurs depuis le 1er septembre 2026. Plusieurs ont une offre gratuite : <a href="../facturation-electronique-micro-entrepreneur/">voir le calendrier et les outils</a>.</p>
+  <p>Vous devez déjà avoir une plateforme agréée pour recevoir les factures de vos fournisseurs depuis le 1er septembre 2026. Plusieurs ont une offre gratuite : <a href="../logiciel-facturation-gratuit-auto-entrepreneur/">comparer les 6 offres à 0 €</a>.</p>
   <!--seo:offres-facturation-->
 </section>
 """
@@ -201,6 +201,42 @@ $('form').addEventListener('input',render);$('form').addEventListener('change',r
          body, faq, f"{SPT}, bulletin officiel des finances publiques", "Dépasser un seuil, c'est d'abord avoir des clients.", (), script)
 
 
+# ------------------------------------------------------------------ comparatif des logiciels gratuits
+def logiciels():
+    from seo import PARTNERS, partner_link
+    lien = lambda k, nom, url: partner_link(PARTNERS[k], nom) if k else f'<a href="{url}" target="_blank" rel="noopener nofollow">{nom}</a>'
+    T = [(None, "Abby", "https://abby.fr/", "Basique", "Pas d'envoi des factures par mail ni de déclaration Urssaf", "Annoncée avant septembre 2027", "9 € HT par mois, à l'année"),
+         ("indy", "Indy", "", "Essentiel", "Devis et factures illimités, comptabilité, compte pro avec carte", "Annoncée avant septembre 2027", "9 € HT par mois, à l'année"),
+         (None, "Pennylane", "https://www.pennylane.com/fr/", "Free, réservée aux micro-entreprises", "1 utilisateur, 1 200 factures par an", "Sur demande", "7 € HT par mois"),
+         ("qonto", "Qonto", "", "Qonto Facturation", "Sans compte bancaire obligatoire", "Déjà ouverte", "9 € HT par mois avec le compte pro"),
+         (None, "Shine", "https://www.shine.fr/", "Free", "Avec ou sans compte pro", "Annoncée", "9 € HT par mois, à l'année"),
+         (None, "Tiime", "https://www.tiime.fr/", "Free", "Pas de limite de factures annoncée", "Déjà ouverte", "À partir de 9,99 € HT par mois")]
+    body = section("Les 6 offres gratuites comparées", table("Par ordre alphabétique. Toutes reçoivent les factures électroniques gratuitement.", ["Outil", "Offre à 0 €", "Bon à savoir", "Émission électronique", "Première offre payante"],
+                   [[lien(k, n, u), o, l, e, p] for k, n, u, o, l, e, p in T]).replace('class="answer-table"', 'class="answer-table gauche large"'),
+                   f"Tarifs Indy vérifiés sur leur site le {B.MAJ_TXT}. Pour les autres, informations relevées à l'automne 2026 sur leurs pages de tarifs et d'aide, recoupées entre plusieurs comparatifs. Ces offres changent souvent : confirmez avant de vous inscrire.",
+                   '<small>Les liens vers Indy et Qonto sont des liens partenaires : combien-net.fr peut recevoir une commission, sans surcoût pour vous. Les autres liens ne nous rapportent rien.</small>')
+    body += section("Ce qui est obligatoire, et quand", '  <ol class="steps">\n    <li><strong>Depuis le 1er septembre 2026</strong> : pouvoir recevoir des factures électroniques, par une plateforme agréée. Les six le font gratuitement.</li>\n    <li><strong>À partir du 1er septembre 2027</strong> : émettre vos factures aux clients professionnels par la plateforme, et transmettre vos ventes aux particuliers.</li>\n  </ol>',
+                    "Vous avez donc le temps de changer d'outil avant septembre 2027. Vérifiez à ce moment-là que l'émission est bien ouverte, et toujours gratuite, dans l'offre que vous avez choisie.",
+                    '<a href="../facturation-electronique-micro-entrepreneur/">Le calendrier complet et les amendes</a>.')
+    body += section("Laquelle choisir selon votre situation", table("", ["Vous voulez", "Regardez plutôt"], [["Seulement être en règle, sans rien payer", "N'importe laquelle des six"], ["Émettre des factures électroniques dès maintenant", "Qonto Facturation ou Tiime"], ["Factures, comptabilité et compte pro au même endroit, à 0 €", "Indy"],
+                    ["Déclarer à l'Urssaf depuis l'outil", "Une offre payante, comme Abby Start"], ["Passer bientôt en société avec un expert-comptable", "Pennylane"], ["Une ou deux factures par an à des particuliers", "Un simple PDF suffit pour l'instant"]]).replace('class="answer-table"', 'class="answer-table gauche"'),
+                    'Pour une facture tout de suite, sans inscription, utilisez notre <a href="../facture-auto-entrepreneur/">générateur de facture gratuit</a>. Il ne remplace pas une plateforme agréée.')
+    body += section("Indy ou Abby ?", "Les deux sont des plateformes agréées avec une offre à 0 €. Chez Indy, l'offre gratuite comprend les devis et factures illimités, la comptabilité automatisée et un compte pro. Chez Abby, l'offre gratuite permet de facturer, mais l'envoi des factures par mail et la déclaration Urssaf passent par l'offre payante, à partir de 9 € HT par mois.")
+    body += section("Indy ou Tiime ?", "Tiime permet déjà d'émettre des factures électroniques, alors qu'Indy l'annonçait encore pour plus tard à l'automne 2026. Indy ajoute la comptabilité et le compte pro dans son offre gratuite. Si vous facturez surtout des entreprises, l'émission compte plus ; si vous voulez suivre toute votre activité, regardez la comptabilité.")
+    body += section("Qonto ou Shine ?", "Les deux sont d'abord des comptes pro en ligne. Leur outil de facturation existe à 0 € sans y ouvrir de compte. Le compte pro de Qonto commence à 9 € HT par mois avec un paiement annuel, après 30 jours d'essai. Shine a une offre de compte gratuite, Shine Free. En franchise de TVA, vous ne récupérez pas la TVA sur ces abonnements : 9 € HT vous coûtent 10,80 €.",
+                    '<a href="../compte-pro-micro-entrepreneur/">Un compte pro est-il obligatoire pour vous ?</a>')
+    body += section("Et Henrri, Excel ou Word ?", "Henrri est gratuit mais n'est pas lui-même une plateforme agréée : il passe par un partenaire. Excel, Word ou un carnet à souches restent utilisables pour créer une facture jusqu'au 31 août 2027. Après, ils ne suffiront plus pour vos clients professionnels.")
+    faq = [("Quel logiciel de facturation gratuit pour un auto-entrepreneur ?", "Abby, Indy, Pennylane, Qonto, Shine et Tiime ont une offre à 0 € et sont des plateformes agréées. Tiime et Qonto permettaient déjà d'émettre des factures électroniques à l'automne 2026."),
+           ("Le logiciel de facturation est-il obligatoire ?", "Pas le logiciel lui-même. Ce qui est obligatoire, c'est d'avoir une plateforme agréée pour recevoir vos factures depuis septembre 2026, puis pour émettre celles destinées aux professionnels à partir de septembre 2027."),
+           ("Existe-t-il un logiciel de facturation gratuit de l'État ?", "Non. Le portail public gratuit a été abandonné : il faut passer par une plateforme agréée privée. La liste officielle est publiée sur impots.gouv.fr."),
+           ("Peut-on changer de plateforme agréée ?", "Oui. Vous pouvez changer quand vous voulez. Exportez vos factures avant de partir : vous devez les garder 10 ans."),
+           ("Une offre gratuite peut-elle devenir payante ?", "Oui, rien ne l'interdit. Choisissez un outil qui permet d'exporter vos clients et vos factures.")]
+    make("logiciel-facturation-gratuit-auto-entrepreneur", "Logiciel de facturation gratuit 2027 : 6 plateformes agréées",
+         "Abby, Indy, Pennylane, Qonto, Shine, Tiime : les offres à 0 € pour auto-entrepreneur comparées. Limites, émission électronique, premier prix payant.",
+         "Logiciel de facturation gratuit : 6 plateformes agréées comparées", "Un auto-entrepreneur doit avoir une plateforme agréée pour ses factures électroniques. Six ont une offre à 0 €. Voici ce que chacune inclut vraiment, et ce qu'elle garde pour l'offre payante.",
+         body, faq, f"{IMP}, sites des éditeurs, comparatifs consultés en décembre 2026", "Un bon outil de facturation, et des clients à facturer.")
+
+
 def exemple_png():
     """Image d'exemple, dessinée à partir du même moteur que le générateur."""
     import json, pathlib, subprocess, tempfile
@@ -217,10 +253,10 @@ def exemple_png():
 
 def main():
     exemple_png()
-    for f in (facture, devis, mention, seuils):
+    for f in (facture, devis, mention, seuils, logiciels):
         f()
-    sitemap(["facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "tva-non-applicable-cibs/", "seuil-tva-auto-entrepreneur/"])
-    print("4 pages facturation générées")
+    sitemap(["facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "tva-non-applicable-cibs/", "seuil-tva-auto-entrepreneur/", "logiciel-facturation-gratuit-auto-entrepreneur/"])
+    print("5 pages facturation générées")
 
 
 if __name__ == "__main__":

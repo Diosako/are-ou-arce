@@ -42,6 +42,7 @@ PAGES = {
     "devis-auto-entrepreneur/": ("Devis gratuit", "PDF, Excel ou Word, prêt à signer", "outil"),
     "tva-non-applicable-cibs/": ("Mention TVA 2027", "Art. L. 233-3 du CIBS, à copier", "guide"),
     "seuil-tva-auto-entrepreneur/": ("Seuil de TVA 2027", "Quand devrez-vous la facturer ?", "outil"),
+    "logiciel-facturation-gratuit-auto-entrepreneur/": ("Logiciels de facturation gratuits", "6 plateformes agréées comparées", "guide"),
     "facturation-electronique-micro-entrepreneur/": ("Facturation électronique", "Dates et obligations 2026-2027", "guide"),
     "compte-pro-micro-entrepreneur/": ("Compte pro micro-entrepreneur", "Obligatoire ou pas, et quelle offre", "guide"),
     "salaire-auto-entrepreneur/": ("Salaire auto-entrepreneur", "Le net par mois et le maximum possible", "guide"),
@@ -51,7 +52,7 @@ PAGES = {
 RUBRIQUES = [
     ("Salariés", ["salaire-brut-net/", "brut-annuel/", "brut-net/", "smic-net/", "taux-horaire-brut-net/", "heures-supplementaires-net/", "prime-brut-net/", "salaire-interim-net/", "prime-precarite-cdd/", "impot-2027/"]),
     ("Micro-entrepreneurs", ["revenu-net-micro-entrepreneur/", "net/", "brut-net-auto-entrepreneur/", "salaire-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "versement-liberatoire-micro-entreprise/", "micro-bnc/"]),
-    ("Factures et TVA", ["facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "tva-non-applicable-cibs/", "seuil-tva-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/"]),
+    ("Factures et TVA", ["facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "tva-non-applicable-cibs/", "seuil-tva-auto-entrepreneur/", "logiciel-facturation-gratuit-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/"]),
     ("Freelances", ["tarif-journalier-freelance/", "tjm/", "taux-horaire-freelance/", "combien-facturer-freelance/", "jours-factures-freelance/", "tjm-ht-ou-ttc/"]),
     ("Aides et chômage", ["prime-activite/", "allocation-chomage/", "are-ou-arce/"]),
 ]
@@ -67,7 +68,7 @@ PARTNERS = {
     "tide":     {"nom": "Tide", "cat": "banque", "url": "https://www.tide.co/fr-FR/", "aff": None,
                  "desc": "Compte pro en ligne pour indépendants et petites entreprises, ouverture depuis l'application."},
     "indy":     {"nom": "Indy", "cat": "facturation", "url": "https://www.indy.fr/", "aff": "https://www.indy.fr/?ae=2396",
-                 "desc": "Facturation électronique, comptabilité et déclarations Urssaf pour indépendants, avec une version gratuite."},
+                 "desc": "Offre à 0 € avec devis et factures illimités, comptabilité automatisée et compte pro. Plateforme agréée pour les factures électroniques."},
     "fraispro": {"nom": "Fraispro Micro", "cat": "facturation", "url": None, "aff": None,
                  "desc": "Logiciel de devis et factures pour auto-entrepreneurs, facturation électronique et e-reporting, dès 9 € par mois, 20 jours d'essai."},
 }
@@ -140,7 +141,7 @@ def aff_html():
     q, i = PARTNERS["qonto"], PARTNERS["indy"]
     return ('<p class="aff">Pour encaisser vos clients, un compte dédié devient vite obligatoire : '
             f'{partner_link(q, "Qonto, 30 jours d\'essai")} pour le compte pro, '
-            f'{partner_link(i, "Indy, version gratuite")} pour les factures et les déclarations Urssaf. '
+            f'{partner_link(i, "Indy, offre à 0 €")} pour les devis, les factures et la comptabilité. '
             '<small>Liens partenaires, sans surcoût pour vous.</small></p>')
 
 
@@ -169,11 +170,12 @@ FICHES = {"are-ou-arce/": "Règles France Travail 2027", "impot-2027/": "Barème
 
 
 MAJ = "2026-12-25"
+SANS_BAREME = ("facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "logiciel-facturation-gratuit-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/", "tva-non-applicable-cibs/")
 SITE = ("confidentialite/", "a-propos/", "contact/")  # pages sans barème ni maillage
 MAJ_TXT = "25 décembre 2026"
 # Pages non revues lors du passage aux barèmes 2027 : slug -> (date ISO, date en toutes lettres)
 MAJ_PAGES = {
-    "facturation-electronique-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
+    
 }
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
@@ -382,7 +384,7 @@ def process(path):
     if slug in SITE:
         html = re.sub(r"<!--seo:maj-->.*?<!--/seo:maj-->\n?", "", html, flags=re.S)
     else:
-        html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time>{", barèmes 2027" if slug not in MAJ_PAGES else ""}</p>', "</header>")
+        html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time>{", barèmes 2027" if slug not in MAJ_PAGES and slug not in SANS_BAREME else ""}</p>', "</header>")
 
     # 3 ter. Réponse courte sous le titre
     if slug in ANSWERS:
@@ -456,6 +458,8 @@ CSS = """
 .table-wrap{overflow-x:auto}
 @media (max-width:480px){.answer-table{font-size:15px;width:100%}.answer-table th,.answer-table td{padding:8px 7px 8px 9px}.answer-table th{font-size:13px;line-height:1.3}}
 .nb{white-space:nowrap}
+@media (max-width:760px){.answer-table.large thead{display:none}.answer-table.large tr{display:block;padding:12px;border-bottom:1px solid var(--ink)}.answer-table.large td{display:block;padding:2px 0;border:0;text-align:left}.answer-table.large td:first-child{font-size:18px;font-weight:600}
+.answer-table.large td:nth-child(2)::before{content:"Offre à 0 € : ";color:var(--muted)}.answer-table.large td:nth-child(4)::before{content:"Émission électronique : ";color:var(--muted)}.answer-table.large td:nth-child(5)::before{content:"Première offre payante : ";color:var(--muted)}}
 .offres{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.offres{grid-template-columns:1fr 1fr}}
 .offre{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
