@@ -267,3 +267,5 @@ footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:
 @media (max-width:480px){.netbox{padding:22px}.netbox .go{width:100%}}
 @media (prefers-reduced-motion:no-preference){a,button,input,select,.seg span{transition:color .12s,background-color .12s,border-color .12s}html{scroll-behavior:smooth}}
 @media print{.tete,.pied,.sommaire,.cta,.outils,.rappel{display:none}}
+
+.contenu>.aff{padding-left:0;padding-right:0}

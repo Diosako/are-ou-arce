@@ -464,6 +464,10 @@ def process(path):
     # 4. Corps de page : sommaire à gauche, contenu à droite
     html = re.sub(r"<!--seo:(all|corps|fincorps|pied|legal)-->.*?<!--/seo:\1-->\n?", "", html, flags=re.S)
     html = re.sub(r'<h2 id="s-\d+">', "<h2>", html)
+    if re.match(r"(net|tjm)/.", slug):  # une ligne partenaire après le résultat, avant la troisième partie de la page
+        html = re.sub(r"<!--seo:affligne-->.*?<!--/seo:affligne-->\n?", "", html, flags=re.S)
+        debuts = [m.start() for m in re.finditer(r"<section>", html)]
+        html = html[:debuts[2]] + block("affligne", aff_html()) + "\n" + html[debuts[2]:]
     if slug:  # remplacé par « Calculs proches »
         html = re.sub(r"<section>\s*<h2>(?:Autres simulateurs|Autres outils)[^<]*</h2>(?:(?!</section>).)*</section>\n*", "", html, flags=re.S)
 
