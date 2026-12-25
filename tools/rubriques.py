@@ -19,8 +19,8 @@ RUB = {
                  ("Bien s'équiper", ["logiciel-facturation-gratuit-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/"])]),
     "freelance/": dict(menu="Freelance", nom="Freelance", h1="Freelance : fixer votre prix", lead="Trouvez le tarif à demander pour gagner ce que vous voulez, à la journée ou à l'heure.",
         title="Tarif freelance 2027 : TJM, taux horaire et revenu net", desc="Calculez votre tarif journalier ou votre taux horaire de freelance selon le revenu voulu, et le net qu'il vous reste selon votre TJM.",
-        vedettes=["tarif-journalier-freelance/", "tjm/", "taux-horaire-freelance/"],
-        groupes=[("Fixer votre tarif", ["tarif-journalier-freelance/", "taux-horaire-freelance/", "combien-facturer-freelance/"]), ("Estimer votre revenu", ["tjm/", "jours-factures-freelance/", "tjm-ht-ou-ttc/"])]),
+        vedettes=["cdi-ou-freelance/", "tarif-journalier-freelance/", "tjm/"],
+        groupes=[("Fixer votre tarif", ["cdi-ou-freelance/", "tarif-journalier-freelance/", "taux-horaire-freelance/", "combien-facturer-freelance/"]), ("Estimer votre revenu", ["tjm/", "jours-factures-freelance/", "tjm-ht-ou-ttc/"])]),
     "aides-chomage/": dict(menu="Aides", nom="Aides et chômage", h1="Aides et chômage : combien allez-vous toucher ?", lead="Estimez votre allocation, votre prime d'activité ou l'aide à la création d'entreprise.",
         title="Chômage, prime d'activité et ARCE : simulateurs 2027", desc="Estimez votre allocation chômage, votre prime d'activité et comparez ARE et ARCE si vous créez votre entreprise, avec les règles de 2027.",
         vedettes=["prime-activite/", "allocation-chomage/", "are-ou-arce/"],
@@ -28,6 +28,7 @@ RUB = {
 }
 POPULAIRES = ["salaire-brut-net/", "net-en-brut/", "revenu-net-micro-entrepreneur/", "facture-auto-entrepreneur/", "prime-activite/", "allocation-chomage/"]
 MOTS = {  # synonymes pour la recherche
+    "cdi-ou-freelance/": "salarie ou independant quitter demissionner comparer equivalent tjm salaire portage",
     "augmentation-net/": "augmenter hausse salaire negocier negociation gain reel promotion",
     "baremes-2027/": "taux plafond securite sociale pmss smic urssaf cotisations bareme tableau",
     "salaire-brut-net/": "paie fiche de paie cadre non cadre fonctionnaire cotisations mutuelle", "net-en-brut/": "convertir negociation embauche demander salaire", "brut-annuel/": "k€ par an 13e mois treizieme embauche",

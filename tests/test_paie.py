@@ -70,3 +70,14 @@ for x, v in zip(cas, json.loads(subprocess.check_output(["node", "-e", js]))):
 h = json.loads(subprocess.check_output(["node", "-e", f"const p=require('{R}/assets/paie.js');console.log(p.haussePour(2300,100,{{enfants:0}}))"]))
 assert abs(B.augmentation(2300, h) - 100) < 0.01, h
 print("ok revenu disponible sur", len(cas), "foyers")
+
+# CDI ou freelance : comparer.js = build_cdi_freelance.py
+import build_cdi_freelance as C
+cas = [(b, k, a, fr, co, e, cj) for b in (1900, 3000, 4500) for k, a in (("bnc", C.LIB), ("bicCom", C.SER)) for fr, co, e, cj in ((0, 0, 0, 0), (150, 0, 1, 0), (100, 1, 2, 2500))]
+src = "".join((R / "assets" / f).read_text().replace('if (typeof module', 'if (false && typeof module') for f in ("paie.js", "micro.js", "comparer.js"))
+js = src + ";console.log(JSON.stringify(" + json.dumps([[c[0], c[1]] + list(c[3:]) for c in cas]) + ".map(x=>{const o={act:x[1],frais:x[2],couple:!!x[3],enfants:x[4],conjoint:x[5]};return caEquivalent(resteCdi(x[0]*12,o).reste+1200,o)/180})))"
+for c, v in zip(cas, json.loads(subprocess.check_output(["node", "-e", js]))):
+    assert abs(v - C.tjm(c[0], c[2], avantages=100, frais=c[3], couple=bool(c[4]), enfants=c[5], conjoint=c[6])) < 0.01, (c[0], c[1], v)
+print("ok CDI ou freelance sur", len(cas), "cas")
+for b, l, s in ((2500, 176, 162), (3000, 212, 191), (3500, 246, 221), (4000, 279, 248), (4500, 314, 275)):  # montants écrits à la main (réponse courte, image, llms.txt)
+    assert (round(C.tjm(b)), round(C.tjm(b, C.SER))) == (l, s), (b, C.tjm(b))

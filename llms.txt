@@ -10,6 +10,7 @@ Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (coti
 
 - [ARE ou ARCE](https://combien-net.fr/are-ou-arce/): comparer le capital ARCE et le maintien mensuel de l'ARE à la création d'une micro-entreprise
 - [Revenu net micro-entrepreneur](https://combien-net.fr/revenu-net-micro-entrepreneur/): ce qu'il reste après cotisations, formation, impôt et frais
+- [CDI ou freelance](https://combien-net.fr/cdi-ou-freelance/): tarif par jour en micro-entreprise qui laisse autant qu'un salaire, impôt du foyer compris (3 000 € brut en CDI = environ 212 € par jour en libéral sur 180 jours)
 - [Tarif journalier freelance](https://combien-net.fr/tarif-journalier-freelance/): le TJM à facturer pour atteindre un revenu net visé
 - [Salaire brut en net](https://combien-net.fr/salaire-brut-net/): conversion 2027 ligne par ligne aux taux légaux (environ 20,8 % du brut dans le privé sous 4 075 € par mois, cadre ou non-cadre), mutuelle et prélèvement à la source
 - [Salaire net en brut](https://combien-net.fr/net-en-brut/): brut mensuel et annuel à demander pour un net voulu, avant ou après impôt, une page par montant de 1 200 € à 10 000 € net (2 000 € net = 2 527 € brut par mois dans le privé)

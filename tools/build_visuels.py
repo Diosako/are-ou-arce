@@ -46,6 +46,7 @@ V = [
     ("revenu-net-micro-entrepreneur", "3 000 € encaissés : combien gardez-vous ?", "Auto-entrepreneur, avant impôt et frais", ("Activité", "Il vous reste"), [("Vente", eur(3000 * .876)), ("Services", eur(3000 * .787)), ("Libéral", eur(3000 * .742))], 1),
 ]
 PARTAGE = V + [
+    ("cdi-ou-freelance", "CDI ou freelance : quel tarif pour vivre pareil ?", "Personne seule en libéral, 180 jours facturés, après impôt", ("Brut en CDI", "Tarif par jour"), [("2 500 €", "176 €"), ("3 000 €", "212 €"), ("3 500 €", "246 €"), ("4 000 €", "279 €"), ("4 500 €", "314 €")], 1),
     ("augmentation-net", "100 € brut d'augmentation : combien vous gardez ?", "Personne seule, après cotisations, impôt et prime d'activité", ("Salaire brut", "Vous gardez"), [(eur(b) + (" (SMIC)" if b == SMIC_M else ""), eur(B.augmentation(b))) for b in (SMIC_M, 2300, 2500, 3000, 3500)], 1),
     ("accueil", "Combien il vous reste en net", "Simulateurs gratuits 2027 : salaire, auto-entrepreneur, freelance", ("Brut par mois", "Net par mois"), [(eur(b), eur(prv(b))) for b in (SMIC_M, 2500, 3000, 4000)], 1),
     ("facture-auto-entrepreneur", "Facture gratuite pour auto-entrepreneur", "PDF, Excel ou Word, sans compte", ("Facture", "2027-001"), [("Prestation", "500,00 €"), ("TVA non applicable", "0,00 €"), ("Total à payer", "500,00 €")], 2),

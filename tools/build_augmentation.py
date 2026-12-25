@@ -85,7 +85,7 @@ def main():
     body += section("Comment vous en servir pour négocier",
         f"Partez de ce que vous voulez garder, puis remontez au brut. Pour garder 100 € de plus chaque mois, une personne seule doit obtenir {eur(pour(2300))} brut à {eur(2300)} de salaire, mais seulement {eur(pour(3000))} à {eur(3000)}.",
         "Les effets n'arrivent pas en même temps. Le net monte dès le premier mois. La prime d'activité est recalculée à votre déclaration suivante, tous les trois mois. L'impôt suit votre taux de prélèvement, puis se règle avec la déclaration de l'année d'après : gardez une marge.",
-        'Une prime ponctuelle suit d\'autres règles : <a href="../prime-brut-net/">calculer le net d\'une prime</a>. Pour partir d\'un net précis, utilisez le <a href="../net-en-brut/">convertisseur net en brut</a>.')
+        'Une prime ponctuelle suit d\'autres règles : <a href="../prime-brut-net/">calculer le net d\'une prime</a>. Pour partir d\'un net précis, utilisez le <a href="../net-en-brut/">convertisseur net en brut</a>. Vous pensez à partir ? <a href="../cdi-ou-freelance/">Comparez CDI et freelance</a>.')
     body += section("Méthode",
         "Pour chaque salaire, nous calculons trois montants avec les barèmes 2027 : le net après cotisations légales, l'impôt sur l'année ramené au mois, et la prime d'activité une fois les nouveaux salaires pris en compte. Le gain réel est la différence avant et après l'augmentation. Un parent seul est compté comme parent isolé pour l'impôt.",
         'Ne sont pas comptés : l\'aide au logement, la mutuelle, les tarifs de crèche ou de cantine liés au revenu. Les taux sont sur la page <a href="../baremes-2027/">Barèmes 2027</a>.')

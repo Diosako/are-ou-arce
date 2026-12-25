@@ -44,6 +44,7 @@ PAGES = {
     "net-en-brut/": ("Net en brut", "Le brut à demander pour le net voulu", "outil"),
     "brut-annuel/": ("Salaire annuel brut en net", "De 23 à 120 k€, sur 12, 13 ou 14 mois", "outil"),
     "augmentation-net/": ("Augmentation : le gain réel", "Après cotisations, impôt et prime d'activité", "outil"),
+    "cdi-ou-freelance/": ("CDI ou freelance", "Le tarif par jour pour vivre pareil", "outil"),
     "smic-net/": ("SMIC net 2027", "Temps plein, temps partiel et 39 heures", "guide"),
     "prime-brut-net/": ("Prime brute en net", "13e mois, prime exceptionnelle, prime Macron", "outil"),
     "salaire-interim-net/": ("Salaire intérim net", "Avec IFM et congés payés", "outil"),
@@ -150,7 +151,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk
 
 # Simulateurs où le résultat parle d'une activité indépendante : une ligne partenaire juste sous la fiche,
 # au moment où le visiteur voit son net (c'est là qu'il se demande comment se lancer).
-AFF_PAGES = ["acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "malt-urssaf-2027/", "seuil-tva-auto-entrepreneur/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
+AFF_PAGES = ["cdi-ou-freelance/", "acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "malt-urssaf-2027/", "seuil-tva-auto-entrepreneur/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
 
 
 def aff_html():
@@ -180,6 +181,7 @@ APPS = {
     "prime-brut-net/": "Simulateur prime brute en net 2027",
     "salaire-interim-net/": "Simulateur salaire intérim net 2027",
     "prime-precarite-cdd/": "Calculateur de prime de précarité CDD 2027",
+    "cdi-ou-freelance/": "Simulateur CDI ou freelance 2027",
     "augmentation-net/": "Simulateur d'augmentation de salaire 2027",
     "prime-activite/": "Simulateur de prime d'activité 2027",
     "allocation-chomage/": "Simulateur d'allocation chômage 2027",
@@ -202,6 +204,8 @@ MAJ_PAGES = {
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
+    "cdi-ou-freelance/": ("Quel TJM pour gagner autant qu'en CDI ?",
+         "<p>Pour garder autant qu'avec <strong>3 000 € brut</strong> par mois en CDI, une personne seule doit facturer environ <strong>212 € par jour</strong> en activité libérale ou 191 € en services, sur 180 jours par an. Comptez 176 € pour 2 500 € brut et 279 € pour 4 000 €. Frais et avantages perdus en plus.</p>"),
     "augmentation-net/": ("Combien reste-t-il d'une augmentation ?",
          "<p>Sur 100 € brut d'augmentation, une personne seule garde environ <strong>67 € au SMIC</strong>, <strong>36 € entre 2 200 € et 2 600 € brut</strong> par mois et 67 € à 3 000 €, une fois retirés les cotisations, l'impôt et la baisse de la prime d'activité. Aide au logement non comptée.</p>"),
     "net-en-brut/": ("Comment passer du net au brut ?",
