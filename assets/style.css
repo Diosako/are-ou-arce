@@ -55,8 +55,10 @@ strong{font-weight:600}
 label{font-weight:500;font-size:16px}
 .hint{font-size:14px;color:var(--muted)}
 /* Champs façon formulaire administratif : une case à remplir */
-input[type=number],select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:0;padding:10px 12px}
+input[type=number],input[type=text],input[type=email],input[type=tel],input[type=date],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:0;padding:10px 12px}
 input[type=number]{font-size:18px;font-weight:500}
+textarea{display:block;resize:vertical;min-height:74px}
+input[type=file]{font:inherit;font-size:15px;max-width:100%}
 input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .check{display:flex;gap:10px;align-items:flex-start}
 .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--good)}
@@ -130,6 +132,48 @@ footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:
   nav.topnav a{white-space:nowrap}
 }
 
+/* Générateur de factures et devis */
+.fac{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.fac{grid-template-columns:400px minmax(0,1fr);align-items:start;gap:36px}.fac .apercu{position:sticky;top:16px}}
+.fac fieldset{border:0;margin:0;padding:0;display:grid;gap:14px;min-width:0}
+.fac legend{font-weight:600;font-size:18px;padding:0 0 8px;margin:0 0 14px;width:100%;border-bottom:2px solid var(--ink)}
+.fac fieldset+fieldset{margin-top:12px}
+.duo{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.trio{display:grid;gap:10px;grid-template-columns:.8fr 1fr 1.2fr}
+.duo>*,.trio>*{min-width:0}
+.trio label{font-size:14.5px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--ink)}
+.seg label{cursor:pointer;min-width:0}
+.seg label+label{border-left:1px solid var(--ink)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:grid;place-items:center;min-height:44px;padding:0 6px;font-size:15px;font-weight:500;text-align:center}
+.seg input:checked+span{background:var(--ink);color:var(--surface);font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:-3px}
+.ligne{display:grid;gap:10px;padding:14px;border:1px solid var(--line);background:var(--surface)}
+#lignes{display:grid;gap:12px}
+.lien{font:inherit;font-size:15px;color:var(--accent);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:.15em;cursor:pointer;justify-self:start}
+.apercu{background:var(--surface);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--line);min-width:0}
+.apercu .sheet-head{border-bottom:1px solid var(--ink)}
+#feuilles{display:grid;gap:14px;padding:14px;background:var(--band)}
+#feuilles canvas{width:100%;height:auto;aspect-ratio:595.28/841.89;display:block;background:#fff;border:1px solid var(--line)}
+.actions{display:grid;gap:10px;padding:4px 18px 16px}
+.actions button{font:inherit;font-weight:600;min-height:48px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--surface);padding:10px 18px}
+.actions button:hover{background:var(--accent);color:var(--accent-ink)}
+.actions button.sec{background:none;color:var(--ink)}
+.apercu>.verdict{border-top:1px solid var(--line)}
+.apercu>.check{padding:0 18px 14px}
+.apercu>.note{padding:12px 18px;border-top:1px solid var(--line);background:var(--band);max-width:none}
+[hidden]{display:none!important}
+.copie{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:14px 18px;border:2px solid var(--ink);background:var(--surface);font-weight:600;font-size:18px}
+.copie button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);cursor:pointer}
+.modeles{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.modeles{grid-template-columns:1fr 1fr}}
+.modeles a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-weight:600}
+.modeles a span{font-weight:400;color:var(--muted);white-space:nowrap}
+.answer-table.gauche td+td,.answer-table.gauche th+th{text-align:left;font-weight:400}
+.answer-table.gauche td{vertical-align:top}
+.exemple{max-width:100%;height:auto;border:1px solid var(--ink);box-shadow:4px 4px 0 var(--line);background:#fff}
+
 /*seo*/
 .topnav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:15px;font-weight:500;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .topnav a{color:var(--muted);text-decoration:none}
@@ -138,9 +182,10 @@ footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:
 .topnav .brand b{font-weight:700;color:var(--good)}
 .crumbs{font-size:14px;color:var(--muted);margin-bottom:-20px}
 .crumbs a{color:var(--muted)}
-.themes{display:grid;gap:26px 28px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:560px){.themes{grid-template-columns:1fr 1fr}}
-@media (min-width:960px){.themes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.themes{columns:1;column-gap:28px}
+.themes>div{break-inside:avoid;padding-bottom:26px}
+@media (min-width:560px){.themes{columns:2}}
+@media (min-width:960px){.themes{columns:4}}
 .themes h3{font-size:16px;padding-bottom:7px;border-bottom:2px solid var(--ink)}
 .themes ul{list-style:none;margin:0;padding:0}
 .themes li a,.themes li span{display:block;padding:9px 0;border-bottom:1px dotted var(--line);font-size:15.5px;line-height:1.35;color:var(--ink);text-decoration:none}

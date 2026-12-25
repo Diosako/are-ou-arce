@@ -20,7 +20,7 @@ var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
 function $(id){return document.getElementById(id)}
 function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
 function put(o){for(var k in o)$(k).textContent=o[k]}
-$('form').addEventListener('submit',function(e){e.preventDefault()});
+if($('form'))$('form').addEventListener('submit',function(e){e.preventDefault()});
 """
 
 
@@ -452,12 +452,14 @@ def guide():
   <h2>Une nouvelle mention sur vos factures</h2>
   <p>Si vous ne facturez pas la TVA, la mention devient <strong>« TVA non applicable, art. L. 233-3 du CIBS »</strong> à partir du 1er janvier 2027. L'ancienne, « art. 293 B du CGI », reste acceptée jusqu'au 30 juin 2028. Seule la référence de l'article change, pas les règles.</p>
   <p>Changez-la dès maintenant dans vos modèles de devis et de factures. Un logiciel de facturation devrait la mettre à jour, vérifiez-le sur votre première facture de janvier.</p>
+  <p><a href="../tva-non-applicable-cibs/">Copier la nouvelle mention et éviter le mauvais numéro d'article</a>, ou <a href="../facture-auto-entrepreneur/">créer une facture gratuite</a> qui l'ajoute toute seule.</p>
 </section>
 
 <section>
   <h2>TVA : la date à surveiller</h2>
   <p>Si votre chiffre d'affaires 2026 dépasse {eur(37500)} en services ou {eur(85000)} en vente, sans dépasser {eur(41250)} ou {eur(93500)}, vous devez facturer la TVA à partir du 1er janvier 2027. Au-delà de ces seconds seuils, la TVA s'applique dès le jour du dépassement.</p>
   <p>Pour ceux qui facturent déjà la TVA, le régime simplifié disparaît : la déclaration annuelle est remplacée par des déclarations trimestrielles, ou mensuelles si vous le demandez. La dernière déclaration annuelle, pour 2026, est à envoyer au plus tard le 4 mai 2027.</p>
+  <p><a href="../seuil-tva-auto-entrepreneur/">Simuler la date à laquelle vous devrez facturer la TVA</a>.</p>
 </section>
 
 <section>

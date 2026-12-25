@@ -38,6 +38,10 @@ PAGES = {
     "impot-2027/": ("Impôt 2027", "Barème, décote et quotient familial", "outil"),
     "cotisations-plateformes-2027/": ("Plateformes 2027", "Le virement après commission et Urssaf", "outil"),
     "micro-entrepreneur-2027/": ("Micro-entrepreneur 2027", "Ce qui change au 1er janvier", "guide"),
+    "facture-auto-entrepreneur/": ("Facture gratuite", "PDF, Excel ou Word, sans compte", "outil"),
+    "devis-auto-entrepreneur/": ("Devis gratuit", "PDF, Excel ou Word, prêt à signer", "outil"),
+    "tva-non-applicable-cibs/": ("Mention TVA 2027", "Art. L. 233-3 du CIBS, à copier", "guide"),
+    "seuil-tva-auto-entrepreneur/": ("Seuil de TVA 2027", "Quand devrez-vous la facturer ?", "outil"),
     "facturation-electronique-micro-entrepreneur/": ("Facturation électronique", "Dates et obligations 2026-2027", "guide"),
     "compte-pro-micro-entrepreneur/": ("Compte pro micro-entrepreneur", "Obligatoire ou pas, et quelle offre", "guide"),
     "salaire-auto-entrepreneur/": ("Salaire auto-entrepreneur", "Le net par mois et le maximum possible", "guide"),
@@ -46,8 +50,9 @@ PAGES = {
 # Rubriques du bas de page et de l'accueil : (titre, pages dans l'ordre)
 RUBRIQUES = [
     ("Salariés", ["salaire-brut-net/", "brut-annuel/", "brut-net/", "smic-net/", "taux-horaire-brut-net/", "heures-supplementaires-net/", "prime-brut-net/", "salaire-interim-net/", "prime-precarite-cdd/", "impot-2027/"]),
-    ("Micro-entrepreneurs", ["revenu-net-micro-entrepreneur/", "net/", "brut-net-auto-entrepreneur/", "salaire-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "versement-liberatoire-micro-entreprise/", "micro-bnc/", "compte-pro-micro-entrepreneur/"]),
-    ("Freelances et facturation", ["tarif-journalier-freelance/", "tjm/", "taux-horaire-freelance/", "combien-facturer-freelance/", "jours-factures-freelance/", "tjm-ht-ou-ttc/", "facturation-electronique-micro-entrepreneur/"]),
+    ("Micro-entrepreneurs", ["revenu-net-micro-entrepreneur/", "net/", "brut-net-auto-entrepreneur/", "salaire-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "versement-liberatoire-micro-entreprise/", "micro-bnc/"]),
+    ("Factures et TVA", ["facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "tva-non-applicable-cibs/", "seuil-tva-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/"]),
+    ("Freelances", ["tarif-journalier-freelance/", "tjm/", "taux-horaire-freelance/", "combien-facturer-freelance/", "jours-factures-freelance/", "tjm-ht-ou-ttc/"]),
     ("Aides et chômage", ["prime-activite/", "allocation-chomage/", "are-ou-arce/"]),
 ]
 assert sorted(p for _, l in RUBRIQUES for p in l) == sorted(PAGES), set(PAGES) ^ {p for _, l in RUBRIQUES for p in l}
@@ -70,7 +75,7 @@ OFFRES = {  # marqueur dans la page -> partenaires affichés
     "offres-banque": ["shine", "qonto", "tide", "indy"],
     "offres-facturation": ["indy", "shine", "qonto", "fraispro"],
 }
-OUTILS_PAGES = ["micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
+OUTILS_PAGES = ["seuil-tva-auto-entrepreneur/", "tva-non-applicable-cibs/", "devis-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
                 "micro-bnc/", "versement-liberatoire-micro-entreprise/", "combien-facturer-freelance/", "net/"]
 
 
@@ -128,7 +133,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk
 
 # Simulateurs où le résultat parle d'une activité indépendante : une ligne partenaire juste sous la fiche,
 # au moment où le visiteur voit son net (c'est là qu'il se demande comment se lancer).
-AFF_PAGES = ["cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
+AFF_PAGES = ["seuil-tva-auto-entrepreneur/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
 
 
 def aff_html():
@@ -155,6 +160,9 @@ APPS = {
     "prime-precarite-cdd/": "Calculateur de prime de précarité CDD 2027",
     "prime-activite/": "Simulateur de prime d'activité 2027",
     "allocation-chomage/": "Simulateur d'allocation chômage 2027",
+    "facture-auto-entrepreneur/": "Générateur de facture auto-entrepreneur 2027",
+    "devis-auto-entrepreneur/": "Générateur de devis auto-entrepreneur 2027",
+    "seuil-tva-auto-entrepreneur/": "Simulateur de seuil de TVA auto-entrepreneur 2027",
 }
 # Étiquette de la fiche de calcul quand ce n'est pas « Barèmes 2027 »
 FICHES = {"are-ou-arce/": "Règles France Travail 2026", "impot-2027/": "Barème de l'impôt 2027", "prime-activite/": "Barème CAF en vigueur", "allocation-chomage/": "Règles Unédic en vigueur"}
@@ -234,7 +242,7 @@ ANSWERS = {
 }
 
 
-MENU = [("salaire-brut-net/", "Salaire net"), ("brut-annuel/", "Salaire annuel"), ("revenu-net-micro-entrepreneur/", "Micro-entrepreneur"),
+MENU = [("salaire-brut-net/", "Salaire net"), ("brut-annuel/", "Salaire annuel"), ("revenu-net-micro-entrepreneur/", "Micro-entrepreneur"), ("facture-auto-entrepreneur/", "Facture gratuite"),
         ("tarif-journalier-freelance/", "TJM"), ("prime-activite/", "Prime d'activité"), ("allocation-chomage/", "Chômage")]
 
 
@@ -270,18 +278,27 @@ def crumbs(slug, title):
 
 def typo_texte(t):
     t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u202f", t)
-    return re.sub(r"(?<=\S) (?=[:?!»€%;])", "\u00a0", t).replace("« ", "«\u00a0")
+    t = re.sub(r"(?<=\S) (?=[:?!»€%;])", "\u00a0", t).replace("« ", "«\u00a0")
+    return re.sub(r"(?<![\w-])L\.[ \u00a0](2[23]3-3)", '<span class="nb">L.\u00a0\\1</span>', t)
+
+
+def typo_titre(m):
+    """Dans un titre, les mots à trait d'union ne sont pas coupés en fin de ligne."""
+    dedans = re.sub(r"(<[^>]+>)|(?<![\w-])([^\W\d]\w*(?:-\w+)+)(?![\w-])", lambda x: x.group(1) or (f'<span class="nb">{x.group(2)}</span>' if len(x.group(2)) < 21 else x.group(2)), m.group(2))
+    return m.group(1) + dedans + m.group(3)
 
 
 def typo(html):
     """Agit sur le texte visible du corps de page, jamais sur les scripts, les styles ni les attributs."""
     i = html.index("<body")
     parts = re.split(r"(<script.*?</script>|<style.*?</style>)", html[i:], flags=re.S)
-    parts = [p if p.startswith(("<script", "<style")) else re.sub(r">([^<]+)<", lambda m: ">" + typo_texte(m.group(1)) + "<", p) for p in parts]
-    corps = "".join(parts).replace('<span class="nb">', "<nb>")
-    corps = re.sub(r"<nb>(.*?)</span>", r"\1", corps)
-    corps = re.sub(r"(<h[12]>)(.*?)(</h[12]>)", lambda m: m.group(1) + re.sub(r"(?<![\w-])(\w+(?:-t)?-(?:vous|il|elle|on|ce|je|nous))(?![\w-])", r'<span class="nb">\1</span>', m.group(2)) + m.group(3), corps, flags=re.S)
-    return html[:i] + corps
+    for k, p in enumerate(parts):
+        if p.startswith(("<script", "<style")):
+            continue
+        p = re.sub(r'(?:<span class="nb">)+([^<]*)(?:</span>)+', r"\1", p)
+        p = re.sub(r"(<h[12]>)(.*?)(</h[12]>)", typo_titre, p, flags=re.S)
+        parts[k] = re.sub(r">([^<]+)(?=<)", lambda m: ">" + typo_texte(m.group(1)), p)
+    return html[:i] + "".join(parts)
 
 
 def process(path):
@@ -417,9 +434,10 @@ CSS = """
 .topnav .brand b{font-weight:700;color:var(--good)}
 .crumbs{font-size:14px;color:var(--muted);margin-bottom:-20px}
 .crumbs a{color:var(--muted)}
-.themes{display:grid;gap:26px 28px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:560px){.themes{grid-template-columns:1fr 1fr}}
-@media (min-width:960px){.themes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.themes{columns:1;column-gap:28px}
+.themes>div{break-inside:avoid;padding-bottom:26px}
+@media (min-width:560px){.themes{columns:2}}
+@media (min-width:960px){.themes{columns:4}}
 .themes h3{font-size:16px;padding-bottom:7px;border-bottom:2px solid var(--ink)}
 .themes ul{list-style:none;margin:0;padding:0}
 .themes li a,.themes li span{display:block;padding:9px 0;border-bottom:1px dotted var(--line);font-size:15.5px;line-height:1.35;color:var(--ink);text-decoration:none}

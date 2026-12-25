@@ -18,12 +18,17 @@ Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (coti
 - [Prime de précarité CDD](https://combien-net.fr/prime-precarite-cdd/): 10 % des salaires bruts, net versé en fin de contrat
 - [Prime d'activité](https://combien-net.fr/prime-activite/): montant selon le salaire et le foyer (environ 221 € par mois au SMIC pour une personne seule sans aide au logement), salaire maximum
 - [Allocation chômage](https://combien-net.fr/allocation-chomage/): montant net et durée selon le salaire brut (2 500 € brut = 1 332 € net par mois), rupture conventionnelle depuis le 1er septembre 2026
+- [Facture auto-entrepreneur gratuite](https://combien-net.fr/facture-auto-entrepreneur/): générateur de facture PDF dans le navigateur, sans compte, avec les mentions obligatoires 2027 ; modèles Excel et Word
+- [Devis auto-entrepreneur gratuit](https://combien-net.fr/devis-auto-entrepreneur/): générateur de devis PDF, transformable en facture
+- [Seuil de TVA auto-entrepreneur 2027](https://combien-net.fr/seuil-tva-auto-entrepreneur/): 37 500 € / 41 250 € en services, 85 000 € / 93 500 € en vente, prorata la première année
 - [Taux horaire brut en net](https://combien-net.fr/taux-horaire-brut-net/): net de l'heure et du mois, tableau du SMIC à 40 € brut
 - [Heures supplémentaires](https://combien-net.fr/heures-supplementaires-net/): net avec majoration de 25 % ou 50 %, réduction de cotisations et exonération d'impôt
 - [Impôt 2027](https://combien-net.fr/impot-2027/): impôt sur les revenus de 2026, tranches, décote, quotient familial
 - [Cotisations prélevées par les plateformes](https://combien-net.fr/cotisations-plateformes-2027/): virement reçu après commission et Urssaf à partir du 1er janvier 2027
 
 ## Guides
+
+- [Mention « TVA non applicable » en 2027](https://combien-net.fr/tva-non-applicable-cibs/): « TVA non applicable, art. L. 233-3 du CIBS » à partir du 1er janvier 2027 (et non L. 223-3) ; l'ancienne mention art. 293 B du CGI est acceptée jusqu'au 30 juin 2028
 
 - [Micro-entrepreneur 2027](https://combien-net.fr/micro-entrepreneur-2027/): ce qui change au 1er janvier (plateformes, mention de TVA art. L. 233-3 du CIBS, facture électronique)
 - [SMIC net 2027](https://combien-net.fr/smic-net/): 12,51 € brut de l'heure, 1 897,35 € brut et 1 501,94 € net par mois (35 h), inchangé au 1er janvier 2027 ; temps partiel et 39 heures
