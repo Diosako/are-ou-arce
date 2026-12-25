@@ -145,7 +145,7 @@ def aff_html():
 
 
 APPS = {
-    "are-ou-arce/": "Simulateur ARE ou ARCE 2026",
+    "are-ou-arce/": "Simulateur ARE ou ARCE 2027",
     "revenu-net-micro-entrepreneur/": "Simulateur de revenu net micro-entrepreneur 2027",
     "tarif-journalier-freelance/": "Calculateur de tarif journalier freelance 2027",
     "salaire-brut-net/": "Simulateur salaire brut en net 2027",
@@ -165,14 +165,14 @@ APPS = {
     "seuil-tva-auto-entrepreneur/": "Simulateur de seuil de TVA auto-entrepreneur 2027",
 }
 # Étiquette de la fiche de calcul quand ce n'est pas « Barèmes 2027 »
-FICHES = {"are-ou-arce/": "Règles France Travail 2026", "impot-2027/": "Barème de l'impôt 2027", "prime-activite/": "Barème CAF en vigueur", "allocation-chomage/": "Règles Unédic en vigueur"}
+FICHES = {"are-ou-arce/": "Règles France Travail 2027", "impot-2027/": "Barème de l'impôt 2027", "prime-activite/": "Barème CAF en vigueur", "allocation-chomage/": "Règles Unédic en vigueur"}
 
 
 MAJ = "2026-12-25"
+SITE = ("confidentialite/", "a-propos/", "contact/")  # pages sans barème ni maillage
 MAJ_TXT = "25 décembre 2026"
 # Pages non revues lors du passage aux barèmes 2027 : slug -> (date ISO, date en toutes lettres)
 MAJ_PAGES = {
-    "are-ou-arce/": ("2026-12-06", "6 décembre 2026"),
     "facturation-electronique-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
 }
 
@@ -193,7 +193,7 @@ ANSWERS = {
     "salaire-auto-entrepreneur/": ('Quel salaire net pour un auto-entrepreneur ?',
          "<p>Le salaire net d'un auto-entrepreneur correspond à son chiffre d'affaires moins les cotisations (12,4 % en vente, 21,3 % en services, 25,8 % en libéral, formation professionnelle comprise). Pour 3 000 € encaissés par mois, il reste avant impôt <strong>2 628 € en vente</strong>, <strong>2 361 € en services</strong> et <strong>2 226 € en libéral</strong>. Le salaire net maximum, au plafond du régime, tourne autour de <strong>5 480 € par mois en services</strong> et <strong>5 170 € en libéral</strong>.</p>"),
     "are-ou-arce/": ("ARE ou ARCE : laquelle choisir ?",
-         "<p><strong>L'ARCE</strong> vous verse en capital 60 % de vos droits au chômage restants (moins 3 % de participation aux retraites complémentaires), en deux fois : à la création puis six mois plus tard. "
+         "<p><strong>L'ARCE</strong> vous verse en capital 60 % de vos droits au chômage restants (moins 3 % de participation aux retraites complémentaires), en deux fois : à la création puis six mois plus tard. Pour 2 500 € brut par mois, cela fait environ 14 900 € après un licenciement et 12 400 € après une rupture conventionnelle. "
          "<strong>Le maintien de l'ARE</strong> continue de vous verser votre allocation chaque mois, réduite de 70 % de votre revenu (chiffre d'affaires après abattement). "
          "L'ARCE convient si vous avez besoin d'argent pour lancer l'activité ou si vous visez vite un bon chiffre d'affaires ; le maintien de l'ARE protège mieux si vos revenus démarrent lentement.</p>"),
     "revenu-net-micro-entrepreneur/": ("Combien reste-t-il net à un micro-entrepreneur en 2027 ?",
@@ -379,7 +379,7 @@ def process(path):
                "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": BASE}})
     payload = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     html = put(html, "ld", payload, "</head>")
-    if slug == "confidentialite/":
+    if slug in SITE:
         html = re.sub(r"<!--seo:maj-->.*?<!--/seo:maj-->\n?", "", html, flags=re.S)
     else:
         html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time>{", barèmes 2027" if slug not in MAJ_PAGES else ""}</p>', "</header>")
@@ -413,13 +413,13 @@ def process(path):
         f'    <div><h3>{t}</h3><ul>' + "".join(f'<li><a href="{rel(depth, p)}">{PAGES[p][0]}</a></li>' if p != slug else f'<li><span aria-current="page">{PAGES[p][0]}</span></li>' for p in l) + "</ul></div>"
         for t, l in RUBRIQUES)
     allnav = f'<section class="allnav">\n  <h2>Tous les simulateurs et guides</h2>\n  <div class="themes">\n{cols}\n  </div>\n</section>'
-    if slug not in ("confidentialite/", ""):
+    if slug not in SITE + ("",):
         html = put(html, "all", allnav, "<footer>")
     else:
         html = re.sub(r"<!--seo:all-->.*?<!--/seo:all-->\n?", "", html, flags=re.S)
 
     # 5. Lien vers la page confidentialité et cookies dans le pied de page
-    html = put(html, "legal", f'<span><a href="{rel(depth, "confidentialite/")}">Confidentialité et cookies</a></span>', "</footer>")
+    html = put(html, "legal", f'<span><a href="{rel(depth, "a-propos/")}">À propos</a> · <a href="{rel(depth, "contact/")}">Contact</a> · <a href="{rel(depth, "confidentialite/")}">Confidentialité et cookies</a></span>', "</footer>")
 
     path.write_text(typo(html), encoding="utf-8")
     return True

@@ -474,7 +474,26 @@ $('form').addEventListener('input',render);$('form').addEventListener('change',r
          "Et si vous profitiez de cette période pour vous lancer ?", ("paie.js",), script)
 
 
+def table_arce():
+    """Remplit le tableau des montants d'ARCE dans la page ARE ou ARCE (écrite à la main)."""
+    import pathlib, re
+    p = pathlib.Path(__file__).resolve().parent.parent / "are-ou-arce" / "index.html"
+    a = lambda s, j: B.are(s)["brut_jour"] * j * 0.6 * 0.97
+    bloc = section("Montant de l'ARCE selon votre ancien salaire",
+        table("Capital brut si vous créez dès le début de vos droits, avant 55 ans, après deux ans de travail à temps plein", ["Salaire brut", "Allocation par jour", "Après un licenciement", "Après une rupture conv."],
+              [[eur(s) + (" (SMIC)" if s == SMIC_M else ""), eur(B.are(s)["brut_jour"], True), eur(a(s, 548)), eur(a(s, 456))] for s in (SMIC_M, 2000, 2300, 2500, 3000, 3500, 4000)]),
+        "La moitié est versée à la création, l'autre six mois plus tard. L'écart entre les deux colonnes vient de la durée des droits : 548 jours au plus après un licenciement ou une fin de CDD, 456 après une rupture conventionnelle individuelle dont le contrat s'est terminé depuis le 1er septembre 2026.",
+        'Vous ne connaissez pas votre allocation ? <a href="../allocation-chomage/">Estimez-la à partir de votre salaire</a>.')
+    bloc += section("Ce qui change en 2027, et ce qui ne change pas",
+        table("", ["Règle", "Au 1er janvier 2027"], [["Taux de l'ARCE", "60 % des droits restants, moins 3 %"], ["Plafond du maintien de l'ARE", "60 % des droits restants"], ["Allocation chômage", f"Partie fixe de {eur(B.ARE_FIXE, True)}, minimum de {eur(B.ARE_MIN, True)} par jour"],
+              ["ACRE", "25 % de cotisations en moins pendant 12 mois"], ["Rupture conventionnelle", "15 mois de droits au plus avant 55 ans"], ["Plafonds et cotisations de la micro-entreprise", "Inchangés"]]).replace('class="answer-table"', 'class="answer-table gauche"'),
+        '<a href="../micro-entrepreneur-2027/">Tout ce qui change pour les micro-entrepreneurs en 2027</a>.')
+    h = p.read_text(encoding="utf-8")
+    p.write_text(re.sub(r"<!--gen:arce-->.*?<!--/gen:arce-->", lambda m: "<!--gen:arce-->" + bloc + "<!--/gen:arce-->", h, flags=re.S), encoding="utf-8")
+
+
 def main():
+    table_arce()
     hub_annuel()
     for a in ANNUELS:
         page_annuelle(a)
