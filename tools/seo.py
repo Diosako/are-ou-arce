@@ -264,6 +264,21 @@ ANSWERS = {
 }
 
 
+# Image affichée quand un lien est partagé (assets/partage/, créées par build_visuels.py). Pages sans visuel propre -> visuel le plus proche, sinon celui de l'accueil.
+VISUELS = {"net": "revenu-net-micro-entrepreneur", "brut-net-auto-entrepreneur": "revenu-net-micro-entrepreneur", "salaire-auto-entrepreneur": "revenu-net-micro-entrepreneur",
+           "micro-bnc": "revenu-net-micro-entrepreneur", "versement-liberatoire-micro-entreprise": "revenu-net-micro-entrepreneur", "cotisations-plateformes-2027": "revenu-net-micro-entrepreneur",
+           "tjm": "tarif-journalier-freelance", "tjm-ht-ou-ttc": "tarif-journalier-freelance", "taux-horaire-freelance": "tarif-journalier-freelance",
+           "combien-facturer-freelance": "tarif-journalier-freelance", "jours-factures-freelance": "tarif-journalier-freelance",
+           "devis-auto-entrepreneur": "facture-auto-entrepreneur", "logiciel-facturation-gratuit-auto-entrepreneur": "facture-auto-entrepreneur", "facturation-electronique-micro-entrepreneur": "facture-auto-entrepreneur",
+           "seuil-tva-auto-entrepreneur": "plafond-auto-entrepreneur", "micro-entrepreneur-2027": "plafond-auto-entrepreneur"}
+
+
+def visuel(slug):
+    n = slug.split("/")[0] or "accueil"
+    n = VISUELS.get(n, n)
+    return n if (ROOT / "assets" / "partage" / f"{n}.png").exists() else "accueil"
+
+
 MENU = [("salaire-brut-net/", "Salaire net"), ("brut-annuel/", "Salaire annuel"), ("revenu-net-micro-entrepreneur/", "Micro-entrepreneur"), ("facture-auto-entrepreneur/", "Facture gratuite"),
         ("tarif-journalier-freelance/", "TJM"), ("prime-activite/", "Prime d'activité"), ("allocation-chomage/", "Chômage")]
 
@@ -355,7 +370,8 @@ def process(path):
     og = (f'<meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net">'
           f'<meta property="og:locale" content="fr_FR"><meta property="og:title" content="{ogt}">'
           f'<meta property="og:description" content="{ogd}"><meta property="og:url" content="{BASE + slug}">'
-          f'<meta name="twitter:card" content="summary">')
+          f'<meta property="og:image" content="{BASE}assets/partage/{visuel(slug)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          f'<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large">')
     html = put(html, "og", og, "</head>")
 
     # 0b. Annonces Google AdSense (automatiques), seulement si l'identifiant éditeur est renseigné
