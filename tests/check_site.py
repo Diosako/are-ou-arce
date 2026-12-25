@@ -9,6 +9,10 @@ err, titres = [], {}
 sm = set(re.findall(r"<loc>(.*?)</loc>", (R / "sitemap.xml").read_text()))
 for p in pages:
     s = p.read_text(); n = p.parent.relative_to(R).as_posix()
+    if "Content-Security-Policy" not in s: err.append(f"{n} protection absente")
+    for h in re.findall(r'<script[^>]+src="(https?:[^"]+)"', s):
+        if not h.startswith("https://pagead2.googlesyndication.com/"): err.append(f"{n} script externe inattendu {h}")
+    if re.search(r'(?:src|href)="http://', s): err.append(f"{n} lien non sécurisé")
     for h in re.findall(r'(?:href|src)="([^"#]*)"', s):
         if h.startswith(("http", "mailto", "data:")) or not h: continue
         t = (p.parent / h.split("?")[0]).resolve()

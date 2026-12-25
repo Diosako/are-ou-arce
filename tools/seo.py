@@ -384,6 +384,10 @@ def process(path):
           f'<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large">')
     html = put(html, "og", og, "</head>")
 
+    # 0a. Protection : pas de module externe, pas de formulaire envoyé ailleurs, pas d'adresse de base détournée, tout en https
+    if 'http-equiv="Content-Security-Policy"' not in html:
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="object-src \'none\'; base-uri \'none\'; form-action \'self\'; upgrade-insecure-requests">', 1)
+
     # 0b. Annonces Google AdSense (automatiques), seulement si l'identifiant éditeur est renseigné
     if ADSENSE_ID:
         html = put(html, "adsense", adsense_tag(), "</head>")
