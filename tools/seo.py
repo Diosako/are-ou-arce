@@ -91,7 +91,7 @@ OFFRES = {  # marqueur dans la page -> partenaires affichés
     "offres-facturation": ["indy", "shine", "qonto", "fraispro"],
 }
 OUTILS_PAGES = ["acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "malt-urssaf-2027/", "uber-eats-urssaf-2027/", "seuil-tva-auto-entrepreneur/", "tva-non-applicable-cibs/", "devis-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
-                "micro-bnc/", "versement-liberatoire-micro-entreprise/", "combien-facturer-freelance/", "net/"]
+                "micro-bnc/", "versement-liberatoire-micro-entreprise/", "combien-facturer-freelance/", "net/", "tjm/", "salaire-auto-entrepreneur/", "taux-horaire-freelance/", "jours-factures-freelance/", "tjm-ht-ou-ttc/"]
 
 
 def partner_link(p, label):
@@ -454,7 +454,7 @@ def process(path):
             html = full.sub(lambda m: block(name, offres_html(keys)), html)
         elif f"<!--seo:{name}-->" in html:
             html = html.replace(f"<!--seo:{name}-->", block(name, offres_html(keys)), 1)
-    if slug in OUTILS_PAGES:
+    if slug in OUTILS_PAGES or slug.startswith(("net/", "tjm/")):  # pages par montant : les mieux classées sur Google
         o = outils_html(depth)
         if o:
             html = put(html, "outils", o, '<div class="cta">')
