@@ -12,6 +12,7 @@ Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (coti
 - [Revenu net micro-entrepreneur](https://combien-net.fr/revenu-net-micro-entrepreneur/): ce qu'il reste après cotisations, formation, impôt et frais
 - [Tarif journalier freelance](https://combien-net.fr/tarif-journalier-freelance/): le TJM à facturer pour atteindre un revenu net visé
 - [Salaire brut en net](https://combien-net.fr/salaire-brut-net/): conversion 2027 ligne par ligne aux taux légaux (environ 20,8 % du brut dans le privé sous 4 075 € par mois, cadre ou non-cadre), mutuelle et prélèvement à la source
+- [Salaire net en brut](https://combien-net.fr/net-en-brut/): brut mensuel et annuel à demander pour un net voulu, avant ou après impôt, une page par montant de 1 200 € à 10 000 € net (2 000 € net = 2 527 € brut par mois dans le privé)
 - [Salaire annuel brut en net](https://combien-net.fr/brut-annuel/): net par mois sur 12, 13 ou 14 mois, avant et après impôt, une page par montant de 23 000 € à 120 000 € (35 000 € brut = 2 309 € net par mois sur 12 mois)
 - [Prime brute en net](https://combien-net.fr/prime-brut-net/): 1 000 € brut = 792 € net dans le privé, 855 € pour un fonctionnaire titulaire ; prime de partage de la valeur 2027
 - [Salaire intérim net](https://combien-net.fr/salaire-interim-net/): avec indemnité de fin de mission (10 %) et congés payés (10 %), à 35 et 39 heures
@@ -24,6 +25,10 @@ Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (coti
 - [Taux horaire brut en net](https://combien-net.fr/taux-horaire-brut-net/): net de l'heure et du mois, tableau du SMIC à 40 € brut
 - [Heures supplémentaires](https://combien-net.fr/heures-supplementaires-net/): net avec majoration de 25 % ou 50 %, réduction de cotisations et exonération d'impôt
 - [Impôt 2027](https://combien-net.fr/impot-2027/): impôt sur les revenus de 2026, tranches, décote, quotient familial
+- [ACRE 2027](https://combien-net.fr/acre-auto-entrepreneur/): 25 % de cotisations en moins pour une création depuis le 1er juillet 2026 (9,3 % en vente, 15,9 % en services, 19,2 % en libéral, 17,4 % à la Cipav), date de fin et économie
+- [Plafond auto-entrepreneur 2027](https://combien-net.fr/plafond-auto-entrepreneur/): 83 600 € en services et libéral, 203 100 € en vente, prorata la première année, activité mixte
+- [Uber Eats et Urssaf 2027](https://combien-net.fr/uber-eats-urssaf-2027/): virement après prélèvement des cotisations (300 € de courses = 236 €) et revenu de l'heure après frais
+- [Malt et Urssaf 2027](https://combien-net.fr/malt-urssaf-2027/): virement après commission et cotisations (mission à 2 000 € avec 10 % de commission = 1 284 €)
 - [Cotisations prélevées par les plateformes](https://combien-net.fr/cotisations-plateformes-2027/): virement reçu après commission et Urssaf à partir du 1er janvier 2027
 
 ## Guides

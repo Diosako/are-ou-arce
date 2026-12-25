@@ -69,6 +69,18 @@ with sync_playwright() as pw:
               ("prime-activite/", [("sit", "c"), ("enf", "2"), ("n1", 1400), ("n2", 900), ("autres", 148)], ["pa", "rF", "rR"]),
               ("allocation-chomage/", [("sal", 3000)], ["net", "dur", "rJ"]),
               ("allocation-chomage/", [("sal", 2500), ("mois", 24), ("motif", "rc")], ["net", "dur", "durS"]),
+              ("net-en-brut/", [("net", 2000)], ["brut", "an", "rA"]),
+              ("net-en-brut/", [("net", 2500), ("quand", "apres"), ("foyer", "c2"), ("mut", 40), ("mois", "13")], ["brut", "an", "rN", "rI", "rA"]),
+              ("net-en-brut/3000-euros/", [("statut", "fp")], ["brut", "an"]),
+              ("acre-auto-entrepreneur/", [("ca", 2000)], ["gain", "fin", "rA", "rE"]),
+              ("acre-auto-entrepreneur/", [("act", "vente"), ("debut", "2027-03-20"), ("ca", 3000)], ["gain", "gainS", "fin", "rA", "verdict"]),
+              ("acre-auto-entrepreneur/", [("act", "cipav"), ("debut", "2026-06-15")], ["fin", "finS", "rA"]),
+              ("plafond-auto-entrepreneur/", [("creation", "7"), ("mois", "9"), ("ca", 12000)], ["plaf", "reste", "rM", "verdict"]),
+              ("plafond-auto-entrepreneur/", [("act", "m"), ("ca", 120000), ("serv", 90000)], ["plaf", "reste", "verdict"]),
+              ("uber-eats-urssaf-2027/", [("ca", 300), ("h", 20), ("frais", 15)], ["vir", "net", "netS"]),
+              ("uber-eats-urssaf-2027/", [("ca", 900), ("acre", "apres"), ("vl", True)], ["vir", "virS", "verdict"]),
+              ("malt-urssaf-2027/", [("tjm", 400), ("j", 5)], ["vir", "pj", "verdict"]),
+              ("malt-urssaf-2027/", [("tjm", 500), ("j", 10), ("act", "cipav"), ("acre", "avant"), ("vl", True)], ["vir", "rU", "rV"]),
               ("cotisations-plateformes-2027/", [("ca", 600), ("com", 16.6667), ("act", "bicCom"), ("vl", True), ("direct", 100)], ["rVir", "pre", "rDirU"])]:
         print(a[0] or "accueil", a[1], "→", go(*a))
     err += js; b.close()

@@ -1,4 +1,5 @@
 """Génère les pages « X € de chiffre d'affaires : combien net ? » à partir des barèmes 2027."""
+import math
 import os
 
 BASE = "https://combien-net.fr/"
@@ -63,7 +64,7 @@ def pct(v):
 
 
 def calc(ca, a, acre=1.0, vl=True):
-    cotis = ca * a["cotis"] * acre
+    cotis = ca * math.ceil(round(a["cotis"] * acre * 1000, 6)) / 1000  # l'Urssaf arrondit le taux ACRE au dixième supérieur
     cfp = ca * a["cfp"]
     impot = ca * a["vl"] if vl else 0
     return dict(cotis=cotis, cfp=cfp, impot=impot, net=ca - cotis - cfp - impot)

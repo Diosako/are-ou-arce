@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACRE 2027 auto-entrepreneur : taux, durée et calcul du gain</title>
+<meta name="description" content="ACRE en 2027 : 25 % de cotisations en moins, taux de 15,9 % en services et 19,2 % en libéral. Calculez votre économie et la meilleure date de création.">
+<link rel="canonical" href="https://combien-net.fr/acre-auto-entrepreneur/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="ACRE 2027 auto-entrepreneur : taux, durée et calcul du gain"><meta property="og:description" content="ACRE en 2027 : 25 % de cotisations en moins, taux de 15,9 % en services et 19,2 % en libéral. Calculez votre économie et la meilleure date de création."><meta property="og:url" content="https://combien-net.fr/acre-auto-entrepreneur/"><meta name="twitter:card" content="summary"><!--/seo:og-->
+<!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "ACRE 2027", "item": "https://combien-net.fr/acre-auto-entrepreneur/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur ACRE auto-entrepreneur 2027", "url": "https://combien-net.fr/acre-auto-entrepreneur/", "description": "ACRE en 2027 : 25 % de cotisations en moins, taux de 15,9 % en services et 19,2 % en libéral. Calculez votre économie et la meilleure date de création.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ACRE 2027 auto-entrepreneur : taux, durée et calcul du gain", "url": "https://combien-net.fr/acre-auto-entrepreneur/", "inLanguage": "fr-FR", "description": "ACRE en 2027 : 25 % de cotisations en moins, taux de 15,9 % en services et 19,2 % en libéral. Calculez votre économie et la meilleure date de création.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../salaire-brut-net/">Salaire net</a><a href="../brut-annuel/">Salaire annuel</a><a href="../revenu-net-micro-entrepreneur/">Micro-entrepreneur</a><a href="../facture-auto-entrepreneur/">Facture gratuite</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../prime-activite/">Prime d'activité</a><a href="../allocation-chomage/">Chômage</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">ACRE 2027</span></nav><!--/seo:crumbs-->
+<header>
+  <h1>ACRE 2027 : combien <span class="nb">allez-vous</span> économiser ?</h1>
+  <p class="lead">L'ACRE réduit de 25 % vos cotisations la première année. Entrez votre activité et votre date de début : le simulateur donne l'économie et la date de fin.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Votre création</h2>
+    <div class="field">
+      <label for="act">Type d'activité</label>
+      <select id="act">
+        <option value="bicCom">Services commerciaux (BIC) : 21,2 %</option>
+        <option value="bicArt">Services artisanaux (BIC) : 21,2 %</option>
+        <option value="bnc">Activité libérale (BNC) : 25,6 %</option>
+        <option value="cipav">Profession libérale Cipav : 23,2 %</option>
+        <option value="vente">Vente de marchandises : 12,3 %</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="debut">Date de début d'activité</label>
+      <input type="date" id="debut" value="2027-01-01">
+      <span class="hint">Celle que vous déclarez lors de l'immatriculation.</span>
+    </div>
+    <div class="field">
+      <label for="ca">Chiffre d'affaires prévu par mois (€)</label>
+      <input type="number" id="ca" min="0" step="any" value="2000" inputmode="decimal">
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+<!--seo:sheet--><div class="sheet-head"><strong>Détail du calcul</strong><span>Barèmes 2027</span></div><!--/seo:sheet-->
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Cotisations économisées</h3>
+        <div class="big" id="gain">–</div>
+        <ul><li id="gainS"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Fin de l'ACRE</h3>
+        <div class="big" id="fin">–</div>
+        <ul><li id="finS"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Taux normal</span><span id="rT"></span></div>
+      <div class="row"><span>Taux avec l'ACRE</span><span id="rA"></span></div>
+      <div class="row"><span>Cotisations par mois sans ACRE</span><span id="rS"></span></div>
+      <div class="row"><span>Cotisations par mois avec ACRE</span><span id="rM"></span></div>
+      <div class="row total"><span>Économie par mois</span><span id="rE"></span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <!--seo:aff--><p class="aff">Pour encaisser vos clients, un compte dédié devient vite obligatoire : <a href="https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&amp;af=3726&amp;lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dcombien-net-fr" target="_blank" rel="sponsored noopener">Qonto, 30 jours d'essai</a> pour le compte pro, <a href="https://www.indy.fr/?ae=2396" target="_blank" rel="sponsored noopener">Indy, offre à 0 €</a> pour les devis, les factures et la comptabilité. <small>Liens partenaires, sans surcoût pour vous.</small></p><!--/seo:aff-->
+<p class="note">Pour une création depuis le 1er juillet 2026 : réduction de 25 %. La formation professionnelle et le versement libératoire ne sont pas réduits.</p>
+  </div>
+</div>
+
+<!--seo:answer--><section class="answer" aria-label="Réponse courte">
+  <h2>Que donne l'ACRE en 2027 ?</h2>
+  <p>L'ACRE retire <strong>25 % des cotisations sociales</strong> pendant 9 à 12 mois. Le taux passe de 21,2 % à <strong>15,9 % en services</strong>, de 25,6 % à <strong>19,2 % en libéral</strong> et de 12,3 % à <strong>9,3 % en vente</strong>. Il faut la demander à l'Urssaf dans les 60 jours après le début d'activité.</p>
+</section><!--/seo:answer-->
+<section>
+  <h2>Les taux avec l'ACRE en 2027</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Cotisations sociales sur le chiffre d'affaires encaissé</caption>
+    <thead><tr><th>Activité</th><th>Taux normal</th><th>Avec l'ACRE</th><th>Gain pour 1 000 € encaissés</th></tr></thead>
+    <tbody>
+      <tr><td>Vente de marchandises</td><td>12,3 %</td><td><strong>9,3 %</strong></td><td>30 €</td></tr>
+      <tr><td>Services (BIC)</td><td>21,2 %</td><td><strong>15,9 %</strong></td><td>53 €</td></tr>
+      <tr><td>Activité libérale (BNC)</td><td>25,6 %</td><td><strong>19,2 %</strong></td><td>64 €</td></tr>
+      <tr><td>Profession libérale Cipav</td><td>23,2 %</td><td><strong>17,4 %</strong></td><td>58 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Pour une création depuis le 1er juillet 2026, l'ACRE retire 25 % des cotisations. Avant cette date, elle en retirait la moitié : ceux qui en profitent déjà gardent leur ancien taux jusqu'à la fin de leur période.</p>
+</section>
+
+<section>
+  <h2>Choisissez bien votre date de début</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>L'ACRE s'arrête à la fin du 3e trimestre civil après celui de la création</caption>
+    <thead><tr><th>Début d'activité</th><th>Fin de l'ACRE</th><th>Durée</th></tr></thead>
+    <tbody>
+      <tr><td>28 décembre 2026</td><td>30 septembre 2027</td><td>9,1 mois</td></tr>
+      <tr><td>1er janvier 2027</td><td>31 décembre 2027</td><td>12 mois</td></tr>
+      <tr><td>1er février 2027</td><td>31 décembre 2027</td><td>11 mois</td></tr>
+      <tr><td>1er mars 2027</td><td>31 décembre 2027</td><td>10,1 mois</td></tr>
+      <tr><td>25 mars 2027</td><td>31 décembre 2027</td><td>9,3 mois</td></tr>
+      <tr><td>1er avril 2027</td><td>31 mars 2028</td><td>12 mois</td></tr>
+      <tr><td>1er mai 2027</td><td>31 mars 2028</td><td>11 mois</td></tr>
+      <tr><td>1er juin 2027</td><td>31 mars 2028</td><td>10 mois</td></tr>
+      <tr><td>1er juillet 2027</td><td>30 juin 2028</td><td>12 mois</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>En démarrant au début d'un trimestre (janvier, avril, juillet ou octobre), vous profitez de 12 mois complets. En démarrant à la fin d'un trimestre, vous perdez presque 3 mois de réduction. Si rien ne presse, attendez le premier jour du trimestre suivant.</p>
+</section>
+
+<section>
+  <h2>Qui a droit à l'ACRE ?</h2>
+  <p>L'ACRE n'est pas automatique. Il faut être dans l'une de ces situations au moment de la création :</p>
+  <ol class="steps">
+    <li>Vous touchez l'allocation chômage (ARE) ou l'ASP.</li>
+    <li>Vous êtes inscrit à France Travail sans être indemnisé, depuis au moins 6 mois sur les 18 derniers.</li>
+    <li>Vous touchez le RSA, l'ASS ou la PreParE.</li>
+    <li>Vous avez entre 18 et 25 ans, ou moins de 30 ans si vous n'avez pas droit au chômage ou si vous êtes reconnu handicapé.</li>
+    <li>Vous créez dans un quartier prioritaire de la ville ou dans une zone France ruralités revitalisation.</li>
+    <li>Vous reprenez une entreprise en difficulté dont vous étiez salarié, ou vous êtes sans emploi et avez signé un contrat d'appui au projet d'entreprise (Cape).</li>
+  </ol>
+  <p>Il ne faut pas avoir déjà eu l'ACRE dans les 3 années précédentes pour une autre activité.</p>
+</section>
+
+<section>
+  <h2>Comment la demander</h2>
+  <ol class="steps">
+    <li><strong>Créez votre entreprise</strong> sur le guichet des formalités des entreprises.</li>
+    <li><strong>Téléchargez le justificatif de création.</strong></li>
+    <li><strong>Envoyez le formulaire à l'Urssaf</strong> par la messagerie de votre compte, avec la preuve de votre situation : notification de droits, attestation RSA, pièce d'identité…</li>
+    <li><strong>Attendez 30 jours.</strong> Sans réponse, l'ACRE est accordée.</li>
+  </ol>
+  <p>Vous avez <strong>60 jours</strong> après le début d'activité pour faire la demande. Passé ce délai, elle est perdue.</p>
+  <p>Au chômage ? L'ACRE est aussi la clé de l'ARCE, le versement de vos droits en capital : <a href="../are-ou-arce/">comparer ARE et ARCE</a>.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Quel est le taux de l'ACRE en 2027 ?</summary><p>25 % de cotisations en moins pour les créations depuis le 1er juillet 2026. En services, le taux passe de 21,2 % à 15,9 % ; en libéral, de 25,6 % à 19,2 % ; en vente, de 12,3 % à 9,3 %.</p></details>
+  <details><summary>Combien de temps dure l'ACRE ?</summary><p>Jusqu'à la fin du 3e trimestre civil qui suit celui de la création, soit de 9 à 12 mois. Une création le 1er janvier 2027 donne droit à l'ACRE jusqu'au 31 décembre 2027.</p></details>
+  <details><summary>L'ACRE est-elle automatique ?</summary><p>Non. Il faut la demander à l'Urssaf dans les 60 jours qui suivent le début d'activité, avec un justificatif.</p></details>
+  <details><summary>Peut-on cumuler l'ACRE et le versement libératoire ?</summary><p>Oui. L'ACRE réduit les cotisations sociales, le versement libératoire concerne l'impôt. Il n'est pas réduit par l'ACRE.</p></details>
+  <details><summary>Peut-on avoir l'ACRE une deuxième fois ?</summary><p>Oui, si vous ne l'avez pas eue au cours des 3 dernières années pour une autre création ou reprise d'entreprise, et si vous remplissez encore les conditions.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le taux de l'ACRE en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "25 % de cotisations en moins pour les créations depuis le 1er juillet 2026. En services, le taux passe de 21,2 % à 15,9 % ; en libéral, de 25,6 % à 19,2 % ; en vente, de 12,3 % à 9,3 %."}}, {"@type": "Question", "name": "Combien de temps dure l'ACRE ?", "acceptedAnswer": {"@type": "Answer", "text": "Jusqu'à la fin du 3e trimestre civil qui suit celui de la création, soit de 9 à 12 mois. Une création le 1er janvier 2027 donne droit à l'ACRE jusqu'au 31 décembre 2027."}}, {"@type": "Question", "name": "L'ACRE est-elle automatique ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il faut la demander à l'Urssaf dans les 60 jours qui suivent le début d'activité, avec un justificatif."}}, {"@type": "Question", "name": "Peut-on cumuler l'ACRE et le versement libératoire ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. L'ACRE réduit les cotisations sociales, le versement libératoire concerne l'impôt. Il n'est pas réduit par l'ACRE."}}, {"@type": "Question", "name": "Peut-on avoir l'ACRE une deuxième fois ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, si vous ne l'avez pas eue au cours des 3 dernières années pour une autre création ou reprise d'entreprise, et si vous remplissez encore les conditions."}}]}</script>
+
+<!--seo:outils--><section class="outils">
+  <h2>Les outils pour gérer votre <span class="nb">micro-entreprise</span></h2>
+  <p>Compte dédié obligatoire au-delà de 10 000 € de chiffre d'affaires deux ans de suite, factures électroniques depuis septembre 2026 : voir <a href="../compte-pro-micro-entrepreneur/">quel compte choisir</a> et <a href="../facturation-electronique-micro-entrepreneur/">les obligations de facturation</a>.</p>
+  <div class="offres">
+    <div class="offre"><strong>Qonto</strong><span>Compte pro en ligne à partir de 9 € HT par mois (paiement annuel), 30 jours d'essai gratuits, facturation et pré-comptabilité.</span><a href="https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&amp;af=3726&amp;lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dcombien-net-fr" target="_blank" rel="sponsored noopener">Voir l'offre</a></div>
+    <div class="offre"><strong>Indy</strong><span>Offre à 0 € avec devis et factures illimités, comptabilité automatisée et compte pro. Plateforme agréée pour les factures électroniques.</span><a href="https://www.indy.fr/?ae=2396" target="_blank" rel="sponsored noopener">Voir l'offre</a></div>
+  </div>
+  <p class="note">Liens partenaires : combien-net.fr peut recevoir une commission, sans surcoût pour vous.</p>
+</section><!--/seo:outils-->
+<div class="cta">
+  <h2>La première année, tout se joue sur les clients.</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="themes">
+    <div><h3>Salariés</h3><ul><li><a href="../salaire-brut-net/">Salaire brut en net</a></li><li><a href="../net-en-brut/">Net en brut</a></li><li><a href="../brut-annuel/">Salaire annuel brut en net</a></li><li><a href="../brut-net/">Brut en net par montant</a></li><li><a href="../smic-net/">SMIC net 2027</a></li><li><a href="../taux-horaire-brut-net/">Taux horaire brut en net</a></li><li><a href="../heures-supplementaires-net/">Heures supplémentaires</a></li><li><a href="../prime-brut-net/">Prime brute en net</a></li><li><a href="../salaire-interim-net/">Salaire intérim net</a></li><li><a href="../prime-precarite-cdd/">Prime de précarité CDD</a></li><li><a href="../impot-2027/">Impôt 2027</a></li></ul></div>
+    <div><h3>Micro-entrepreneurs</h3><ul><li><a href="../revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="../net/">Net selon le chiffre d'affaires</a></li><li><a href="../brut-net-auto-entrepreneur/">Brut / net auto-entrepreneur</a></li><li><a href="../salaire-auto-entrepreneur/">Salaire auto-entrepreneur</a></li><li><a href="../micro-entrepreneur-2027/">Micro-entrepreneur 2027</a></li><li><span aria-current="page">ACRE 2027</span></li><li><a href="../plafond-auto-entrepreneur/">Plafond micro-entreprise 2027</a></li><li><a href="../cotisations-plateformes-2027/">Plateformes 2027</a></li><li><a href="../uber-eats-urssaf-2027/">Uber Eats et Urssaf 2027</a></li><li><a href="../malt-urssaf-2027/">Malt et Urssaf 2027</a></li><li><a href="../versement-liberatoire-micro-entreprise/">Versement libératoire</a></li><li><a href="../micro-bnc/">Micro-BNC 2027</a></li></ul></div>
+    <div><h3>Factures et TVA</h3><ul><li><a href="../facture-auto-entrepreneur/">Facture gratuite</a></li><li><a href="../devis-auto-entrepreneur/">Devis gratuit</a></li><li><a href="../tva-non-applicable-cibs/">Mention TVA 2027</a></li><li><a href="../seuil-tva-auto-entrepreneur/">Seuil de TVA 2027</a></li><li><a href="../logiciel-facturation-gratuit-auto-entrepreneur/">Logiciels de facturation gratuits</a></li><li><a href="../facturation-electronique-micro-entrepreneur/">Facturation électronique</a></li><li><a href="../compte-pro-micro-entrepreneur/">Compte pro micro-entrepreneur</a></li></ul></div>
+    <div><h3>Freelances</h3><ul><li><a href="../tarif-journalier-freelance/">Tarif journalier (TJM)</a></li><li><a href="../tjm/">Net selon le TJM</a></li><li><a href="../taux-horaire-freelance/">Taux horaire freelance</a></li><li><a href="../combien-facturer-freelance/">Combien facturer en freelance</a></li><li><a href="../jours-factures-freelance/">Jours facturés par an</a></li><li><a href="../tjm-ht-ou-ttc/">TJM HT ou TTC</a></li></ul></div>
+    <div><h3>Aides et chômage</h3><ul><li><a href="../prime-activite/">Prime d'activité 2027</a></li><li><a href="../allocation-chomage/">Allocation chômage</a></li><li><a href="../are-ou-arce/">ARE ou ARCE</a></li></ul></div>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F11677" target="_blank" rel="noopener">Service-Public Entreprendre (Acre)</a>, <a href="https://bpifrance-creation.fr/encyclopedie/micro-entreprise-regime-auto-entrepreneur/fiscal-social-comptable/regime-social-du" target="_blank" rel="noopener">Bpifrance Création</a> (taux).</span>
+  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>
+<!--seo:legal--><span><a href="../a-propos/">À propos</a> · <a href="../contact/">Contact</a> · <a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
+</footer>
+</div>
+<script src="../assets/micro.js"></script>
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function put(o){for(var k in o)$(k).textContent=o[k]}
+if($('form'))$('form').addEventListener('submit',function(e){e.preventDefault()});
+var MOISN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function finAcre(d){var t=Math.floor(d.getUTCMonth()/3)+4;return new Date(Date.UTC(d.getUTCFullYear()+Math.floor(t/4),(t%4)*3,1)-864e5)}
+function nom(d){var j=d.getUTCDate();return(j===1?'1er':j)+' '+MOISN[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function render(){
+  var a=MICRO.activites[$('act').value],ca=val('ca'),d=new Date(($('debut').value||'2027-01-01')+'T00:00:00Z');if(isNaN(d))return;
+  var f=finAcre(d),mois=((f-d)/864e5+1)/30.4375,avant=d<Date.UTC(2026,6,1),x=a.acre[avant?'avant':'apres'],e=ca*(a.cotis-x);
+  put({gain:eur.format(e*mois),gainS:'sur '+mois.toLocaleString('fr-FR',{maximumFractionDigits:1})+' mois',fin:nom(f),finS:avant?($('act').value==='cipav'?'taux réduit':'réduction de 50 %'):'réduction de 25 %',rT:pc.format(a.cotis),rA:pc.format(x),rS:eur2.format(ca*a.cotis),rM:eur2.format(ca*x),rE:eur2.format(e)});
+  var t=Math.floor(d.getUTCMonth()/3),s=new Date(Date.UTC(d.getUTCFullYear(),t*3+3,1)),jours=Math.round((s-d)/864e5),m2=((finAcre(s)-s)/864e5+1)/30.4375;
+  $('verdict').textContent=jours<=45?'En démarrant le '+nom(s)+', '+(jours>1?jours+' jours':'un jour')+' plus tard, vous auriez '+m2.toLocaleString('fr-FR',{maximumFractionDigits:0})+' mois d\'ACRE au lieu de '+mois.toLocaleString('fr-FR',{maximumFractionDigits:1})+', soit '+eur.format(e*(m2-mois))+' de cotisations en moins.':mois>11.9?'Bon choix : en début de trimestre, vous profitez de l\'ACRE pendant 12 mois complets.':'';
+}
+$('form').addEventListener('input',render);$('form').addEventListener('change',render);render();
+</script>
+</body>
+</html>

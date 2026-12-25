@@ -26,6 +26,7 @@ PAGES = {
     "micro-bnc/": ("Micro-BNC 2027", "Le net et l'impôt en activité libérale", "guide"),
     "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
     "brut-net/": ("Brut en net par montant", "Tableau de 1 500 € à 10 000 € brut par mois", "guide"),
+    "net-en-brut/": ("Net en brut", "Le brut à demander pour le net voulu", "outil"),
     "brut-annuel/": ("Salaire annuel brut en net", "De 23 à 120 k€, sur 12, 13 ou 14 mois", "outil"),
     "smic-net/": ("SMIC net 2027", "Temps plein, temps partiel et 39 heures", "guide"),
     "prime-brut-net/": ("Prime brute en net", "13e mois, prime exceptionnelle, prime Macron", "outil"),
@@ -37,6 +38,10 @@ PAGES = {
     "heures-supplementaires-net/": ("Heures supplémentaires", "Le net avec majoration et exonération", "outil"),
     "impot-2027/": ("Impôt 2027", "Barème, décote et quotient familial", "outil"),
     "cotisations-plateformes-2027/": ("Plateformes 2027", "Le virement après commission et Urssaf", "outil"),
+    "uber-eats-urssaf-2027/": ("Uber Eats et Urssaf 2027", "Le virement et le revenu de l'heure", "outil"),
+    "malt-urssaf-2027/": ("Malt et Urssaf 2027", "Le virement après commission et cotisations", "outil"),
+    "acre-auto-entrepreneur/": ("ACRE 2027", "Taux, durée et cotisations économisées", "outil"),
+    "plafond-auto-entrepreneur/": ("Plafond micro-entreprise 2027", "83 600 € ou 203 100 €, au prorata", "outil"),
     "micro-entrepreneur-2027/": ("Micro-entrepreneur 2027", "Ce qui change au 1er janvier", "guide"),
     "facture-auto-entrepreneur/": ("Facture gratuite", "PDF, Excel ou Word, sans compte", "outil"),
     "devis-auto-entrepreneur/": ("Devis gratuit", "PDF, Excel ou Word, prêt à signer", "outil"),
@@ -50,8 +55,8 @@ PAGES = {
 
 # Rubriques du bas de page et de l'accueil : (titre, pages dans l'ordre)
 RUBRIQUES = [
-    ("Salariés", ["salaire-brut-net/", "brut-annuel/", "brut-net/", "smic-net/", "taux-horaire-brut-net/", "heures-supplementaires-net/", "prime-brut-net/", "salaire-interim-net/", "prime-precarite-cdd/", "impot-2027/"]),
-    ("Micro-entrepreneurs", ["revenu-net-micro-entrepreneur/", "net/", "brut-net-auto-entrepreneur/", "salaire-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "versement-liberatoire-micro-entreprise/", "micro-bnc/"]),
+    ("Salariés", ["salaire-brut-net/", "net-en-brut/", "brut-annuel/", "brut-net/", "smic-net/", "taux-horaire-brut-net/", "heures-supplementaires-net/", "prime-brut-net/", "salaire-interim-net/", "prime-precarite-cdd/", "impot-2027/"]),
+    ("Micro-entrepreneurs", ["revenu-net-micro-entrepreneur/", "net/", "brut-net-auto-entrepreneur/", "salaire-auto-entrepreneur/", "micro-entrepreneur-2027/", "acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "cotisations-plateformes-2027/", "uber-eats-urssaf-2027/", "malt-urssaf-2027/", "versement-liberatoire-micro-entreprise/", "micro-bnc/"]),
     ("Factures et TVA", ["facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "tva-non-applicable-cibs/", "seuil-tva-auto-entrepreneur/", "logiciel-facturation-gratuit-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/"]),
     ("Freelances", ["tarif-journalier-freelance/", "tjm/", "taux-horaire-freelance/", "combien-facturer-freelance/", "jours-factures-freelance/", "tjm-ht-ou-ttc/"]),
     ("Aides et chômage", ["prime-activite/", "allocation-chomage/", "are-ou-arce/"]),
@@ -76,7 +81,7 @@ OFFRES = {  # marqueur dans la page -> partenaires affichés
     "offres-banque": ["shine", "qonto", "tide", "indy"],
     "offres-facturation": ["indy", "shine", "qonto", "fraispro"],
 }
-OUTILS_PAGES = ["seuil-tva-auto-entrepreneur/", "tva-non-applicable-cibs/", "devis-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
+OUTILS_PAGES = ["acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "malt-urssaf-2027/", "uber-eats-urssaf-2027/", "seuil-tva-auto-entrepreneur/", "tva-non-applicable-cibs/", "devis-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
                 "micro-bnc/", "versement-liberatoire-micro-entreprise/", "combien-facturer-freelance/", "net/"]
 
 
@@ -134,7 +139,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk
 
 # Simulateurs où le résultat parle d'une activité indépendante : une ligne partenaire juste sous la fiche,
 # au moment où le visiteur voit son net (c'est là qu'il se demande comment se lancer).
-AFF_PAGES = ["seuil-tva-auto-entrepreneur/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
+AFF_PAGES = ["acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "malt-urssaf-2027/", "seuil-tva-auto-entrepreneur/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
 
 
 def aff_html():
@@ -155,6 +160,11 @@ APPS = {
     "heures-supplementaires-net/": "Calculateur d'heures supplémentaires net 2027",
     "impot-2027/": "Simulateur impôt sur le revenu 2027",
     "cotisations-plateformes-2027/": "Simulateur de virement des plateformes 2027",
+    "net-en-brut/": "Convertisseur salaire net en brut 2027",
+    "acre-auto-entrepreneur/": "Simulateur ACRE auto-entrepreneur 2027",
+    "plafond-auto-entrepreneur/": "Simulateur de plafond auto-entrepreneur 2027",
+    "uber-eats-urssaf-2027/": "Simulateur de revenus de livreur après Urssaf 2027",
+    "malt-urssaf-2027/": "Simulateur de virement freelance après Urssaf 2027",
     "brut-annuel/": "Simulateur salaire annuel brut en net 2027",
     "prime-brut-net/": "Simulateur prime brute en net 2027",
     "salaire-interim-net/": "Simulateur salaire intérim net 2027",
@@ -180,6 +190,16 @@ MAJ_PAGES = {
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
+    "net-en-brut/": ("Comment passer du net au brut ?",
+         "<p>Dans le privé, divisez le net avant impôt par <strong>0,79</strong> tant que le brut ne dépasse pas 4 075 € par mois. Pour 2 000 € net : 2 000 ÷ 0,7916 = <strong>2 527 € brut par mois</strong>, soit 30 318 € brut par an. Pour un fonctionnaire titulaire, il faut environ 2 476 € brut.</p>"),
+    "acre-auto-entrepreneur/": ("Que donne l'ACRE en 2027 ?",
+         "<p>L'ACRE retire <strong>25 % des cotisations sociales</strong> pendant 9 à 12 mois. Le taux passe de 21,2 % à <strong>15,9 % en services</strong>, de 25,6 % à <strong>19,2 % en libéral</strong> et de 12,3 % à <strong>9,3 % en vente</strong>. Il faut la demander à l'Urssaf dans les 60 jours après le début d'activité.</p>"),
+    "plafond-auto-entrepreneur/": ("Quel est le plafond de chiffre d'affaires en 2027 ?",
+         "<p><strong>83 600 € par an</strong> pour les services et les activités libérales, <strong>203 100 €</strong> pour la vente, la restauration et l'hôtellerie. La première année, le plafond se calcule au prorata des jours d'activité. Le statut n'est perdu qu'après deux années de suite au-dessus.</p>"),
+    "uber-eats-urssaf-2027/": ("Combien reste-t-il après l'Urssaf chez Uber Eats ?",
+         "<p>Il reste <strong>78,7 % de vos courses</strong> : la plateforme retient 21,2 % de cotisations et 0,1 % de formation. Pour 300 € de courses, le virement est de <strong>236 €</strong>, ou 252 € avec l'ACRE obtenue depuis juillet 2026. Vos frais (essence, vélo, téléphone) restent à votre charge.</p>"),
+    "malt-urssaf-2027/": ("Combien reçoit un freelance Malt après l'Urssaf ?",
+         "<p>En activité libérale avec 10 % de commission, il reste <strong>64,2 % du montant payé par le client</strong>. Pour une mission à 2 000 € : 200 € de commission, 516 € de cotisations et formation, donc un virement de <strong>1 284 €</strong>. Les cotisations portent sur les 2 000 €, commission comprise.</p>"),
     "brut-annuel/": ("Comment calculer le net mensuel d'un salaire annuel ?",
          "<p>Divisez le brut annuel par le nombre de salaires, puis multipliez par <strong>0,79</strong>. Pour 35 000 € brut par an : 35 000 ÷ 12 × 0,79 donne environ <strong>2 309 € net par mois</strong> avant impôt, ou 2 131 € sur 13 mois.</p>"),
     "prime-brut-net/": ("Combien reste-t-il d'une prime brute ?",
@@ -270,7 +290,7 @@ def rel(depth, slug):
 def crumbs(slug, title):
     """Liste (nom, slug) du fil d'Ariane pour une page."""
     items = [("Accueil", "")]
-    for hub in ("net/", "tjm/", "brut-net/", "brut-annuel/", "smic-net/"):
+    for hub in ("net/", "tjm/", "brut-net/", "net-en-brut/", "brut-annuel/", "smic-net/"):
         if slug.startswith(hub) and slug != hub:
             items.append((PAGES[hub][0], hub))
     if slug:
@@ -325,7 +345,8 @@ def process(path):
         html = put(html, "sheet", '<div class="sheet-head"><strong>Détail du calcul</strong><span>' + FICHES.get(slug, "Barèmes 2027") + '</span></div>',
                    '<div class="results" aria-live="polite">', before=False)
     if slug in AFF_PAGES:
-        html = put(html, "aff", aff_html(), next((a for a in ('<p class="note">Estimation', '<p class="note">Montants bruts') if a in html), '<p class="note">Les cotisations se calculent'))
+        m = re.search(r'<div class="verdict" id="verdict"></div>\s*(<p class="note">[^<]{12})', html)
+        html = put(html, "aff", aff_html(), next((a for a in ('<p class="note">Estimation', '<p class="note">Montants bruts') if a in html), m.group(1) if m else '<p class="note">Les cotisations se calculent'))
 
     # 0a. Balises Open Graph / Twitter (aperçu des liens partagés)
     dm = re.search(r'<meta name="description" content="([^"]*)"', html)

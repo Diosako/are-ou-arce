@@ -391,7 +391,7 @@ def plateformes():
     <li><strong>Ne pas déclarer deux fois.</strong> Le chiffre d'affaires déjà déclaré par la plateforme ne doit pas être ajouté à votre déclaration.</li>
     <li><strong>Déclarer 0 € un mois vide.</strong> Si vous n'avez rien gagné sur la plateforme ni ailleurs, la déclaration à zéro reste à faire.</li>
     <li><strong>Finir l'année 2026.</strong> Le chiffre d'affaires encaissé avant le premier prélèvement se déclare de la façon habituelle.</li>
-    <li><strong>Surveiller vos plafonds.</strong> Tout compte ensemble : plateformes et clients en direct, pour le plafond de {eur(83600)} en services et le seuil de TVA de {eur(37500)}.</li>
+    <li><strong>Surveiller vos plafonds.</strong> Tout compte ensemble : plateformes et clients en direct, pour <a href="../plafond-auto-entrepreneur/">le plafond de {eur(83600)}</a> en services et <a href="../seuil-tva-auto-entrepreneur/">le seuil de TVA de {eur(37500)}</a>.</li>
   </ol>
 </section>
 """
@@ -400,7 +400,7 @@ def plateformes():
            ("L'ACRE est-elle prise en compte ?", "Oui. L'Urssaf transmet chaque mois à la plateforme le taux qui vous correspond, avec l'ACRE et le versement libératoire si vous les avez."),
            ("L'impôt est-il aussi prélevé par la plateforme ?", "Seulement si vous avez choisi le versement libératoire. Sinon, vous déclarez votre chiffre d'affaires avec vos revenus, comme avant.")]
     script = """function render(){
-  var ca=val('ca'),com=ca*Math.min(val('com'),60)/100,a=MICRO.activites[$('act').value],c=a.cotis*MICRO.acre[$('acre').value]+a.cfp,v=$('vl').checked?a.vl:0,d=val('direct');
+  var ca=val('ca'),com=ca*Math.min(val('com'),60)/100,a=MICRO.activites[$('act').value],c=tauxCotis($('act').value,$('acre').value)+a.cfp,v=$('vl').checked?a.vl:0,d=val('direct');
   var vir=ca-com-ca*c-ca*v;
   put({vir:eur2.format(vir),virS:ca?pc.format(vir/ca)+' de ce que paie le client':'',pre:eur2.format(ca*(c+v)),preT:pc.format(c+v)+' du montant payé par le client',
     rCa:eur2.format(ca),rCom:'− '+eur2.format(com),rCot:'− '+eur2.format(ca*c),rVl:'− '+eur2.format(ca*v),rVir:eur2.format(vir),rDir:eur2.format(d),rDirU:eur2.format(d*(c+v))});
@@ -439,13 +439,14 @@ def guide():
 <section>
   <h2>Votre net ne change pas</h2>
   <p>Les taux de cotisations restent ceux de 2026 : 12,3 % pour la vente, 21,2 % pour les prestations de services BIC, 25,6 % pour les activités libérales et 23,2 % pour les professions de la Cipav. Pour {eur(2000)} encaissés dans le mois, il reste toujours {eur(2000 * .742)} en libéral, {eur(2000 * .787)} en services et {eur(2000 * .876)} en vente, avant impôt et avant vos frais.</p>
+  <p>Vous créez votre activité ? <a href="../acre-auto-entrepreneur/">L'ACRE</a> réduit vos cotisations de 25 % la première année, et <a href="../plafond-auto-entrepreneur/">votre plafond</a> se calcule au prorata.</p>
   <p><a href="../revenu-net-micro-entrepreneur/">Calculer votre revenu net</a> ou <a href="../net/">voir les tableaux par chiffre d'affaires</a>.</p>
 </section>
 
 <section>
   <h2>Les plateformes prélèvent vos cotisations</h2>
   <p>À partir du 1er janvier 2027, une plateforme qui encaisse l'argent de vos clients retient vos cotisations avant de vous payer et déclare ce chiffre d'affaires à l'Urssaf. Vos clients en direct restent à déclarer vous-même. Le virement baisse, mais vous n'avez plus de cotisations à payer ensuite sur cette somme.</p>
-  <p><a href="../cotisations-plateformes-2027/">Calculer le virement de votre plateforme</a>.</p>
+  <p><a href="../cotisations-plateformes-2027/">Calculer le virement de votre plateforme</a>, avec une page dédiée pour <a href="../uber-eats-urssaf-2027/">les livreurs Uber Eats</a> et une pour <a href="../malt-urssaf-2027/">les freelances sur Malt</a>.</p>
 </section>
 
 <section>

@@ -10,11 +10,10 @@ Les taux 2027 des salariés et de l'impôt sont dans `tools/bareme.py` et `asset
 Les taux des micro-entrepreneurs sont dans `assets/micro.js` et `tools/build_net_pages.py`.
 
 ```
-python3 tools/build_net_pages.py        # tableaux /net/
-python3 tools/build_brut_net_pages.py   # /brut-net/ et /smic-net/
-python3 tools/build_tjm_pages.py        # /tjm/
-python3 tools/build_outils_2027.py      # simulateurs salariés, impôt, plateformes, guide 2027
-python3 tools/seo.py                    # navigation, maillage, données structurées (toujours en dernier)
-python3 tests/test_paie.py              # calculs comparés à des valeurs publiées
-python3 tests/check_site.py             # liens, balises et simulateurs (Playwright + Chrome)
+tools/regenerer.sh             # régénère tout le site dans le bon ordre, puis lance les tests
+tools/regenerer.sh sans-test   # sans les tests
+python3 tests/test_facture.py  # factures et devis PDF (Playwright + Chrome)
 ```
+
+`tools/seo.py` passe toujours en dernier : navigation, maillage, données structurées.
+Pour ajouter une page : la créer dans un générateur, puis l'ajouter à `PAGES` et `RUBRIQUES` dans `tools/seo.py`, à `index.html` et à `llms.txt`.

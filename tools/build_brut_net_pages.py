@@ -202,7 +202,7 @@ def hub():
     </tbody>
   </table>
   </div>
-  <p>Fonctionnaire : titulaire dont les primes représentent 20 % du brut. Pour ajouter votre mutuelle, votre taux d'impôt ou un 13e mois, utilisez le <a href="../salaire-brut-net/">simulateur brut en net</a>.</p>
+  <p>Fonctionnaire : titulaire dont les primes représentent 20 % du brut. Pour ajouter votre mutuelle, votre taux d'impôt ou un 13e mois, utilisez le <a href="../salaire-brut-net/">simulateur brut en net</a>. Vous connaissez le net voulu ? <a href="../net-en-brut/">Convertir un net en brut</a>.</p>
 </section>
 
 <section>

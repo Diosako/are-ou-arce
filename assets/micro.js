@@ -1,19 +1,21 @@
-/* Barèmes micro-entrepreneur 2026 partagés par les simulateurs */
+/* Barèmes micro-entrepreneur 2027 (inchangés par rapport à 2026) partagés par les simulateurs */
 var MICRO = {
   activites: {
-    vente:   {label: "Vente de marchandises",                 cotis: 0.123, cfp: 0.001, vl: 0.010, abatt: 0.71, plafond: 203100},
-    bicCom:  {label: "Prestations de services commerciales (BIC)", cotis: 0.212, cfp: 0.001, vl: 0.017, abatt: 0.50, plafond: 83600},
-    bicArt:  {label: "Prestations de services artisanales (BIC)",  cotis: 0.212, cfp: 0.003, vl: 0.017, abatt: 0.50, plafond: 83600},
-    bnc:     {label: "Activité libérale (BNC)",                cotis: 0.256, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600},
-    cipav:   {label: "Profession libérale Cipav",              cotis: 0.232, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600}
-  },
-  acre: {aucune: 1, avant: 0.5, apres: 0.75}
+    vente:   {label: "Vente de marchandises",                 cotis: 0.123, acre: {avant: 0.062, apres: 0.093}, cfp: 0.001, vl: 0.010, abatt: 0.71, plafond: 203100},
+    bicCom:  {label: "Prestations de services commerciales (BIC)", cotis: 0.212, acre: {avant: 0.106, apres: 0.159}, cfp: 0.001, vl: 0.017, abatt: 0.50, plafond: 83600},
+    bicArt:  {label: "Prestations de services artisanales (BIC)",  cotis: 0.212, acre: {avant: 0.106, apres: 0.159}, cfp: 0.003, vl: 0.017, abatt: 0.50, plafond: 83600},
+    bnc:     {label: "Activité libérale (BNC)",                cotis: 0.256, acre: {avant: 0.128, apres: 0.192}, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600},
+    cipav:   {label: "Profession libérale Cipav",              cotis: 0.232, acre: {avant: 0.134, apres: 0.174}, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600}
+  }
 };
+
+/* Taux de cotisations, avec ou sans ACRE (avant ou depuis le 1er juillet 2026) : taux publiés par l'Urssaf */
+function tauxCotis(act, acre) { var a = MICRO.activites[act]; return a.acre[acre] || a.cotis; }
 
 /* Taux global prélevé sur le chiffre d'affaires */
 function tauxGlobal(p) {
   var a = MICRO.activites[p.act];
-  var cotis = a.cotis * MICRO.acre[p.acre];
+  var cotis = tauxCotis(p.act, p.acre);
   var impot = p.vl ? a.vl : (1 - a.abatt) * p.tmi;
   return {cotis: cotis, cfp: a.cfp, impot: impot, total: cotis + a.cfp + impot};
 }
@@ -37,4 +39,4 @@ function tarifJour(p) {
           horaire: tjm / 7, taux: t.total, plafond: a.plafond, depasse: caAnnuel > a.plafond};
 }
 
-if (typeof module !== "undefined") module.exports = {MICRO: MICRO, tauxGlobal: tauxGlobal, revenuNet: revenuNet, tarifJour: tarifJour};
+if (typeof module !== "undefined") module.exports = {MICRO: MICRO, tauxCotis: tauxCotis, tauxGlobal: tauxGlobal, revenuNet: revenuNet, tarifJour: tarifJour};
