@@ -11,7 +11,7 @@ for p in pages:
     s = p.read_text(); n = p.parent.relative_to(R).as_posix()
     for h in re.findall(r'(?:href|src)="([^"#]*)"', s):
         if h.startswith(("http", "mailto", "data:")) or not h: continue
-        t = (p.parent / h).resolve()
+        t = (p.parent / h.split("?")[0]).resolve()
         if not (t.is_file() or (t / "index.html").is_file()): err.append(f"{n} lien cassé {h}")
     for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
         try: json.loads(j)
