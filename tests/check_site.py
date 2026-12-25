@@ -57,6 +57,18 @@ with sync_playwright() as pw:
               ("heures-supplementaires-net/", [("taux", 15), ("h25", 8)], ["r25", "net"]),
               ("impot-2027/", [("mode", "rni"), ("rev", 100000), ("sit", "c"), ("enf", "2")], ["imp", "tmi", "parts"]),
               ("impot-2027/", [("mode", "brut"), ("rev", 1897.35)], ["rRni", "imp"]),
+              ("brut-annuel/", [("annuel", 45000), ("mois", "13"), ("foyer", "c2")], ["netM", "rN", "rI"]),
+              ("brut-annuel/35000-euros/", [], ["netM", "apres", "rI"]),
+              ("brut-annuel/", [("annuel", 60000), ("statut", "ca"), ("foyer", "d2"), ("mut", 40)], ["netM", "rI", "rA"]),
+              ("prime-brut-net/", [("montant", 1000), ("tmi", "0.11")], ["net", "apres"]),
+              ("prime-brut-net/", [("montant", 2000), ("type", "ppvi"), ("tmi", "0.3")], ["net", "apres"]),
+              ("salaire-interim-net/", [("taux", 13)], ["rI", "rC", "rT", "net"]),
+              ("salaire-interim-net/", [("taux", 12.51), ("h25", 17.33)], ["rT", "net"]),
+              ("prime-precarite-cdd/", [("sal", 2000), ("mois", 6), ("jours", 5)], ["net", "rC", "rN"]),
+              ("prime-activite/", [("n1", 1501.94)], ["pa", "tot"]),
+              ("prime-activite/", [("sit", "c"), ("enf", "2"), ("n1", 1400), ("n2", 900), ("autres", 148)], ["pa", "rF", "rR"]),
+              ("allocation-chomage/", [("sal", 3000)], ["net", "dur", "rJ"]),
+              ("allocation-chomage/", [("sal", 2500), ("mois", 24), ("motif", "rc")], ["net", "dur", "durS"]),
               ("cotisations-plateformes-2027/", [("ca", 600), ("com", 16.6667), ("act", "bicCom"), ("vl", True), ("direct", 100)], ["rVir", "pre", "rDirU"])]:
         print(a[0] or "accueil", a[1], "→", go(*a))
     err += js; b.close()

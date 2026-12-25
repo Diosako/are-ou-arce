@@ -16,11 +16,11 @@
 </head>
 <body>
 <div class="wrap">
-<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../revenu-net-micro-entrepreneur/">Revenu net</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../salaire-brut-net/">Brut / net salarié</a><a href="../net/">Tableaux</a><a href="../tjm/">Net par TJM</a><a href="../are-ou-arce/">ARE / ARCE</a></nav><!--/seo:nav-->
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../salaire-brut-net/">Salaire net</a><a href="../brut-annuel/">Salaire annuel</a><a href="../revenu-net-micro-entrepreneur/">Micro-entrepreneur</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../prime-activite/">Prime d'activité</a><a href="../allocation-chomage/">Chômage</a></nav><!--/seo:nav-->
 
 <!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Micro-BNC 2027</span></nav><!--/seo:crumbs-->
 <header>
-  <h1>Micro-BNC 2027 : combien vous reste-t-il en activité libérale ?</h1>
+  <h1>Micro-BNC 2027 : combien vous <span class="nb">reste-t-il</span> en activité libérale ?</h1>
   <p class="lead">Le régime micro-BNC concerne les activités libérales : conseil, formation, création, développement, rédaction. Entrez vos recettes : le simulateur calcule vos cotisations, votre impôt et ce qu'il vous reste, avec ou sans versement libératoire.</p>
 <!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
 </header>
@@ -35,31 +35,31 @@
     <div class="field">
       <label for="act">Caisse de retraite</label>
       <select id="act">
-        <option value="bnc">Indépendants (SSI) : 25,6 %</option>
-        <option value="cipav">Profession réglementée (Cipav) : 23,2 %</option>
+        <option value="bnc">Indépendants (SSI) : 25,6 %</option>
+        <option value="cipav">Profession réglementée (Cipav) : 23,2 %</option>
       </select>
     </div>
     <div class="field">
       <label for="acre">ACRE (première année)</label>
       <select id="acre">
         <option value="aucune">Pas d'ACRE</option>
-        <option value="apres">Création depuis le 1er juillet 2026 : cotisations réduites de 25 %</option>
-        <option value="avant">Création avant le 1er juillet 2026 : cotisations réduites de 50 %</option>
+        <option value="apres">Création depuis le 1er juillet 2026 : cotisations réduites de 25 %</option>
+        <option value="avant">Création avant le 1er juillet 2026 : cotisations réduites de 50 %</option>
       </select>
     </div>
     <div class="check">
       <input type="checkbox" id="vl" checked>
-      <label for="vl">J'ai opté pour le versement libératoire de l'impôt (2,2 %)</label>
+      <label for="vl">J'ai opté pour le versement libératoire de l'impôt (2,2 %)</label>
     </div>
     <div class="field" id="tmiField">
       <label for="tmi">Votre tranche d'imposition</label>
       <select id="tmi">
-        <option value="0">0 % (non imposable)</option>
-        <option value="0.11" selected>11 %</option>
-        <option value="0.30">30 %</option>
-        <option value="0.41">41 %</option>
+        <option value="0">0 % (non imposable)</option>
+        <option value="0.11" selected>11 %</option>
+        <option value="0.30">30 %</option>
+        <option value="0.41">41 %</option>
       </select>
-      <span class="hint">Sert à estimer l'impôt sur 66 % de vos recettes (abattement de 34 %).</span>
+      <span class="hint">Sert à estimer l'impôt sur 66 % de vos recettes (abattement de 34 %).</span>
     </div>
   </form>
 
@@ -74,18 +74,18 @@
       <div class="tile">
         <h3>Revenu imposable par an</h3>
         <div class="big" id="imposable">–</div>
-        <ul><li>Recettes moins l'abattement de 34 %</li></ul>
+        <ul><li>Recettes moins l'abattement de 34 %</li></ul>
       </div>
     </div>
     <div class="rows">
       <div class="row"><span>Recettes encaissées</span><span id="rCa"></span></div>
       <div class="row"><span id="lCotis">Cotisations sociales</span><span id="rCotis"></span></div>
-      <div class="row"><span>Formation professionnelle (0,2 %)</span><span id="rCfp"></span></div>
+      <div class="row"><span>Formation professionnelle (0,2 %)</span><span id="rCfp"></span></div>
       <div class="row"><span id="lImpot">Impôt</span><span id="rImpot"></span></div>
       <div class="row total"><span>Reste pour vous</span><span id="rNet"></span></div>
     </div>
     <div class="verdict" id="alerte"></div>
-    <!--seo:aff--><p class="aff">Pour encaisser vos clients, un compte dédié devient vite obligatoire : <a href="https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&amp;af=3726&amp;lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dcombien-net-fr" target="_blank" rel="sponsored noopener">Qonto, 30 jours d'essai</a> pour le compte pro, <a href="https://www.indy.fr/?ae=2396" target="_blank" rel="sponsored noopener">Indy, version gratuite</a> pour les factures et les déclarations Urssaf. <small>Liens partenaires, sans surcoût pour vous.</small></p><!--/seo:aff-->
+    <!--seo:aff--><p class="aff">Pour encaisser vos clients, un compte dédié devient vite obligatoire : <a href="https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&amp;af=3726&amp;lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dcombien-net-fr" target="_blank" rel="sponsored noopener">Qonto, 30 jours d'essai</a> pour le compte pro, <a href="https://www.indy.fr/?ae=2396" target="_blank" rel="sponsored noopener">Indy, version gratuite</a> pour les factures et les déclarations Urssaf. <small>Liens partenaires, sans surcoût pour vous.</small></p><!--/seo:aff-->
 <p class="note">Estimation indicative, en franchise de TVA, hors frais professionnels. Sans versement libératoire, l'impôt réel dépend de l'ensemble des revenus du foyer.</p>
   </div>
 </div>
@@ -93,39 +93,39 @@
 <section>
   <h2>Le net selon votre chiffre d'affaires mensuel</h2>
   <table class="answer-table"><thead><tr><th>CA mensuel</th><th>Net avec versement libératoire</th><th>Net avant impôt (sans VL)</th><th>Revenu imposable annuel (sans VL)</th></tr></thead><tbody>
-  <tr><td><a href="../net/1000-euros-activite-liberale/">1 000 €</a></td><td><strong>720 €</strong></td><td>742 €</td><td>7 920 €</td></tr>
-  <tr><td><a href="../net/2000-euros-activite-liberale/">2 000 €</a></td><td><strong>1 440 €</strong></td><td>1 484 €</td><td>15 840 €</td></tr>
-  <tr><td><a href="../net/3000-euros-activite-liberale/">3 000 €</a></td><td><strong>2 160 €</strong></td><td>2 226 €</td><td>23 760 €</td></tr>
-  <tr><td><a href="../net/4000-euros-activite-liberale/">4 000 €</a></td><td><strong>2 880 €</strong></td><td>2 968 €</td><td>31 680 €</td></tr>
-  <tr><td><a href="../net/5000-euros-activite-liberale/">5 000 €</a></td><td><strong>3 600 €</strong></td><td>3 710 €</td><td>39 600 €</td></tr>
+  <tr><td><a href="../net/1000-euros-activite-liberale/">1 000 €</a></td><td><strong>720 €</strong></td><td>742 €</td><td>7 920 €</td></tr>
+  <tr><td><a href="../net/2000-euros-activite-liberale/">2 000 €</a></td><td><strong>1 440 €</strong></td><td>1 484 €</td><td>15 840 €</td></tr>
+  <tr><td><a href="../net/3000-euros-activite-liberale/">3 000 €</a></td><td><strong>2 160 €</strong></td><td>2 226 €</td><td>23 760 €</td></tr>
+  <tr><td><a href="../net/4000-euros-activite-liberale/">4 000 €</a></td><td><strong>2 880 €</strong></td><td>2 968 €</td><td>31 680 €</td></tr>
+  <tr><td><a href="../net/5000-euros-activite-liberale/">5 000 €</a></td><td><strong>3 600 €</strong></td><td>3 710 €</td><td>39 600 €</td></tr>
   </tbody></table>
-  <p>Sans versement libératoire, le net « avant impôt » n'est pas ce qui vous reste : l'impôt sur le revenu sera calculé l'année suivante sur le revenu imposable, selon la situation de votre foyer. Pour un calcul avec vos propres chiffres, ACRE et frais compris, utilisez le <a href="../revenu-net-micro-entrepreneur/">simulateur de revenu net</a>.</p>
+  <p>Sans versement libératoire, le net « avant impôt » n'est pas ce qui vous reste : l'impôt sur le revenu sera calculé l'année suivante sur le revenu imposable, selon la situation de votre foyer. Pour un calcul avec vos propres chiffres, ACRE et frais compris, utilisez le <a href="../revenu-net-micro-entrepreneur/">simulateur de revenu net</a>.</p>
 </section>
 
 <section>
   <h2>Qui relève du micro-BNC ?</h2>
-  <p>Le micro-BNC (bénéfices non commerciaux) s'applique aux <strong>activités libérales</strong> : consultants, formateurs, coachs, développeurs, graphistes, rédacteurs, traducteurs, community managers, et plus largement les prestations intellectuelles. Les activités commerciales et artisanales relèvent du micro-BIC, avec un abattement de 50 % pour les services et de 71 % pour la vente.</p>
-  <p>Le régime s'applique tant que vos recettes annuelles restent sous le plafond de <strong>83 600 €</strong>. Au-delà de deux années consécutives de dépassement, vous passez au régime de la déclaration contrôlée, où l'impôt est calculé sur votre bénéfice réel.</p>
+  <p>Le micro-BNC (bénéfices non commerciaux) s'applique aux <strong>activités libérales</strong> : consultants, formateurs, coachs, développeurs, graphistes, rédacteurs, traducteurs, community managers, et plus largement les prestations intellectuelles. Les activités commerciales et artisanales relèvent du micro-BIC, avec un abattement de 50 % pour les services et de 71 % pour la vente.</p>
+  <p>Le régime s'applique tant que vos recettes annuelles restent sous le plafond de <strong>83 600 €</strong>. Au-delà de deux années consécutives de dépassement, vous passez au régime de la déclaration contrôlée, où l'impôt est calculé sur votre bénéfice réel.</p>
 </section>
 
 <section>
   <h2>Avec ou sans versement libératoire ?</h2>
-  <p>Le versement libératoire coûte 2,2 % du chiffre d'affaires en libéral, payé chaque mois ou chaque trimestre avec vos cotisations. Il est en général avantageux si votre foyer est imposé à 11 % ou plus, et inutile si vous n'êtes pas imposable. Il n'est accessible que si le revenu fiscal de référence de votre foyer reste sous un plafond. Le détail est dans notre guide sur le <a href="../versement-liberatoire-micro-entreprise/">versement libératoire</a>.</p>
+  <p>Le versement libératoire coûte 2,2 % du chiffre d'affaires en libéral, payé chaque mois ou chaque trimestre avec vos cotisations. Il est en général avantageux si votre foyer est imposé à 11 % ou plus, et inutile si vous n'êtes pas imposable. Il n'est accessible que si le revenu fiscal de référence de votre foyer reste sous un plafond. Le détail est dans notre guide sur le <a href="../versement-liberatoire-micro-entreprise/">versement libératoire</a>.</p>
 </section>
 
 <section>
   <h2>Comment déclarer ses revenus en micro-BNC ?</h2>
-  <p>Chaque mois ou chaque trimestre, vous déclarez votre chiffre d'affaires à l'Urssaf, qui calcule vos cotisations. Une fois par an, vous reportez le total de vos recettes sur la déclaration de revenus complémentaire (formulaire 2042-C-PRO), dans la rubrique des revenus non commerciaux professionnels du régime micro-BNC. L'administration applique elle-même l'abattement de 34 %. Si vous avez opté pour le versement libératoire, vous déclarez aussi vos recettes, mais elles ne sont pas imposées une deuxième fois.</p>
+  <p>Chaque mois ou chaque trimestre, vous déclarez votre chiffre d'affaires à l'Urssaf, qui calcule vos cotisations. Une fois par an, vous reportez le total de vos recettes sur la déclaration de revenus complémentaire (formulaire 2042-C-PRO), dans la rubrique des revenus non commerciaux professionnels du régime micro-BNC. L'administration applique elle-même l'abattement de 34 %. Si vous avez opté pour le versement libératoire, vous déclarez aussi vos recettes, mais elles ne sont pas imposées une deuxième fois.</p>
 </section>
 
 <section>
   <h2>Questions fréquentes</h2>
-  <h3>Quel est l'abattement en micro-BNC en 2027 ?</h3>
-  <p>34 % des recettes, avec un minimum de 305 €. Il est censé couvrir vos frais professionnels, qui ne sont pas déductibles en plus.</p>
-  <h3>Quel est le taux de cotisation d'un libéral en micro-entreprise ?</h3>
-  <p>25,6 % du chiffre d'affaires pour les libéraux affiliés à la Sécurité sociale des indépendants, plus 0,2 % de contribution à la formation professionnelle. La première année, l'ACRE réduit les cotisations de 25 %.</p>
-  <h3>Faut-il facturer la TVA en micro-BNC ?</h3>
-  <p>Non tant que vos recettes restent sous le seuil de franchise de 37 500 € par an : vos factures portent alors la mention « TVA non applicable, art. L. 233-3 du CIBS » (l'ancienne référence, art. 293 B du CGI, reste admise jusqu'au 30 juin 2028).</p>
+  <h3>Quel est l'abattement en micro-BNC en 2027 ?</h3>
+  <p>34 % des recettes, avec un minimum de 305 €. Il est censé couvrir vos frais professionnels, qui ne sont pas déductibles en plus.</p>
+  <h3>Quel est le taux de cotisation d'un libéral en micro-entreprise ?</h3>
+  <p>25,6 % du chiffre d'affaires pour les libéraux affiliés à la Sécurité sociale des indépendants, plus 0,2 % de contribution à la formation professionnelle. La première année, l'ACRE réduit les cotisations de 25 %.</p>
+  <h3>Faut-il facturer la TVA en micro-BNC ?</h3>
+  <p>Non tant que vos recettes restent sous le seuil de franchise de 37 500 € par an : vos factures portent alors la mention « TVA non applicable, art. L. 233-3 du CIBS » (l'ancienne référence, art. 293 B du CGI, reste admise jusqu'au 30 juin 2028).</p>
 </section>
 
 <section>
@@ -139,12 +139,12 @@
 
 <!--seo:outils--><section class="outils">
   <h2>Les outils pour gérer votre micro-entreprise</h2>
-  <p>Compte dédié obligatoire au-delà de 10 000 € de chiffre d'affaires deux ans de suite, factures électroniques depuis septembre 2026 : voir <a href="../compte-pro-micro-entrepreneur/">quel compte choisir</a> et <a href="../facturation-electronique-micro-entrepreneur/">les obligations de facturation</a>.</p>
+  <p>Compte dédié obligatoire au-delà de 10 000 € de chiffre d'affaires deux ans de suite, factures électroniques depuis septembre 2026 : voir <a href="../compte-pro-micro-entrepreneur/">quel compte choisir</a> et <a href="../facturation-electronique-micro-entrepreneur/">les obligations de facturation</a>.</p>
   <div class="offres">
-    <div class="offre"><strong>Qonto</strong><span>Compte pro en ligne à partir de 9 € HT par mois (paiement annuel), 30 jours d'essai gratuits, facturation et pré-comptabilité.</span><a href="https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&amp;af=3726&amp;lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dcombien-net-fr" target="_blank" rel="sponsored noopener">Voir l'offre</a></div>
+    <div class="offre"><strong>Qonto</strong><span>Compte pro en ligne à partir de 9 € HT par mois (paiement annuel), 30 jours d'essai gratuits, facturation et pré-comptabilité.</span><a href="https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&amp;af=3726&amp;lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dcombien-net-fr" target="_blank" rel="sponsored noopener">Voir l'offre</a></div>
     <div class="offre"><strong>Indy</strong><span>Facturation électronique, comptabilité et déclarations Urssaf pour indépendants, avec une version gratuite.</span><a href="https://www.indy.fr/?ae=2396" target="_blank" rel="sponsored noopener">Voir l'offre</a></div>
   </div>
-  <p class="note">Liens partenaires : combien-net.fr peut recevoir une commission, sans surcoût pour vous.</p>
+  <p class="note">Liens partenaires : combien-net.fr peut recevoir une commission, sans surcoût pour vous.</p>
 </section><!--/seo:outils-->
 <div class="cta">
   <h2>Le bon calcul ne sert à rien sans clients.</h2>
@@ -154,33 +154,15 @@
 
 <!--seo:all--><section class="allnav">
   <h2>Tous les simulateurs et guides</h2>
-  <div class="more">
-    <a href="../are-ou-arce/"><strong>ARE ou ARCE</strong><span>Capital ARCE ou maintien de l'ARE à la création</span></a>
-    <a href="../revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
-    <a href="../tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour à facturer pour votre revenu visé</span></a>
-    <a href="../net/"><strong>Net selon le chiffre d'affaires</strong><span>Tableaux de 500 € à 7 000 € par mois</span></a>
-    <a href="../brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
-    <a href="../taux-horaire-freelance/"><strong>Taux horaire freelance</strong><span>Calculer son prix de l'heure</span></a>
-    <a href="../combien-facturer-freelance/"><strong>Combien facturer en freelance</strong><span>La méthode en 4 étapes</span></a>
-    <a href="../jours-factures-freelance/"><strong>Jours facturés par an</strong><span>Combien de jours facturables réellement</span></a>
-    <a href="../versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
-    <a href="../tjm/"><strong>Net selon le TJM</strong><span>Le revenu mensuel de 150 € à 800 € par jour</span></a>
-    <a href="../tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer et facturer</span></a>
-    <a href="../salaire-brut-net/"><strong>Salaire brut en net</strong><span>Non-cadre, cadre, fonction publique</span></a>
-    <a href="../brut-net/"><strong>Brut en net par montant</strong><span>Tableau de 1 500 € à 10 000 € brut par mois</span></a>
-    <a href="../smic-net/"><strong>SMIC net 2027</strong><span>Temps plein, temps partiel et 39 heures</span></a>
-    <a href="../taux-horaire-brut-net/"><strong>Taux horaire brut en net</strong><span>Le net de l'heure et du mois</span></a>
-    <a href="../heures-supplementaires-net/"><strong>Heures supplémentaires</strong><span>Le net avec majoration et exonération</span></a>
-    <a href="../impot-2027/"><strong>Impôt 2027</strong><span>Barème, décote et quotient familial</span></a>
-    <a href="../cotisations-plateformes-2027/"><strong>Plateformes 2027</strong><span>Le virement après commission et Urssaf</span></a>
-    <a href="../micro-entrepreneur-2027/"><strong>Micro-entrepreneur 2027</strong><span>Ce qui change au 1er janvier</span></a>
-    <a href="../facturation-electronique-micro-entrepreneur/"><strong>Facturation électronique</strong><span>Dates et obligations 2026-2027</span></a>
-    <a href="../compte-pro-micro-entrepreneur/"><strong>Compte pro micro-entrepreneur</strong><span>Obligatoire ou pas, et quelle offre</span></a>
-    <a href="../salaire-auto-entrepreneur/"><strong>Salaire auto-entrepreneur</strong><span>Le net par mois et le maximum possible</span></a>
+  <div class="themes">
+    <div><h3>Salariés</h3><ul><li><a href="../salaire-brut-net/">Salaire brut en net</a></li><li><a href="../brut-annuel/">Salaire annuel brut en net</a></li><li><a href="../brut-net/">Brut en net par montant</a></li><li><a href="../smic-net/">SMIC net 2027</a></li><li><a href="../taux-horaire-brut-net/">Taux horaire brut en net</a></li><li><a href="../heures-supplementaires-net/">Heures supplémentaires</a></li><li><a href="../prime-brut-net/">Prime brute en net</a></li><li><a href="../salaire-interim-net/">Salaire intérim net</a></li><li><a href="../prime-precarite-cdd/">Prime de précarité CDD</a></li><li><a href="../impot-2027/">Impôt 2027</a></li></ul></div>
+    <div><h3>Micro-entrepreneurs</h3><ul><li><a href="../revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="../net/">Net selon le chiffre d'affaires</a></li><li><a href="../brut-net-auto-entrepreneur/">Brut / net auto-entrepreneur</a></li><li><a href="../salaire-auto-entrepreneur/">Salaire auto-entrepreneur</a></li><li><a href="../micro-entrepreneur-2027/">Micro-entrepreneur 2027</a></li><li><a href="../cotisations-plateformes-2027/">Plateformes 2027</a></li><li><a href="../versement-liberatoire-micro-entreprise/">Versement libératoire</a></li><li><span aria-current="page">Micro-BNC 2027</span></li><li><a href="../compte-pro-micro-entrepreneur/">Compte pro micro-entrepreneur</a></li></ul></div>
+    <div><h3>Freelances et facturation</h3><ul><li><a href="../tarif-journalier-freelance/">Tarif journalier (TJM)</a></li><li><a href="../tjm/">Net selon le TJM</a></li><li><a href="../taux-horaire-freelance/">Taux horaire freelance</a></li><li><a href="../combien-facturer-freelance/">Combien facturer en freelance</a></li><li><a href="../jours-factures-freelance/">Jours facturés par an</a></li><li><a href="../tjm-ht-ou-ttc/">TJM HT ou TTC</a></li><li><a href="../facturation-electronique-micro-entrepreneur/">Facturation électronique</a></li></ul></div>
+    <div><h3>Aides et chômage</h3><ul><li><a href="../prime-activite/">Prime d'activité 2027</a></li><li><a href="../allocation-chomage/">Allocation chômage</a></li><li><a href="../are-ou-arce/">ARE ou ARCE</a></li></ul></div>
   </div>
 </section><!--/seo:all-->
 <footer>
-  <span>Sources : <a href="https://www.autoentrepreneur.urssaf.fr/" target="_blank" rel="noopener">Urssaf auto-entrepreneur</a>, <a href="https://entreprendre.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public Entreprendre</a>. Barèmes 2027.</span>
+  <span>Sources : <a href="https://www.autoentrepreneur.urssaf.fr/" target="_blank" rel="noopener">Urssaf auto-entrepreneur</a>, <a href="https://entreprendre.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public Entreprendre</a>. Barèmes 2027.</span>
   <span>Ce guide ne remplace pas un conseil personnalisé.</span>
 <!--seo:legal--><span><a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
 </footer>

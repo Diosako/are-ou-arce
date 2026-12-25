@@ -1,6 +1,6 @@
 # combien-net.fr
 
-> Simulateurs et guides gratuits pour les micro-entrepreneurs et freelances en France, à jour des barèmes 2027 : revenu net, tarif journalier (TJM), taux horaire, ARE ou ARCE, versement libératoire.
+> Simulateurs et guides gratuits pour les salariés, micro-entrepreneurs et freelances en France, à jour des barèmes 2027 : salaire brut en net (mensuel, annuel, horaire), primes, intérim, prime d'activité, chômage, revenu net de micro-entrepreneur, tarif journalier (TJM), ARE ou ARCE.
 
 Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (cotisations sociales sur le chiffre d'affaires encaissé) : 12,3 % en vente de marchandises, 21,2 % en prestations de services BIC, 25,6 % en activité libérale BNC (23,2 % pour la Cipav). Versement libératoire : 1 %, 1,7 % et 2,2 %. Franchise de TVA : 37 500 € (services et libéral), 85 000 € (vente).
 
@@ -12,6 +12,12 @@ Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (coti
 - [Revenu net micro-entrepreneur](https://combien-net.fr/revenu-net-micro-entrepreneur/): ce qu'il reste après cotisations, formation, impôt et frais
 - [Tarif journalier freelance](https://combien-net.fr/tarif-journalier-freelance/): le TJM à facturer pour atteindre un revenu net visé
 - [Salaire brut en net](https://combien-net.fr/salaire-brut-net/): conversion 2027 ligne par ligne aux taux légaux (environ 20,8 % du brut dans le privé sous 4 075 € par mois, cadre ou non-cadre), mutuelle et prélèvement à la source
+- [Salaire annuel brut en net](https://combien-net.fr/brut-annuel/): net par mois sur 12, 13 ou 14 mois, avant et après impôt, une page par montant de 23 000 € à 120 000 € (35 000 € brut = 2 309 € net par mois sur 12 mois)
+- [Prime brute en net](https://combien-net.fr/prime-brut-net/): 1 000 € brut = 792 € net dans le privé, 855 € pour un fonctionnaire titulaire ; prime de partage de la valeur 2027
+- [Salaire intérim net](https://combien-net.fr/salaire-interim-net/): avec indemnité de fin de mission (10 %) et congés payés (10 %), à 35 et 39 heures
+- [Prime de précarité CDD](https://combien-net.fr/prime-precarite-cdd/): 10 % des salaires bruts, net versé en fin de contrat
+- [Prime d'activité](https://combien-net.fr/prime-activite/): montant selon le salaire et le foyer (environ 221 € par mois au SMIC pour une personne seule sans aide au logement), salaire maximum
+- [Allocation chômage](https://combien-net.fr/allocation-chomage/): montant net et durée selon le salaire brut (2 500 € brut = 1 332 € net par mois), rupture conventionnelle depuis le 1er septembre 2026
 - [Taux horaire brut en net](https://combien-net.fr/taux-horaire-brut-net/): net de l'heure et du mois, tableau du SMIC à 40 € brut
 - [Heures supplémentaires](https://combien-net.fr/heures-supplementaires-net/): net avec majoration de 25 % ou 50 %, réduction de cotisations et exonération d'impôt
 - [Impôt 2027](https://combien-net.fr/impot-2027/): impôt sur les revenus de 2026, tranches, décote, quotient familial

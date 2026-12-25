@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allocation chômage 2027 : simulateur et montant net</title>
+<meta name="description" content="Estimez votre allocation chômage (ARE) selon votre salaire brut : 2 500 € brut = 1 332 € net par mois. Montant, durée et rupture conventionnelle.">
+<link rel="canonical" href="https://combien-net.fr/allocation-chomage/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Allocation chômage 2027 : simulateur et montant net"><meta property="og:description" content="Estimez votre allocation chômage (ARE) selon votre salaire brut : 2 500 € brut = 1 332 € net par mois. Montant, durée et rupture conventionnelle."><meta property="og:url" content="https://combien-net.fr/allocation-chomage/"><meta name="twitter:card" content="summary"><!--/seo:og-->
+<!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "Allocation chômage", "item": "https://combien-net.fr/allocation-chomage/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur d'allocation chômage 2027", "url": "https://combien-net.fr/allocation-chomage/", "description": "Estimez votre allocation chômage (ARE) selon votre salaire brut : 2 500 € brut = 1 332 € net par mois. Montant, durée et rupture conventionnelle.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Allocation chômage 2027 : simulateur et montant net", "url": "https://combien-net.fr/allocation-chomage/", "inLanguage": "fr-FR", "description": "Estimez votre allocation chômage (ARE) selon votre salaire brut : 2 500 € brut = 1 332 € net par mois. Montant, durée et rupture conventionnelle.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../salaire-brut-net/">Salaire net</a><a href="../brut-annuel/">Salaire annuel</a><a href="../revenu-net-micro-entrepreneur/">Micro-entrepreneur</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../prime-activite/">Prime d'activité</a><a href="../allocation-chomage/">Chômage</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Allocation chômage</span></nav><!--/seo:crumbs-->
+<header>
+  <h1>Allocation chômage : combien <span class="nb">allez-vous</span> toucher ?</h1>
+  <p class="lead">Entrez votre salaire brut et la durée de votre emploi. Le simulateur donne l'allocation nette par mois et la durée maximale de vos droits.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Votre dernier emploi</h2>
+    <div class="field">
+      <label for="sal">Salaire brut mensuel moyen (€)</label>
+      <input type="number" id="sal" min="0" step="any" value="2500" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="primes">Primes brutes sur 12 mois (€)</label>
+      <input type="number" id="primes" min="0" step="any" value="0" inputmode="decimal">
+      <span class="hint">13e mois, primes annuelles. Sans les indemnités de rupture.</span>
+    </div>
+    <div class="field">
+      <label for="mois">Mois travaillés sur les 24 derniers mois</label>
+      <input type="number" id="mois" min="0" max="36" step="any" value="24" inputmode="decimal">
+      <span class="hint">Sur les 36 derniers mois si vous avez 55 ans ou plus.</span>
+    </div>
+    <div class="field">
+      <label for="age">Votre âge à la fin du contrat</label>
+      <input type="number" id="age" min="0" max="70" step="any" value="30" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="motif">Fin du contrat</label>
+      <select id="motif">
+        <option value="n">Licenciement, fin de CDD ou d'intérim</option>
+        <option value="rc">Rupture conventionnelle</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+<!--seo:sheet--><div class="sheet-head"><strong>Détail du calcul</strong><span>Règles Unédic en vigueur</span></div><!--/seo:sheet-->
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Allocation nette par mois</h3>
+        <div class="big" id="net">–</div>
+        <ul><li id="netS"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Durée maximale</h3>
+        <div class="big" id="dur">–</div>
+        <ul><li id="durS"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Salaire journalier de référence</span><span id="rS"></span></div>
+      <div class="row"><span>Allocation brute par jour</span><span id="rJ"></span></div>
+      <div class="row"><span>Allocation brute par mois (30 jours)</span><span id="rB"></span></div>
+      <div class="row"><span>Retraite complémentaire</span><span id="rR"></span></div>
+      <div class="row"><span>CSG et CRDS</span><span id="rC"></span></div>
+      <div class="row total"><span>Net avant impôt par mois</span><span id="rN"></span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="note">Pour un emploi à temps plein, au même salaire et sans interruption. Un temps partiel, des périodes sans contrat ou plusieurs employeurs changent le calcul.</p>
+  </div>
+</div>
+
+<!--seo:answer--><section class="answer" aria-label="Réponse courte">
+  <h2>Combien <span class="nb">touche-t-on</span> au chômage ?</h2>
+  <p>L'allocation brute vaut au moins <strong>57 % du salaire brut</strong>, un peu plus pour les petits salaires. Après un emploi stable à temps plein : environ <strong>1 095 € net par mois après un SMIC</strong>, 1 332 € après 2 500 € brut et 1 830 € après 3 500 € brut.</p>
+</section><!--/seo:answer-->
+<section>
+  <h2>Allocation chômage selon le salaire brut</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Personne qui a travaillé sans interruption à temps plein</caption>
+    <thead><tr><th>Salaire brut</th><th>Allocation par jour</th><th>Brut par mois</th><th>Net par mois</th><th>Part du net</th></tr></thead>
+    <tbody>
+      <tr><td>1 897 € (SMIC)</td><td>38,38 €</td><td>1 151 €</td><td><strong>1 095 €</strong></td><td>73 %</td></tr>
+      <tr><td>2 000 €</td><td>39,74 €</td><td>1 192 €</td><td><strong>1 133 €</strong></td><td>72 %</td></tr>
+      <tr><td>2 200 €</td><td>42,40 €</td><td>1 272 €</td><td><strong>1 207 €</strong></td><td>69 %</td></tr>
+      <tr><td>2 300 €</td><td>43,73 €</td><td>1 312 €</td><td><strong>1 244 €</strong></td><td>68 %</td></tr>
+      <tr><td>2 500 €</td><td>46,85 €</td><td>1 406 €</td><td><strong>1 332 €</strong></td><td>67 %</td></tr>
+      <tr><td>2 800 €</td><td>52,47 €</td><td>1 574 €</td><td><strong>1 491 €</strong></td><td>67 %</td></tr>
+      <tr><td>3 000 €</td><td>56,22 €</td><td>1 687 €</td><td><strong>1 598 €</strong></td><td>67 %</td></tr>
+      <tr><td>3 500 €</td><td>65,59 €</td><td>1 968 €</td><td><strong>1 830 €</strong></td><td>66 %</td></tr>
+      <tr><td>4 000 €</td><td>74,96 €</td><td>2 249 €</td><td><strong>1 990 €</strong></td><td>63 %</td></tr>
+      <tr><td>4 500 €</td><td>84,33 €</td><td>2 530 €</td><td><strong>2 239 €</strong></td><td>63 %</td></tr>
+      <tr><td>5 000 €</td><td>93,70 €</td><td>2 811 €</td><td><strong>2 488 €</strong></td><td>63 %</td></tr>
+      <tr><td>6 000 €</td><td>112,44 €</td><td>3 373 €</td><td><strong>2 985 €</strong></td><td>63 %</td></tr>
+      <tr><td>8 000 €</td><td>149,92 €</td><td>4 498 €</td><td><strong>3 980 €</strong></td><td>63 %</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>La dernière colonne compare l'allocation à votre ancien salaire net. Le versement est le même chaque mois, sur une base de 30 jours.</p>
+</section>
+
+<section>
+  <h2>Comment l'allocation est calculée</h2>
+  <ol class="steps">
+    <li><strong>Salaire journalier de référence.</strong> Vos salaires bruts des 24 derniers mois, divisés par le nombre de jours de la période. Pour un emploi stable : salaire annuel ÷ 365.</li>
+    <li><strong>Deux formules, la meilleure gagne.</strong> 40,4 % du salaire journalier + 13,18 €, ou 57 % du salaire journalier. La seconde devient meilleure à partir d'environ 2 416 € brut par mois.</li>
+    <li><strong>Un minimum et un maximum.</strong> Au moins 32,13 € par jour, et jamais plus de 75 % du salaire journalier.</li>
+    <li><strong>Les retenues.</strong> 3 % du salaire journalier pour la retraite complémentaire, puis la CSG et la CRDS si l'allocation dépasse 61 € par jour.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Pendant combien de temps ?</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Durée maximale en métropole</caption>
+    <thead><tr><th>Âge à la fin du contrat</th><th>Cas général</th><th>Rupture conventionnelle</th></tr></thead>
+    <tbody>
+      <tr><td>Moins de 55 ans</td><td>18 mois (548 jours)</td><td>15 mois (456 jours)</td></tr>
+      <tr><td>55 ou 56 ans</td><td>22,5 mois (685 jours)</td><td>20,5 mois (624 jours)</td></tr>
+      <tr><td>57 ans ou plus</td><td>27 mois (822 jours)</td><td>20,5 mois (624 jours)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>La durée réelle dépend du temps travaillé : comptez les trois quarts de la période, avec 6 mois au minimum. Les durées plus courtes après une rupture conventionnelle individuelle valent pour les contrats terminés depuis le 1er septembre 2026.</p>
+  <p>Il faut avoir travaillé au moins 130 jours ou 910 heures sur les 24 derniers mois, ou sur 36 mois à partir de 55 ans.</p>
+</section>
+
+<section>
+  <h2>Quand arrive le premier versement ?</h2>
+  <p>Trois délais s'ajoutent après votre inscription à France Travail : 7 jours d'attente, un délai lié à vos congés payés non pris (30 jours au plus), et un délai si votre indemnité de départ dépasse le minimum légal (150 jours au plus).</p>
+  <p>À partir d'environ 4 941 € brut par mois, l'allocation baisse de 30 % après 6 mois, sans descendre sous 92,57 € par jour. Les personnes de 55 ans ou plus ne sont pas concernées.</p>
+</section>
+
+<section>
+  <h2>Vous voulez créer votre activité ?</h2>
+  <p>Vous pouvez garder votre allocation chaque mois ou en toucher une partie en capital. <a href="../are-ou-arce/">Comparer ARE et ARCE avec votre allocation</a>.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Quel chômage pour un salaire de 2 300 € brut ?</summary><p>1 244 € net par mois avant impôt, soit 43,73 € brut par jour.</p></details>
+  <details><summary>Quel chômage pour un salaire de 3 000 € brut ?</summary><p>1 598 € net par mois avant impôt, soit 56,22 € brut par jour.</p></details>
+  <details><summary>Combien touche-t-on au chômage après un SMIC ?</summary><p>Environ 1 095 € net par mois pour un temps plein.</p></details>
+  <details><summary>L'allocation chômage est-elle imposable ?</summary><p>Oui. Elle est soumise au prélèvement à la source et à déclarer avec vos revenus.</p></details>
+  <details><summary>Une rupture conventionnelle donne-t-elle droit au chômage ?</summary><p>Oui, avec le même montant. Depuis le 1er septembre 2026, la durée maximale est en revanche limitée à 15 mois avant 55 ans.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel chômage pour un salaire de 2 300 € brut ?", "acceptedAnswer": {"@type": "Answer", "text": "1 244 € net par mois avant impôt, soit 43,73 € brut par jour."}}, {"@type": "Question", "name": "Quel chômage pour un salaire de 3 000 € brut ?", "acceptedAnswer": {"@type": "Answer", "text": "1 598 € net par mois avant impôt, soit 56,22 € brut par jour."}}, {"@type": "Question", "name": "Combien touche-t-on au chômage après un SMIC ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 1 095 € net par mois pour un temps plein."}}, {"@type": "Question", "name": "L'allocation chômage est-elle imposable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Elle est soumise au prélèvement à la source et à déclarer avec vos revenus."}}, {"@type": "Question", "name": "Une rupture conventionnelle donne-t-elle droit au chômage ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, avec le même montant. Depuis le 1er septembre 2026, la durée maximale est en revanche limitée à 15 mois avant 55 ans."}}]}</script>
+
+<div class="cta">
+  <h2>Et si vous profitiez de cette période pour vous lancer ?</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="themes">
+    <div><h3>Salariés</h3><ul><li><a href="../salaire-brut-net/">Salaire brut en net</a></li><li><a href="../brut-annuel/">Salaire annuel brut en net</a></li><li><a href="../brut-net/">Brut en net par montant</a></li><li><a href="../smic-net/">SMIC net 2027</a></li><li><a href="../taux-horaire-brut-net/">Taux horaire brut en net</a></li><li><a href="../heures-supplementaires-net/">Heures supplémentaires</a></li><li><a href="../prime-brut-net/">Prime brute en net</a></li><li><a href="../salaire-interim-net/">Salaire intérim net</a></li><li><a href="../prime-precarite-cdd/">Prime de précarité CDD</a></li><li><a href="../impot-2027/">Impôt 2027</a></li></ul></div>
+    <div><h3>Micro-entrepreneurs</h3><ul><li><a href="../revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="../net/">Net selon le chiffre d'affaires</a></li><li><a href="../brut-net-auto-entrepreneur/">Brut / net auto-entrepreneur</a></li><li><a href="../salaire-auto-entrepreneur/">Salaire auto-entrepreneur</a></li><li><a href="../micro-entrepreneur-2027/">Micro-entrepreneur 2027</a></li><li><a href="../cotisations-plateformes-2027/">Plateformes 2027</a></li><li><a href="../versement-liberatoire-micro-entreprise/">Versement libératoire</a></li><li><a href="../micro-bnc/">Micro-BNC 2027</a></li><li><a href="../compte-pro-micro-entrepreneur/">Compte pro micro-entrepreneur</a></li></ul></div>
+    <div><h3>Freelances et facturation</h3><ul><li><a href="../tarif-journalier-freelance/">Tarif journalier (TJM)</a></li><li><a href="../tjm/">Net selon le TJM</a></li><li><a href="../taux-horaire-freelance/">Taux horaire freelance</a></li><li><a href="../combien-facturer-freelance/">Combien facturer en freelance</a></li><li><a href="../jours-factures-freelance/">Jours facturés par an</a></li><li><a href="../tjm-ht-ou-ttc/">TJM HT ou TTC</a></li><li><a href="../facturation-electronique-micro-entrepreneur/">Facturation électronique</a></li></ul></div>
+    <div><h3>Aides et chômage</h3><ul><li><a href="../prime-activite/">Prime d'activité 2027</a></li><li><span aria-current="page">Allocation chômage</span></li><li><a href="../are-ou-arce/">ARE ou ARCE</a></li></ul></div>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F38881" target="_blank" rel="noopener">Service-Public</a>, <a href="https://www.unedic.org/" target="_blank" rel="noopener">Unédic</a>, <a href="https://www.francetravail.fr/" target="_blank" rel="noopener">France Travail</a>.</span>
+  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>
+<!--seo:legal--><span><a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
+</footer>
+</div>
+<script src="../assets/paie.js"></script>
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function put(o){for(var k in o)$(k).textContent=o[k]}
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+function render(){
+  var s=val('sal'),r=s?allocation(s,val('primes')):{sjr:0,jour:0,netJour:0,brut:0,net:0,retraite:0,csg:0},age=val('age')||30,m=Math.min(val('mois'),age<55?24:36),rc=$('motif').value==='rc';
+  var ok=m*52/12*5>=130||m>=6,d=ok&&s?dureeChomage(m,age,rc):0;
+  put({net:eur.format(r.net),netS:eur2.format(r.netJour)+' net par jour',dur:d?(d/365*12).toLocaleString('fr-FR',{maximumFractionDigits:1})+' mois':'–',durS:d?d+' jours, soit '+eur.format(r.netJour*d)+' net au total':'conditions non remplies',
+    rS:eur2.format(r.sjr),rJ:eur2.format(r.jour),rB:eur2.format(r.brut),rR:'− '+eur2.format(r.retraite),rC:'− '+eur2.format(r.csg),rN:eur2.format(r.net)});
+  $('verdict').textContent=!ok?'Il faut environ 6 mois de travail (130 jours ou 910 heures) pour ouvrir des droits.':r.jour>ARE.degr&&age<55?'Attention : au-dessus de '+eur2.format(ARE.degr)+' par jour, l\'allocation baisse de 30 % après 6 mois. Le total affiché ne tient pas compte de cette baisse.':'Votre allocation représente '+pc.format(r.net/salairePrive(s,false).net)+' de votre ancien salaire net.';
+}
+$('form').addEventListener('input',render);$('form').addEventListener('change',render);render();
+</script>
+</body>
+</html>

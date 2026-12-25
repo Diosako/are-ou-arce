@@ -75,11 +75,12 @@ def tool(titre, champs, t1, t2, rows, note):
 
 
 def make(slug, title, desc, h1, lead, body, faq, sources, cta, libs=(), script=""):
-    h = HEAD.format(title=title, desc=desc, canon=f"{BASE}{slug}/", rel="../")
+    rel = "../" * (slug.count("/") + 1)
+    h = HEAD.format(title=title, desc=desc, canon=f"{BASE}{slug}/", rel=rel)
     h += f'\n<header>\n  <h1>{h1}</h1>\n  <p class="lead">{lead}</p>\n</header>\n\n{body}\n{faq_block(faq)}\n{CTA.format(t=cta)}'
     h += f'\n<footer>\n  <span>Sources : {sources}.</span>\n  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>\n</footer>\n</div>\n'
     if script:
-        h += "".join(f'<script src="../assets/{l}"></script>\n' for l in libs) + f"<script>\n{JS}{script}\n</script>\n"
+        h += "".join(f'<script src="{rel}assets/{l}"></script>\n' for l in libs) + f"<script>\n{JS}{script}\n</script>\n"
     write(slug, h + "</body>\n</html>\n")
 
 
@@ -484,15 +485,20 @@ def guide():
 SLUGS = ["salaire-brut-net/", "taux-horaire-brut-net/", "heures-supplementaires-net/", "impot-2027/", "cotisations-plateformes-2027/", "micro-entrepreneur-2027/"]
 
 
+def sitemap(slugs):
+    """Ajoute ou met à jour ces pages dans sitemap.xml."""
+    import os
+    smp = os.path.join(ROOT, "sitemap.xml")
+    lignes = [l for l in open(smp, encoding="utf-8").read().splitlines() if "<url>" in l and not any(f"{BASE}{s}<" in l for s in slugs)]
+    lignes += [f"  <url><loc>{BASE}{s}</loc><lastmod>{B.MAJ}</lastmod></url>" for s in slugs]
+    with open(smp, "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(lignes) + "\n</urlset>\n")
+
+
 def main():
     for f in (salaire, horaire, heures, impot, plateformes, guide):
         f()
-    import os
-    smp = os.path.join(ROOT, "sitemap.xml")
-    lignes = [l for l in open(smp, encoding="utf-8").read().splitlines() if "<url>" in l and not any(f"{BASE}{s}<" in l for s in SLUGS)]
-    lignes += [f"  <url><loc>{BASE}{s}</loc><lastmod>{B.MAJ}</lastmod></url>" for s in SLUGS]
-    with open(smp, "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(lignes) + "\n</urlset>\n")
+    sitemap(SLUGS)
     print(len(SLUGS), "simulateurs et guides 2027 générés")
 
 

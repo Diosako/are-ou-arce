@@ -1,6 +1,6 @@
 /* Barèmes salariés 2027 partagés par les simulateurs. Même logique que tools/bareme.py. */
 var PAIE = {
-  smicH: 12.51, h35: 35 * 52 / 12, pmss: 4075,
+  smicH: 12.51, smicM: 1897.35, h35: 35 * 52 / 12, pmss: 4075,
   vp: 0.069, vd: 0.004, aa1: 0.0315, ceg1: 0.0086, aa2: 0.0864, ceg2: 0.0108, cet: 0.0014,
   csgD: 0.068, csgND: 0.029, apec: 0.00024, pension: 0.111, rafp: 0.05,
   tranches: [[11855, 0], [30230, 0.11], [86438, 0.30], [185919, 0.41], [Infinity, 0.45]],
@@ -50,4 +50,52 @@ function impotRevenu(rni, couple, enfants, isole) {
   P.tranches.forEach(function (t) { if (q > bas) tmi = t[1]; bas = t[0]; });
   return {parts: parts, brut: brut, decote: Math.min(dec, brut), net: net, tmi: tmi};
 }
-if (typeof module !== "undefined") module.exports = {PAIE: PAIE, salairePrive: salairePrive, salaireTitulaire: salaireTitulaire, brutDepuisNet: brutDepuisNet, heuresSup: heuresSup, impotRevenu: impotRevenu};
+/* Salaire annuel : plafonds régularisés sur 12 mois. statut : nc, ca ou fp */
+function salaireAnnuel(a, statut) {
+  var r = statut === "fp" ? salaireTitulaire(a / 12, 0.2) : salairePrive(a / 12, statut === "ca"), o = {};
+  for (var k in r) o[k] = r[k] * 12;
+  return o;
+}
+/* Net d'une prime versée en plus du salaire mensuel */
+function primeNette(salaire, montant, statut) {
+  if (statut === "fp") return montant * (1 - PAIE.rafp - 0.9825 * (PAIE.csgD + PAIE.csgND));
+  return salaireAnnuel(salaire * 12 + montant, statut).net - salaireAnnuel(salaire * 12, statut).net;
+}
+/* Intérim ou CDD : indemnité de fin de contrat puis congés payés */
+function precarite(base, taux, conges) {
+  var ind = base * taux, cp = (base + ind) * conges;
+  return {ind: ind, cp: cp, total: base + ind + cp};
+}
+/* Prime d'activité */
+var PA = {base: 638.28, taux: 0.5985, bonus: 240.63, min: 15};
+function paForfait(couple, enfants, isole) {
+  if (isole && enfants && !couple) return PA.base * (1.28412 + 0.42804 * enfants);
+  var k = 1 + (couple ? 0.5 : 0);
+  for (var i = 1; i <= enfants; i++) k += i >= 3 ? 0.4 : (i === 1 && !couple ? 0.5 : 0.3);
+  return PA.base * k;
+}
+function paBonus(net) {
+  var bas = 59 * PAIE.smicH, haut = 138 * PAIE.smicH;
+  return PA.bonus * Math.min(1, Math.max(0, (net - bas) / (haut - bas)));
+}
+function paLogement(n) { return (n === 1 ? 0.12 : n === 2 ? 0.24 : 0.297) * PA.base; }
+function primeActivite(revenus, couple, enfants, isole, autres, logement) {
+  var pro = revenus.reduce(function (a, b) { return a + b; }, 0), f = paForfait(couple, enfants, isole);
+  var bonus = revenus.reduce(function (a, b) { return a + paBonus(b); }, 0), log = logement ? paLogement(1 + (couple ? 1 : 0) + enfants) : 0;
+  var res = pro + autres + log, m = f + PA.taux * pro + bonus - Math.max(res, f);
+  return {forfait: f, part: PA.taux * pro, bonus: bonus, ressources: Math.max(res, f), logement: log, montant: pro > 0 && m >= PA.min ? m : 0};
+}
+/* Allocation chômage (ARE), salaire stable à temps plein */
+var ARE = {fixe: 13.18, min: 32.13, seuilCsg: 61, degr: 92.57};
+function arrondi(x) { return Math.round((x + 1e-9) * 100) / 100; }
+function allocation(salaire, primesAn) {
+  var sjr = arrondi(Math.min((salaire * 12 + primesAn) / 365, 4 * PAIE.pmss * 12 / 365));
+  var aj = arrondi(Math.min(Math.max(0.404 * sjr + ARE.fixe, 0.57 * sjr, ARE.min), 0.75 * sjr));
+  var ret = Math.min(0.03 * sjr, Math.max(0, aj - ARE.min)), ap = aj - ret, csg = Math.min(ap * 0.9825 * 0.067, Math.max(0, ap - ARE.seuilCsg));
+  return {sjr: sjr, jour: aj, netJour: ap - csg, brut: aj * 30, net: (ap - csg) * 30, retraite: ret * 30, csg: csg * 30};
+}
+function dureeChomage(mois, age, rupture) {
+  var d = Math.max(182, Math.ceil(mois * 365 / 12 * 0.75 - 1e-9));
+  return Math.min(d, rupture ? (age < 55 ? 456 : 624) : (age < 55 ? 548 : age < 57 ? 685 : 822));
+}
+if (typeof module !== "undefined") module.exports = {PAIE: PAIE, salairePrive: salairePrive, salaireTitulaire: salaireTitulaire, brutDepuisNet: brutDepuisNet, heuresSup: heuresSup, impotRevenu: impotRevenu, salaireAnnuel: salaireAnnuel, primeNette: primeNette, precarite: precarite, paForfait: paForfait, primeActivite: primeActivite, allocation: allocation, dureeChomage: dureeChomage};

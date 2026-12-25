@@ -26,7 +26,13 @@ PAGES = {
     "micro-bnc/": ("Micro-BNC 2027", "Le net et l'impôt en activité libérale", "guide"),
     "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
     "brut-net/": ("Brut en net par montant", "Tableau de 1 500 € à 10 000 € brut par mois", "guide"),
+    "brut-annuel/": ("Salaire annuel brut en net", "De 23 à 120 k€, sur 12, 13 ou 14 mois", "outil"),
     "smic-net/": ("SMIC net 2027", "Temps plein, temps partiel et 39 heures", "guide"),
+    "prime-brut-net/": ("Prime brute en net", "13e mois, prime exceptionnelle, prime Macron", "outil"),
+    "salaire-interim-net/": ("Salaire intérim net", "Avec IFM et congés payés", "outil"),
+    "prime-precarite-cdd/": ("Prime de précarité CDD", "Le net versé à la fin du contrat", "outil"),
+    "prime-activite/": ("Prime d'activité 2027", "Montant et salaire maximum", "outil"),
+    "allocation-chomage/": ("Allocation chômage", "Montant net et durée selon votre salaire", "outil"),
     "taux-horaire-brut-net/": ("Taux horaire brut en net", "Le net de l'heure et du mois", "outil"),
     "heures-supplementaires-net/": ("Heures supplémentaires", "Le net avec majoration et exonération", "outil"),
     "impot-2027/": ("Impôt 2027", "Barème, décote et quotient familial", "outil"),
@@ -36,6 +42,15 @@ PAGES = {
     "compte-pro-micro-entrepreneur/": ("Compte pro micro-entrepreneur", "Obligatoire ou pas, et quelle offre", "guide"),
     "salaire-auto-entrepreneur/": ("Salaire auto-entrepreneur", "Le net par mois et le maximum possible", "guide"),
 }
+
+# Rubriques du bas de page et de l'accueil : (titre, pages dans l'ordre)
+RUBRIQUES = [
+    ("Salariés", ["salaire-brut-net/", "brut-annuel/", "brut-net/", "smic-net/", "taux-horaire-brut-net/", "heures-supplementaires-net/", "prime-brut-net/", "salaire-interim-net/", "prime-precarite-cdd/", "impot-2027/"]),
+    ("Micro-entrepreneurs", ["revenu-net-micro-entrepreneur/", "net/", "brut-net-auto-entrepreneur/", "salaire-auto-entrepreneur/", "micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "versement-liberatoire-micro-entreprise/", "micro-bnc/", "compte-pro-micro-entrepreneur/"]),
+    ("Freelances et facturation", ["tarif-journalier-freelance/", "tjm/", "taux-horaire-freelance/", "combien-facturer-freelance/", "jours-factures-freelance/", "tjm-ht-ou-ttc/", "facturation-electronique-micro-entrepreneur/"]),
+    ("Aides et chômage", ["prime-activite/", "allocation-chomage/", "are-ou-arce/"]),
+]
+assert sorted(p for _, l in RUBRIQUES for p in l) == sorted(PAGES), set(PAGES) ^ {p for _, l in RUBRIQUES for p in l}
 
 # Partenaires recommandés. « aff » = lien affilié (None tant que le programme n'est pas validé).
 # Les pages guides citent le lien officiel en attendant ; l'encart sous les simulateurs n'apparaît qu'avec un lien affilié.
@@ -134,7 +149,15 @@ APPS = {
     "heures-supplementaires-net/": "Calculateur d'heures supplémentaires net 2027",
     "impot-2027/": "Simulateur impôt sur le revenu 2027",
     "cotisations-plateformes-2027/": "Simulateur de virement des plateformes 2027",
+    "brut-annuel/": "Simulateur salaire annuel brut en net 2027",
+    "prime-brut-net/": "Simulateur prime brute en net 2027",
+    "salaire-interim-net/": "Simulateur salaire intérim net 2027",
+    "prime-precarite-cdd/": "Calculateur de prime de précarité CDD 2027",
+    "prime-activite/": "Simulateur de prime d'activité 2027",
+    "allocation-chomage/": "Simulateur d'allocation chômage 2027",
 }
+# Étiquette de la fiche de calcul quand ce n'est pas « Barèmes 2027 »
+FICHES = {"are-ou-arce/": "Règles France Travail 2026", "impot-2027/": "Barème de l'impôt 2027", "prime-activite/": "Barème CAF en vigueur", "allocation-chomage/": "Règles Unédic en vigueur"}
 
 
 MAJ = "2026-12-25"
@@ -147,6 +170,18 @@ MAJ_PAGES = {
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
+    "brut-annuel/": ("Comment calculer le net mensuel d'un salaire annuel ?",
+         "<p>Divisez le brut annuel par le nombre de salaires, puis multipliez par <strong>0,79</strong>. Pour 35 000 € brut par an : 35 000 ÷ 12 × 0,79 donne environ <strong>2 309 € net par mois</strong> avant impôt, ou 2 131 € sur 13 mois.</p>"),
+    "prime-brut-net/": ("Combien reste-t-il d'une prime brute ?",
+         "<p>Dans le privé, il reste environ <strong>79 % de la prime</strong> avant impôt : 1 000 € brut donnent <strong>792 € net</strong>. Un fonctionnaire titulaire garde environ 85 %. La prime de partage de la valeur peut, elle, être versée sans aucune retenue.</p>"),
+    "salaire-interim-net/": ("Comment calculer un salaire net en intérim ?",
+         "<p>Multipliez le taux horaire par les heures, ajoutez <strong>10 % d'indemnité de fin de mission</strong>, puis <strong>10 % de congés payés</strong> sur le tout, et retirez environ 21 % de cotisations. En une fois : <strong>brut de base × 1,21 × 0,79</strong>, soit environ 96 % du brut de base.</p>"),
+    "prime-precarite-cdd/": ("Comment calculer la prime de fin de CDD ?",
+         "<p>Additionnez tous vos salaires bruts du contrat et prenez <strong>10 %</strong> (6 % dans certaines branches). Pour 6 mois à 2 000 € brut : 12 000 × 10 % = <strong>1 200 € brut, soit 950 € net</strong> avant impôt. Les congés non pris s'ajoutent.</p>"),
+    "prime-activite/": ("Quel montant de prime d'activité en 2027 ?",
+         "<p>Une personne seule au SMIC, sans aide au logement, touche environ <strong>221 € par mois</strong>. La prime s'arrête vers <strong>2 150 € net par mois</strong> pour une personne seule et vers 2 950 € pour un couple avec un seul salaire. Elle dépend de tous les revenus du foyer.</p>"),
+    "allocation-chomage/": ("Combien touche-t-on au chômage ?",
+         "<p>L'allocation brute vaut au moins <strong>57 % du salaire brut</strong>, un peu plus pour les petits salaires. Après un emploi stable à temps plein : environ <strong>1 095 € net par mois après un SMIC</strong>, 1 332 € après 2 500 € brut et 1 830 € après 3 500 € brut.</p>"),
     "salaire-auto-entrepreneur/": ('Quel salaire net pour un auto-entrepreneur ?',
          "<p>Le salaire net d'un auto-entrepreneur correspond à son chiffre d'affaires moins les cotisations (12,4 % en vente, 21,3 % en services, 25,8 % en libéral, formation professionnelle comprise). Pour 3 000 € encaissés par mois, il reste avant impôt <strong>2 628 € en vente</strong>, <strong>2 361 € en services</strong> et <strong>2 226 € en libéral</strong>. Le salaire net maximum, au plafond du régime, tourne autour de <strong>5 480 € par mois en services</strong> et <strong>5 170 € en libéral</strong>.</p>"),
     "are-ou-arce/": ("ARE ou ARCE : laquelle choisir ?",
@@ -199,6 +234,10 @@ ANSWERS = {
 }
 
 
+MENU = [("salaire-brut-net/", "Salaire net"), ("brut-annuel/", "Salaire annuel"), ("revenu-net-micro-entrepreneur/", "Micro-entrepreneur"),
+        ("tarif-journalier-freelance/", "TJM"), ("prime-activite/", "Prime d'activité"), ("allocation-chomage/", "Chômage")]
+
+
 def block(name, content):
     return f"<!--seo:{name}-->{content}<!--/seo:{name}-->"
 
@@ -221,12 +260,28 @@ def rel(depth, slug):
 def crumbs(slug, title):
     """Liste (nom, slug) du fil d'Ariane pour une page."""
     items = [("Accueil", "")]
-    for hub in ("net/", "tjm/", "brut-net/"):
+    for hub in ("net/", "tjm/", "brut-net/", "brut-annuel/", "smic-net/"):
         if slug.startswith(hub) and slug != hub:
             items.append((PAGES[hub][0], hub))
     if slug:
         items.append((PAGES.get(slug, (title,))[0], slug))
     return items
+
+
+def typo_texte(t):
+    t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u202f", t)
+    return re.sub(r"(?<=\S) (?=[:?!»€%;])", "\u00a0", t).replace("« ", "«\u00a0")
+
+
+def typo(html):
+    """Agit sur le texte visible du corps de page, jamais sur les scripts, les styles ni les attributs."""
+    i = html.index("<body")
+    parts = re.split(r"(<script.*?</script>|<style.*?</style>)", html[i:], flags=re.S)
+    parts = [p if p.startswith(("<script", "<style")) else re.sub(r">([^<]+)<", lambda m: ">" + typo_texte(m.group(1)) + "<", p) for p in parts]
+    corps = "".join(parts).replace('<span class="nb">', "<nb>")
+    corps = re.sub(r"<nb>(.*?)</span>", r"\1", corps)
+    corps = re.sub(r"(<h[12]>)(.*?)(</h[12]>)", lambda m: m.group(1) + re.sub(r"(?<![\w-])(\w+(?:-t)?-(?:vous|il|elle|on|ce|je|nous))(?![\w-])", r'<span class="nb">\1</span>', m.group(2)) + m.group(3), corps, flags=re.S)
+    return html[:i] + corps
 
 
 def process(path):
@@ -241,14 +296,14 @@ def process(path):
     h1 = re.sub("<[^>]+>", "", h1.group(1)) if h1 else title
     h1 = h1.replace("\u00a0", " ").split(" : ")[0]  # libellé court pour le fil d'Ariane
 
-    # Espace insécable devant « : ? ! » dans le titre et le chapeau (évite un « : » seul en début de ligne)
-    html = re.sub(r'(<h1>.*?</h1>|<p class="lead">.*?</p>)', lambda m: re.sub(r" (?=[:?!»])", "\u00a0", m.group(0)), html, flags=re.S)
+    # Typographie : espaces insécables devant « : ? ! » € et %, dans les nombres, et mots à trait d'union non coupés dans les titres
+    html = typo(html)
 
     # 00. Normalisations du gabarit (refonte bulletin de paie) : polices allégées, pas d'étiquette au-dessus du titre
     html = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">', FONTS, html)
     html = re.sub(r'\s*<span class="tag">.*?</span>', "", html)
     if '<div class="results" aria-live="polite">' in html:
-        html = put(html, "sheet", '<div class="sheet-head"><strong>Détail du calcul</strong><span>' + ("Règles France Travail 2026" if slug == "are-ou-arce/" else "Barème de l'impôt 2027" if slug == "impot-2027/" else "Barèmes 2027") + '</span></div>',
+        html = put(html, "sheet", '<div class="sheet-head"><strong>Détail du calcul</strong><span>' + FICHES.get(slug, "Barèmes 2027") + '</span></div>',
                    '<div class="results" aria-live="polite">', before=False)
     if slug in AFF_PAGES:
         html = put(html, "aff", aff_html(), next((a for a in ('<p class="note">Estimation', '<p class="note">Montants bruts') if a in html), '<p class="note">Les cotisations se calculent'))
@@ -275,12 +330,7 @@ def process(path):
 
     # 1. Barre de navigation en haut de page
     nav = (f'<nav class="topnav" aria-label="Navigation principale"><a class="brand" href="{rel(depth, "")}">combien-<b>net</b>.fr</a>'
-           f'<a href="{rel(depth, "revenu-net-micro-entrepreneur/")}">Revenu net</a>'
-           f'<a href="{rel(depth, "tarif-journalier-freelance/")}">TJM</a>'
-           f'<a href="{rel(depth, "salaire-brut-net/")}">Brut / net salarié</a>'
-           f'<a href="{rel(depth, "net/")}">Tableaux</a>'
-           f'<a href="{rel(depth, "tjm/")}">Net par TJM</a>'
-           f'<a href="{rel(depth, "are-ou-arce/")}">ARE / ARCE</a></nav>')
+           + "".join(f'<a href="{rel(depth, p)}">{t}</a>' for p, t in MENU) + '</nav>')
     html = put(html, "nav", nav, '<div class="wrap">', before=False)
 
     # 2. Fil d'Ariane visible + JSON-LD (sauf accueil)
@@ -342,10 +392,10 @@ def process(path):
             html = re.sub(r"<!--seo:outils-->.*?<!--/seo:outils-->\n?", "", html, flags=re.S)
 
     # 4. Maillage : tous les outils et guides en bas de chaque page
-    links = "\n".join(
-        f'    <a href="{rel(depth, s)}"><strong>{n}</strong><span>{d}</span></a>'
-        for s, (n, d, _) in PAGES.items() if s != slug)
-    allnav = f'<section class="allnav">\n  <h2>Tous les simulateurs et guides</h2>\n  <div class="more">\n{links}\n  </div>\n</section>'
+    cols = "\n".join(
+        f'    <div><h3>{t}</h3><ul>' + "".join(f'<li><a href="{rel(depth, p)}">{PAGES[p][0]}</a></li>' if p != slug else f'<li><span aria-current="page">{PAGES[p][0]}</span></li>' for p in l) + "</ul></div>"
+        for t, l in RUBRIQUES)
+    allnav = f'<section class="allnav">\n  <h2>Tous les simulateurs et guides</h2>\n  <div class="themes">\n{cols}\n  </div>\n</section>'
     if slug not in ("confidentialite/", ""):
         html = put(html, "all", allnav, "<footer>")
     else:
@@ -354,7 +404,7 @@ def process(path):
     # 5. Lien vers la page confidentialité et cookies dans le pied de page
     html = put(html, "legal", f'<span><a href="{rel(depth, "confidentialite/")}">Confidentialité et cookies</a></span>', "</footer>")
 
-    path.write_text(html, encoding="utf-8")
+    path.write_text(typo(html), encoding="utf-8")
     return True
 
 
@@ -367,7 +417,14 @@ CSS = """
 .topnav .brand b{font-weight:700;color:var(--good)}
 .crumbs{font-size:14px;color:var(--muted);margin-bottom:-20px}
 .crumbs a{color:var(--muted)}
-@media (min-width:640px){.allnav .more{grid-template-columns:1fr 1fr 1fr}}
+.themes{display:grid;gap:26px 28px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:560px){.themes{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.themes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.themes h3{font-size:16px;padding-bottom:7px;border-bottom:2px solid var(--ink)}
+.themes ul{list-style:none;margin:0;padding:0}
+.themes li a,.themes li span{display:block;padding:9px 0;border-bottom:1px dotted var(--line);font-size:15.5px;line-height:1.35;color:var(--ink);text-decoration:none}
+.themes li span{color:var(--muted)}
+.themes li a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.15em}
 .maj{font-size:14px;color:var(--muted)}
 .answer{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 18px;gap:12px}
 .answer h2{font-size:20px}
@@ -379,6 +436,8 @@ CSS = """
 .answer-table th+th{text-align:right}
 .answer-table caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
 .table-wrap{overflow-x:auto}
+@media (max-width:480px){.answer-table{font-size:15px;width:100%}.answer-table th,.answer-table td{padding:8px 7px 8px 9px}.answer-table th{font-size:13px;line-height:1.3}}
+.nb{white-space:nowrap}
 .offres{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.offres{grid-template-columns:1fr 1fr}}
 .offre{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--line)}

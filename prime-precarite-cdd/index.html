@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime de précarité CDD 2027 : calcul du montant net</title>
+<meta name="description" content="Calculez votre prime de fin de CDD en net, avec les congés payés non pris. 6 mois à 2 000 € brut = 950 € net de prime. Taux, conditions et cas sans prime.">
+<link rel="canonical" href="https://combien-net.fr/prime-precarite-cdd/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Prime de précarité CDD 2027 : calcul du montant net"><meta property="og:description" content="Calculez votre prime de fin de CDD en net, avec les congés payés non pris. 6 mois à 2 000 € brut = 950 € net de prime. Taux, conditions et cas sans prime."><meta property="og:url" content="https://combien-net.fr/prime-precarite-cdd/"><meta name="twitter:card" content="summary"><!--/seo:og-->
+<!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "Prime de précarité CDD", "item": "https://combien-net.fr/prime-precarite-cdd/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur de prime de précarité CDD 2027", "url": "https://combien-net.fr/prime-precarite-cdd/", "description": "Calculez votre prime de fin de CDD en net, avec les congés payés non pris. 6 mois à 2 000 € brut = 950 € net de prime. Taux, conditions et cas sans prime.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Prime de précarité CDD 2027 : calcul du montant net", "url": "https://combien-net.fr/prime-precarite-cdd/", "inLanguage": "fr-FR", "description": "Calculez votre prime de fin de CDD en net, avec les congés payés non pris. 6 mois à 2 000 € brut = 950 € net de prime. Taux, conditions et cas sans prime.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../salaire-brut-net/">Salaire net</a><a href="../brut-annuel/">Salaire annuel</a><a href="../revenu-net-micro-entrepreneur/">Micro-entrepreneur</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../prime-activite/">Prime d'activité</a><a href="../allocation-chomage/">Chômage</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Prime de précarité CDD</span></nav><!--/seo:crumbs-->
+<header>
+  <h1>Prime de précarité : combien à la fin de votre CDD ?</h1>
+  <p class="lead">Entrez votre salaire et la durée du contrat. Le simulateur calcule la prime de 10 %, les congés payés non pris et le net versé avec votre dernière paie.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Votre CDD</h2>
+    <div class="field">
+      <label for="sal">Salaire brut mensuel (€)</label>
+      <input type="number" id="sal" min="0" step="any" value="2000" inputmode="decimal">
+      <span class="hint">Primes comprises.</span>
+    </div>
+    <div class="field">
+      <label for="mois">Durée du contrat (mois)</label>
+      <input type="number" id="mois" min="0" max="36" step="any" value="6" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="taux">Taux de la prime de précarité</label>
+      <select id="taux">
+        <option value="0.1">10 % (cas général)</option>
+        <option value="0.06">6 % (si un accord le prévoit)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="jours">Jours de congés déjà pris</label>
+      <input type="number" id="jours" min="0" step="any" value="0" inputmode="decimal">
+      <span class="hint">Vous gagnez 2,5 jours ouvrables par mois. Les jours non pris vous sont payés.</span>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+<!--seo:sheet--><div class="sheet-head"><strong>Détail du calcul</strong><span>Barèmes 2027</span></div><!--/seo:sheet-->
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Prime de précarité nette</h3>
+        <div class="big" id="net">–</div>
+        <ul><li id="netB"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Avec les congés payés</h3>
+        <div class="big" id="tot">–</div>
+        <ul><li id="totS"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Salaires bruts du contrat</span><span id="rS"></span></div>
+      <div class="row"><span>Prime de précarité brute</span><span id="rP"></span></div>
+      <div class="row"><span>Congés payés non pris, brut</span><span id="rC"></span></div>
+      <div class="row"><span>Cotisations salariales</span><span id="rX"></span></div>
+      <div class="row total"><span>Net versé en plus à la fin</span><span id="rN"></span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="note">Congés payés calculés au dixième. Montants avant impôt, hors mutuelle.</p>
+  </div>
+</div>
+
+<!--seo:answer--><section class="answer" aria-label="Réponse courte">
+  <h2>Comment calculer la prime de fin de CDD ?</h2>
+  <p>Additionnez tous vos salaires bruts du contrat et prenez <strong>10 %</strong> (6 % dans certaines branches). Pour 6 mois à 2 000 € brut : 12 000 × 10 % = <strong>1 200 € brut, soit 950 € net</strong> avant impôt. Les congés non pris s'ajoutent.</p>
+</section><!--/seo:answer-->
+<section>
+  <h2>Prime de précarité : exemples 2027</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Prime à 10 %, congés payés non pris</caption>
+    <thead><tr><th>Salaire et durée</th><th>Prime brute</th><th>Prime nette</th><th>Prime et congés, net</th></tr></thead>
+    <tbody>
+      <tr><td>1 897 € × 3 mois</td><td>569 €</td><td>451 €</td><td>946 €</td></tr>
+      <tr><td>1 897 € × 6 mois</td><td>1 138 €</td><td>901 €</td><td>1 892 €</td></tr>
+      <tr><td>2 000 € × 6 mois</td><td>1 200 €</td><td>950 €</td><td>1 995 €</td></tr>
+      <tr><td>2 200 € × 6 mois</td><td>1 320 €</td><td>1 045 €</td><td>2 194 €</td></tr>
+      <tr><td>2 500 € × 6 mois</td><td>1 500 €</td><td>1 187 €</td><td>2 494 €</td></tr>
+      <tr><td>2 500 € × 12 mois</td><td>3 000 €</td><td>2 375 €</td><td>4 987 €</td></tr>
+      <tr><td>3 000 € × 12 mois</td><td>3 600 €</td><td>2 850 €</td><td>5 984 €</td></tr>
+      <tr><td>3 000 € × 18 mois</td><td>5 400 €</td><td>4 275 €</td><td>8 977 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>La prime se calcule sur tous les salaires bruts versés pendant le contrat, primes et heures supplémentaires comprises. Elle arrive avec la dernière paie.</p>
+</section>
+
+<section>
+  <h2>Quand la prime n'est pas due</h2>
+  <ol class="steps">
+    <li><strong>Vous passez en CDI</strong> dans la même entreprise juste après le CDD.</li>
+    <li><strong>Vous refusez un CDI</strong> pour le même poste ou un poste similaire, avec un salaire au moins égal.</li>
+    <li><strong>Vous rompez le contrat</strong> avant la fin, même pour un CDI ailleurs.</li>
+    <li><strong>Faute grave ou force majeure.</strong></li>
+    <li><strong>CDD saisonnier, CDD d'usage</strong> (hôtellerie, spectacle, enseignement…), ou job d'étudiant pendant les vacances scolaires.</li>
+  </ol>
+  <p>Si votre CDD est renouvelé, la prime est versée à la fin de l'ensemble, sur le total des salaires.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Quelle prime de précarité pour 6 mois à 2 000 € brut ?</summary><p>1 200 € brut, soit 950 € net avant impôt. Avec les congés non pris, vous touchez 1 995 € net en plus de votre dernière paie.</p></details>
+  <details><summary>La prime de précarité est-elle imposable ?</summary><p>Oui. Elle supporte les cotisations sociales et l'impôt sur le revenu, comme le salaire.</p></details>
+  <details><summary>Quand la prime de précarité est-elle versée ?</summary><p>À la fin du contrat, avec le dernier salaire. Elle doit apparaître sur la fiche de paie.</p></details>
+  <details><summary>Le taux peut-il être de 6 % ?</summary><p>Oui, si un accord de branche ou d'entreprise le prévoit et propose en échange un accès à la formation professionnelle.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle prime de précarité pour 6 mois à 2 000 € brut ?", "acceptedAnswer": {"@type": "Answer", "text": "1 200 € brut, soit 950 € net avant impôt. Avec les congés non pris, vous touchez 1 995 € net en plus de votre dernière paie."}}, {"@type": "Question", "name": "La prime de précarité est-elle imposable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Elle supporte les cotisations sociales et l'impôt sur le revenu, comme le salaire."}}, {"@type": "Question", "name": "Quand la prime de précarité est-elle versée ?", "acceptedAnswer": {"@type": "Answer", "text": "À la fin du contrat, avec le dernier salaire. Elle doit apparaître sur la fiche de paie."}}, {"@type": "Question", "name": "Le taux peut-il être de 6 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, si un accord de branche ou d'entreprise le prévoit et propose en échange un accès à la formation professionnelle."}}]}</script>
+
+<div class="cta">
+  <h2>Entre deux contrats, trouvez vos propres clients.</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="themes">
+    <div><h3>Salariés</h3><ul><li><a href="../salaire-brut-net/">Salaire brut en net</a></li><li><a href="../brut-annuel/">Salaire annuel brut en net</a></li><li><a href="../brut-net/">Brut en net par montant</a></li><li><a href="../smic-net/">SMIC net 2027</a></li><li><a href="../taux-horaire-brut-net/">Taux horaire brut en net</a></li><li><a href="../heures-supplementaires-net/">Heures supplémentaires</a></li><li><a href="../prime-brut-net/">Prime brute en net</a></li><li><a href="../salaire-interim-net/">Salaire intérim net</a></li><li><span aria-current="page">Prime de précarité CDD</span></li><li><a href="../impot-2027/">Impôt 2027</a></li></ul></div>
+    <div><h3>Micro-entrepreneurs</h3><ul><li><a href="../revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="../net/">Net selon le chiffre d'affaires</a></li><li><a href="../brut-net-auto-entrepreneur/">Brut / net auto-entrepreneur</a></li><li><a href="../salaire-auto-entrepreneur/">Salaire auto-entrepreneur</a></li><li><a href="../micro-entrepreneur-2027/">Micro-entrepreneur 2027</a></li><li><a href="../cotisations-plateformes-2027/">Plateformes 2027</a></li><li><a href="../versement-liberatoire-micro-entreprise/">Versement libératoire</a></li><li><a href="../micro-bnc/">Micro-BNC 2027</a></li><li><a href="../compte-pro-micro-entrepreneur/">Compte pro micro-entrepreneur</a></li></ul></div>
+    <div><h3>Freelances et facturation</h3><ul><li><a href="../tarif-journalier-freelance/">Tarif journalier (TJM)</a></li><li><a href="../tjm/">Net selon le TJM</a></li><li><a href="../taux-horaire-freelance/">Taux horaire freelance</a></li><li><a href="../combien-facturer-freelance/">Combien facturer en freelance</a></li><li><a href="../jours-factures-freelance/">Jours facturés par an</a></li><li><a href="../tjm-ht-ou-ttc/">TJM HT ou TTC</a></li><li><a href="../facturation-electronique-micro-entrepreneur/">Facturation électronique</a></li></ul></div>
+    <div><h3>Aides et chômage</h3><ul><li><a href="../prime-activite/">Prime d'activité 2027</a></li><li><a href="../allocation-chomage/">Allocation chômage</a></li><li><a href="../are-ou-arce/">ARE ou ARCE</a></li></ul></div>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : <a href="https://www.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public</a>, <a href="https://www.urssaf.fr/" target="_blank" rel="noopener">Urssaf</a>, articles L. 1243-8 à L. 1243-10 du Code du travail.</span>
+  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>
+<!--seo:legal--><span><a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
+</footer>
+</div>
+<script src="../assets/paie.js"></script>
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function put(o){for(var k in o)$(k).textContent=o[k]}
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+function render(){
+  var s=val('sal'),m=Math.min(val('mois'),36),t=parseFloat($('taux').value),base=s*m,p=precarite(base,t,0.1),acquis=2.5*m,reste=acquis?Math.max(0,1-val('jours')/acquis):0;
+  var cp=p.cp*reste,k=s?salairePrive(Math.min(s,PAIE.pmss),false).net/Math.min(s,PAIE.pmss):0,brut=p.ind+cp;
+  put({net:eur.format(p.ind*k),netB:eur.format(p.ind)+' brut',tot:eur.format(brut*k),totS:'net, en plus de la dernière paie',rS:eur2.format(base),rP:eur2.format(p.ind),rC:eur2.format(cp),rX:'− '+eur2.format(brut*(1-k)),rN:eur2.format(brut*k)});
+  $('verdict').textContent=val('mois')>18?'Un CDD dure en général 18 mois au maximum, renouvellements compris. Des durées plus longues existent dans quelques cas.':'';
+}
+$('form').addEventListener('input',render);$('form').addEventListener('change',render);render();
+</script>
+</body>
+</html>

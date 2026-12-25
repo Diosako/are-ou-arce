@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime brut en net 2027 : simulateur et tableau</title>
+<meta name="description" content="Convertissez une prime brute en net en 2027 : 13e mois, prime exceptionnelle, prime Macron. 1 000 € brut = 792 € net avant impôt. Privé et fonction publique.">
+<link rel="canonical" href="https://combien-net.fr/prime-brut-net/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Prime brut en net 2027 : simulateur et tableau"><meta property="og:description" content="Convertissez une prime brute en net en 2027 : 13e mois, prime exceptionnelle, prime Macron. 1 000 € brut = 792 € net avant impôt. Privé et fonction publique."><meta property="og:url" content="https://combien-net.fr/prime-brut-net/"><meta name="twitter:card" content="summary"><!--/seo:og-->
+<!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "Prime brute en net", "item": "https://combien-net.fr/prime-brut-net/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur prime brute en net 2027", "url": "https://combien-net.fr/prime-brut-net/", "description": "Convertissez une prime brute en net en 2027 : 13e mois, prime exceptionnelle, prime Macron. 1 000 € brut = 792 € net avant impôt. Privé et fonction publique.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Prime brut en net 2027 : simulateur et tableau", "url": "https://combien-net.fr/prime-brut-net/", "inLanguage": "fr-FR", "description": "Convertissez une prime brute en net en 2027 : 13e mois, prime exceptionnelle, prime Macron. 1 000 € brut = 792 € net avant impôt. Privé et fonction publique.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../salaire-brut-net/">Salaire net</a><a href="../brut-annuel/">Salaire annuel</a><a href="../revenu-net-micro-entrepreneur/">Micro-entrepreneur</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../prime-activite/">Prime d'activité</a><a href="../allocation-chomage/">Chômage</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Prime brute en net</span></nav><!--/seo:crumbs-->
+<header>
+  <h1>Prime brute en net : combien <span class="nb">allez-vous</span> toucher ?</h1>
+  <p class="lead">Entrez le montant brut de votre prime. Le simulateur retire les cotisations, puis l'impôt, et traite à part la prime de partage de la valeur.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Votre prime</h2>
+    <div class="field">
+      <label for="montant">Montant brut de la prime (€)</label>
+      <input type="number" id="montant" min="0" step="any" value="1000" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="type">Type de prime</label>
+      <select id="type">
+        <option value="n">Prime classique (13e mois, exceptionnelle, objectifs, Noël…)</option>
+        <option value="ppv">Prime de partage de la valeur exonérée</option>
+        <option value="ppvi">Prime de partage de la valeur, cas général</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sal">Votre salaire brut mensuel (€)</label>
+      <input type="number" id="sal" min="0" step="any" value="2500" inputmode="decimal">
+      <span class="hint">Il sert à savoir si la prime dépasse le plafond de la Sécurité sociale.</span>
+    </div>
+    <div class="field">
+      <label for="statut">Statut</label>
+      <select id="statut">
+        <option value="nc">Non-cadre du privé</option>
+        <option value="ca">Cadre du privé</option>
+        <option value="fp">Fonctionnaire titulaire</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tmi">Votre tranche d'imposition</label>
+      <select id="tmi">
+        <option value="0">0 % (non imposable)</option>
+        <option value="0.11">11 %</option>
+        <option value="0.3">30 %</option>
+        <option value="0.41">41 %</option>
+        <option value="0.45">45 %</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+<!--seo:sheet--><div class="sheet-head"><strong>Détail du calcul</strong><span>Barèmes 2027</span></div><!--/seo:sheet-->
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Net avant impôt</h3>
+        <div class="big" id="net">–</div>
+        <ul><li id="netP"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Net après impôt</h3>
+        <div class="big" id="apres">–</div>
+        <ul><li id="apresS"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Prime brute</span><span id="rB"></span></div>
+      <div class="row"><span>Cotisations, CSG et CRDS</span><span id="rC"></span></div>
+      <div class="row"><span>Net avant impôt</span><span id="rN"></span></div>
+      <div class="row"><span>Impôt sur cette prime</span><span id="rI"></span></div>
+      <div class="row total"><span>Ce qu'il vous reste</span><span id="rA"></span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="note">Taux légaux 2027. L'impôt est estimé à votre tranche ; le prélèvement à la source de votre fiche de paie peut être différent, la régularisation se fait l'année suivante.</p>
+  </div>
+</div>
+
+<!--seo:answer--><section class="answer" aria-label="Réponse courte">
+  <h2>Combien <span class="nb">reste-t-il</span> d'une prime brute ?</h2>
+  <p>Dans le privé, il reste environ <strong>79 % de la prime</strong> avant impôt : 1 000 € brut donnent <strong>792 € net</strong>. Un fonctionnaire titulaire garde environ 85 %. La prime de partage de la valeur peut, elle, être versée sans aucune retenue.</p>
+</section><!--/seo:answer-->
+<section>
+  <h2>Prime brute en net : le tableau 2027</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Montants avant impôt</caption>
+    <thead><tr><th>Prime brute</th><th>Net dans le privé</th><th>Net fonctionnaire</th><th>Net privé, tranche à 11 %</th></tr></thead>
+    <tbody>
+      <tr><td>100 €</td><td>79 €</td><td>85 €</td><td>71 €</td></tr>
+      <tr><td>200 €</td><td>158 €</td><td>171 €</td><td>142 €</td></tr>
+      <tr><td>300 €</td><td>237 €</td><td>256 €</td><td>213 €</td></tr>
+      <tr><td>500 €</td><td>396 €</td><td>427 €</td><td>355 €</td></tr>
+      <tr><td>800 €</td><td>633 €</td><td>684 €</td><td>568 €</td></tr>
+      <tr><td>1 000 €</td><td>792 €</td><td>855 €</td><td>710 €</td></tr>
+      <tr><td>1 500 €</td><td>1 187 €</td><td>1 282 €</td><td>1 066 €</td></tr>
+      <tr><td>2 000 €</td><td>1 583 €</td><td>1 709 €</td><td>1 421 €</td></tr>
+      <tr><td>2 500 €</td><td>1 979 €</td><td>2 137 €</td><td>1 776 €</td></tr>
+      <tr><td>3 000 €</td><td>2 375 €</td><td>2 564 €</td><td>2 131 €</td></tr>
+      <tr><td>4 000 €</td><td>3 166 €</td><td>3 419 €</td><td>2 842 €</td></tr>
+      <tr><td>5 000 €</td><td>3 958 €</td><td>4 273 €</td><td>3 552 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Dans le privé, une prime supporte les mêmes cotisations que le salaire : il reste 79,2 % du brut tant que votre salaire de l'année ne dépasse pas 48 900 €. Au-dessus, le résultat change peu.</p>
+</section>
+
+<section>
+  <h2>La prime de partage de la valeur en 2027</h2>
+  <p>La prime de partage de la valeur (ancienne « prime Macron ») n'est pas soumise aux cotisations sociales. Elle échappe aussi à la CSG, à la CRDS et à l'impôt si vous avez gagné moins de 3 fois le SMIC sur les 12 mois précédents, et que votre entreprise compte :</p>
+  <ol class="steps">
+    <li><strong>Moins de 50 salariés</strong> : primes versées jusqu'au 31 décembre 2027.</li>
+    <li><strong>50 salariés ou plus</strong> : primes versées du 1er janvier au 30 juin 2027.</li>
+  </ol>
+  <p>Dans les autres cas, il reste la CSG et la CRDS (9,7 %) puis l'impôt. Ces règles viennent de la loi de financement de la Sécurité sociale pour 2027, adoptée le 18 décembre 2026 mais pas encore publiée au 25 décembre 2026. Le plafond annuel exonéré sera fixé par décret.</p>
+</section>
+
+<section>
+  <h2>13e mois, prime de Noël, prime exceptionnelle : tout est en brut</h2>
+  <p>Un 13e mois, une prime d'objectifs, d'ancienneté, de vacances ou de fin d'année est annoncé en brut, sauf mention contraire. Pour un 13e mois égal à votre salaire, le net est donc le même que celui de votre paie habituelle, avant la mutuelle.</p>
+  <p>La paie du mois où tombe la prime peut sembler plus taxée. C'est le prélèvement à la source : votre taux s'applique à un montant plus élevé ce mois-là, mais votre impôt de l'année ne dépend que du total.</p>
+  <p>Pour voir l'effet sur l'année, utilisez le <a href="../brut-annuel/">simulateur de salaire annuel</a> ou le <a href="../impot-2027/">simulateur d'impôt 2027</a>.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Une prime de 1 000 € brut, ça fait combien en net ?</summary><p>792 € net avant impôt pour un salarié du privé, cadre ou non, et 855 € pour un fonctionnaire titulaire.</p></details>
+  <details><summary>Une prime de 500 € brut en net ?</summary><p>396 € net avant impôt dans le privé, soit environ 355 € après impôt dans la tranche à 11 %.</p></details>
+  <details><summary>Le 13e mois est-il net ou brut ?</summary><p>Il est exprimé en brut. Il supporte les mêmes cotisations et le même impôt que votre salaire.</p></details>
+  <details><summary>La prime de Noël est-elle imposable ?</summary><p>Oui, si elle est versée en argent par l'employeur : elle est traitée comme du salaire. Les cartes cadeaux restent exonérées dans certaines limites.</p></details>
+  <details><summary>Une prime fait-elle changer de tranche d'impôt ?</summary><p>Seule la partie du revenu qui dépasse le seuil est taxée au taux supérieur. Une prime ne peut donc jamais vous faire perdre d'argent à cause de l'impôt sur le revenu.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Une prime de 1 000 € brut, ça fait combien en net ?", "acceptedAnswer": {"@type": "Answer", "text": "792 € net avant impôt pour un salarié du privé, cadre ou non, et 855 € pour un fonctionnaire titulaire."}}, {"@type": "Question", "name": "Une prime de 500 € brut en net ?", "acceptedAnswer": {"@type": "Answer", "text": "396 € net avant impôt dans le privé, soit environ 355 € après impôt dans la tranche à 11 %."}}, {"@type": "Question", "name": "Le 13e mois est-il net ou brut ?", "acceptedAnswer": {"@type": "Answer", "text": "Il est exprimé en brut. Il supporte les mêmes cotisations et le même impôt que votre salaire."}}, {"@type": "Question", "name": "La prime de Noël est-elle imposable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, si elle est versée en argent par l'employeur : elle est traitée comme du salaire. Les cartes cadeaux restent exonérées dans certaines limites."}}, {"@type": "Question", "name": "Une prime fait-elle changer de tranche d'impôt ?", "acceptedAnswer": {"@type": "Answer", "text": "Seule la partie du revenu qui dépasse le seuil est taxée au taux supérieur. Une prime ne peut donc jamais vous faire perdre d'argent à cause de l'impôt sur le revenu."}}]}</script>
+
+<div class="cta">
+  <h2>Un revenu en plus qui ne dépend pas d'une prime ?</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="themes">
+    <div><h3>Salariés</h3><ul><li><a href="../salaire-brut-net/">Salaire brut en net</a></li><li><a href="../brut-annuel/">Salaire annuel brut en net</a></li><li><a href="../brut-net/">Brut en net par montant</a></li><li><a href="../smic-net/">SMIC net 2027</a></li><li><a href="../taux-horaire-brut-net/">Taux horaire brut en net</a></li><li><a href="../heures-supplementaires-net/">Heures supplémentaires</a></li><li><span aria-current="page">Prime brute en net</span></li><li><a href="../salaire-interim-net/">Salaire intérim net</a></li><li><a href="../prime-precarite-cdd/">Prime de précarité CDD</a></li><li><a href="../impot-2027/">Impôt 2027</a></li></ul></div>
+    <div><h3>Micro-entrepreneurs</h3><ul><li><a href="../revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="../net/">Net selon le chiffre d'affaires</a></li><li><a href="../brut-net-auto-entrepreneur/">Brut / net auto-entrepreneur</a></li><li><a href="../salaire-auto-entrepreneur/">Salaire auto-entrepreneur</a></li><li><a href="../micro-entrepreneur-2027/">Micro-entrepreneur 2027</a></li><li><a href="../cotisations-plateformes-2027/">Plateformes 2027</a></li><li><a href="../versement-liberatoire-micro-entreprise/">Versement libératoire</a></li><li><a href="../micro-bnc/">Micro-BNC 2027</a></li><li><a href="../compte-pro-micro-entrepreneur/">Compte pro micro-entrepreneur</a></li></ul></div>
+    <div><h3>Freelances et facturation</h3><ul><li><a href="../tarif-journalier-freelance/">Tarif journalier (TJM)</a></li><li><a href="../tjm/">Net selon le TJM</a></li><li><a href="../taux-horaire-freelance/">Taux horaire freelance</a></li><li><a href="../combien-facturer-freelance/">Combien facturer en freelance</a></li><li><a href="../jours-factures-freelance/">Jours facturés par an</a></li><li><a href="../tjm-ht-ou-ttc/">TJM HT ou TTC</a></li><li><a href="../facturation-electronique-micro-entrepreneur/">Facturation électronique</a></li></ul></div>
+    <div><h3>Aides et chômage</h3><ul><li><a href="../prime-activite/">Prime d'activité 2027</a></li><li><a href="../allocation-chomage/">Allocation chômage</a></li><li><a href="../are-ou-arce/">ARE ou ARCE</a></li></ul></div>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : <a href="https://www.urssaf.fr/" target="_blank" rel="noopener">Urssaf</a>, <a href="https://www.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public</a>, loi de financement de la Sécurité sociale pour 2027 (texte adopté le 18 décembre 2026).</span>
+  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>
+<!--seo:legal--><span><a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
+</footer>
+</div>
+<script src="../assets/paie.js"></script>
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function put(o){for(var k in o)$(k).textContent=o[k]}
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+function render(){
+  var m=val('montant'),t=$('type').value,tmi=parseFloat($('tmi').value),st=$('statut').value,s=val('sal'),net,imposable;
+  if(t==='ppv'){net=m;imposable=0}
+  else if(t==='ppvi'){net=m*(1-PAIE.csgD-PAIE.csgND);imposable=m*(1-PAIE.csgD)}
+  else{net=primeNette(s,m,st);imposable=net+m*0.9825*PAIE.csgND}
+  var imp=imposable*0.9*tmi;
+  put({net:eur.format(net),netP:m?pc.format(net/m)+' du brut':'',apres:eur.format(net-imp),apresS:tmi?'dans la tranche à '+Math.round(tmi*100)+' %':'non imposable',
+    rB:eur2.format(m),rC:'− '+eur2.format(m-net),rN:eur2.format(net),rI:'− '+eur2.format(imp),rA:eur2.format(net-imp)});
+  $('verdict').textContent=t==='ppv'?'Prime exonérée de cotisations, de CSG-CRDS et d\'impôt, si vous gagnez moins de 3 SMIC et que votre entreprise remplit les conditions ci-dessous.':t==='ppvi'?'Hors du régime renforcé, seules la CSG et la CRDS sont retirées, puis l\'impôt.':'';
+}
+$('form').addEventListener('input',render);$('form').addEventListener('change',render);render();
+</script>
+</body>
+</html>

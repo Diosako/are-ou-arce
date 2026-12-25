@@ -57,7 +57,7 @@ a.go:hover{background:var(--accent);color:var(--accent-ink)}
 @media (min-width:820px){
   .slip{grid-template-columns:320px minmax(0,1fr)}
   .slip-in{border-bottom:0;border-right:1px solid var(--ink);padding:20px}
-  .cols{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:36px 40px}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -70,7 +70,7 @@ a.go:hover{background:var(--accent);color:var(--accent-ink)}
 </head>
 <body class="home">
 <div class="wrap">
-<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="./">combien-<b>net</b>.fr</a><a href="revenu-net-micro-entrepreneur/">Revenu net</a><a href="tarif-journalier-freelance/">TJM</a><a href="salaire-brut-net/">Brut / net salarié</a><a href="net/">Tableaux</a><a href="tjm/">Net par TJM</a><a href="are-ou-arce/">ARE / ARCE</a></nav><!--/seo:nav-->
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="./">combien-<b>net</b>.fr</a><a href="salaire-brut-net/">Salaire net</a><a href="brut-annuel/">Salaire annuel</a><a href="revenu-net-micro-entrepreneur/">Micro-entrepreneur</a><a href="tarif-journalier-freelance/">TJM</a><a href="prime-activite/">Prime d'activité</a><a href="allocation-chomage/">Chômage</a></nav><!--/seo:nav-->
 <header>
   <h1>Combien il vous reste en net</h1>
   <p class="lead">Salarié, micro-entrepreneur ou freelance : tapez un montant, la fiche se remplit. Gratuit, sans compte, le calcul reste dans votre navigateur.</p>
@@ -104,11 +104,11 @@ a.go:hover{background:var(--accent);color:var(--accent-ink)}
     <table class="bul">
       <thead><tr><th>Libellé</th><th>Taux</th><th>Montant</th></tr></thead>
       <tbody>
-        <tr><td id="l-in">Salaire brut</td><td></td><td id="v-in">2 500 €</td></tr>
-        <tr class="minus"><td id="l-out">Cotisations salariales</td><td id="t-out">20,8 %</td><td id="v-out">− 521 €</td></tr>
+        <tr><td id="l-in">Salaire brut</td><td></td><td id="v-in">2 500 €</td></tr>
+        <tr class="minus"><td id="l-out">Cotisations salariales</td><td id="t-out">20,8 %</td><td id="v-out">− 521 €</td></tr>
       </tbody>
     </table>
-    <div class="netbox"><span id="l-net">Net à payer avant impôt</span><output id="net">1 979 <small>€</small></output></div>
+    <div class="netbox"><span id="l-net">Net à payer avant impôt</span><output id="net">1 979 <small>€</small></output></div>
     <p class="note" id="note">Montant mensuel, avant prélèvement à la source et hors mutuelle.</p>
     <a class="go" id="more" href="salaire-brut-net/">Voir le calcul détaillé</a>
   </div>
@@ -118,34 +118,43 @@ a.go:hover{background:var(--accent);color:var(--accent-ink)}
   <h2>Tous les calculs, selon votre situation</h2>
   <div class="cols">
     <div class="col">
-      <h3>Salarié <small>7 outils</small></h3>
+      <h3>Salarié <small>10 outils</small></h3>
       <a href="salaire-brut-net/"><strong>Salaire brut en net</strong><span>Non-cadre, cadre, fonction publique</span></a>
-      <a href="brut-net/"><strong>Tableau brut en net</strong><span>De 1 500 € à 10 000 € brut par mois</span></a>
+      <a href="brut-annuel/"><strong>Salaire annuel brut en net</strong><span>En k€, sur 12, 13 ou 14 mois, après impôt</span></a>
+      <a href="brut-net/"><strong>Tableau brut en net</strong><span>De 1 500 € à 10 000 € brut par mois</span></a>
       <a href="smic-net/"><strong>SMIC net 2027</strong><span>Temps plein, temps partiel, 39 heures</span></a>
-      <a href="taux-horaire-brut-net/"><strong>Taux horaire brut en net</strong><span>Le net de l'heure et du mois</span></a>
+      <a href="prime-brut-net/"><strong>Prime brute en net</strong><span>13e mois, prime exceptionnelle, prime Macron</span></a>
       <a href="heures-supplementaires-net/"><strong>Heures supplémentaires</strong><span>Le net avec majoration et exonération</span></a>
+      <a href="taux-horaire-brut-net/"><strong>Taux horaire brut en net</strong><span>Le net de l'heure et du mois</span></a>
+      <a href="salaire-interim-net/"><strong>Salaire intérim</strong><span>Avec IFM et congés payés</span></a>
+      <a href="prime-precarite-cdd/"><strong>Prime de précarité CDD</strong><span>Le net versé à la fin du contrat</span></a>
       <a href="impot-2027/"><strong>Impôt 2027</strong><span>Votre impôt sur les revenus de 2026</span></a>
-      <a href="are-ou-arce/"><strong>ARE ou ARCE</strong><span>Vous quittez le salariat pour créer ? Comparez vos aides</span></a>
     </div>
     <div class="col">
       <h3>Micro-entrepreneur <small>8 outils</small></h3>
       <a href="revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
       <a href="micro-entrepreneur-2027/"><strong>Ce qui change en 2027</strong><span>Plateformes, factures, TVA</span></a>
       <a href="cotisations-plateformes-2027/"><strong>Plateformes 2027</strong><span>Le virement après commission et Urssaf</span></a>
-      <a href="net/"><strong>Tableaux du net</strong><span>De 500 € à 7 000 € de chiffre d'affaires</span></a>
+      <a href="net/"><strong>Tableaux du net</strong><span>De 500 € à 7 000 € de chiffre d'affaires</span></a>
       <a href="brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
       <a href="salaire-auto-entrepreneur/"><strong>Salaire auto-entrepreneur</strong><span>Le net par mois et le maximum possible</span></a>
-      <a href="versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
+      <a href="versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
       <a href="micro-bnc/"><strong>Micro-BNC 2027</strong><span>Le net en activité libérale</span></a>
     </div>
     <div class="col">
       <h3>Freelance <small>6 outils</small></h3>
       <a href="tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour pour votre revenu visé</span></a>
-      <a href="tjm/"><strong>Net selon le TJM</strong><span>De 150 € à 800 € par jour</span></a>
+      <a href="tjm/"><strong>Net selon le TJM</strong><span>De 150 € à 800 € par jour</span></a>
       <a href="taux-horaire-freelance/"><strong>Taux horaire</strong><span>Votre prix de l'heure</span></a>
       <a href="combien-facturer-freelance/"><strong>Combien facturer</strong><span>La méthode en 4 étapes</span></a>
       <a href="jours-factures-freelance/"><strong>Jours facturés par an</strong><span>Combien de jours réellement</span></a>
       <a href="tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer</span></a>
+    </div>
+    <div class="col">
+      <h3>Aides et chômage <small>3 outils</small></h3>
+      <a href="prime-activite/"><strong>Prime d'activité</strong><span>Montant et salaire maximum selon votre foyer</span></a>
+      <a href="allocation-chomage/"><strong>Allocation chômage</strong><span>Montant net et durée selon votre salaire</span></a>
+      <a href="are-ou-arce/"><strong>ARE ou ARCE</strong><span>Vous quittez le salariat pour créer ? Comparez vos aides</span></a>
     </div>
   </div>
 </section>
@@ -158,13 +167,13 @@ a.go:hover{background:var(--accent);color:var(--accent-ink)}
 
 <section class="faq">
   <h2>Questions fréquentes</h2>
-  <details><summary>Combien reste-t-il net sur un salaire brut ?</summary><p>Environ 79 % du brut dans le privé, avant la mutuelle et le prélèvement à la source. En 2027, 2 500 € brut donnent 1 979 € net, cadre ou non-cadre.</p></details>
-  <details><summary>Combien reste-t-il net à un micro-entrepreneur ?</summary><p>Avant impôt, environ 87,6 % du chiffre d'affaires en vente de marchandises, 78,7 % en prestations de services et 74,2 % en activité libérale, après cotisations sociales et formation professionnelle 2027.</p></details>
+  <details><summary>Combien reste-t-il net sur un salaire brut ?</summary><p>Environ 79 % du brut dans le privé, avant la mutuelle et le prélèvement à la source. En 2027, 2 500 € brut donnent 1 979 € net, cadre ou non-cadre.</p></details>
+  <details><summary>Combien reste-t-il net à un micro-entrepreneur ?</summary><p>Avant impôt, environ 87,6 % du chiffre d'affaires en vente de marchandises, 78,7 % en prestations de services et 74,2 % en activité libérale, après cotisations sociales et formation professionnelle 2027.</p></details>
   <details><summary>Les simulateurs sont-ils gratuits ?</summary><p>Oui, tous les simulateurs sont gratuits, sans inscription, et les calculs se font dans votre navigateur.</p></details>
 </section>
 
 <footer>
-  <span>Sources : <a href="https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/les-cotisations-sociales/taux-cotisations-ae-ac.html" target="_blank" rel="noopener">Urssaf</a>, <a href="https://www.service-public.fr/particuliers/vosdroits/F2302" target="_blank" rel="noopener">Service-Public</a>. Estimations indicatives, mises à jour en décembre 2026.</span>
+  <span>Sources : <a href="https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/les-cotisations-sociales/taux-cotisations-ae-ac.html" target="_blank" rel="noopener">Urssaf</a>, <a href="https://www.service-public.fr/particuliers/vosdroits/F2302" target="_blank" rel="noopener">Service-Public</a>. Estimations indicatives, mises à jour en décembre 2026.</span>
 <!--seo:legal--><span><a href="confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
 </footer>
 </div>
