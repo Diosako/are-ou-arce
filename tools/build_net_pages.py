@@ -1,4 +1,4 @@
-"""Génère les pages « X € de chiffre d'affaires : combien net ? » à partir des barèmes 2026."""
+"""Génère les pages « X € de chiffre d'affaires : combien net ? » à partir des barèmes 2027."""
 import os
 
 BASE = "https://combien-net.fr/"
@@ -31,7 +31,7 @@ PROFILS = {
         conseil="Attention, le « net » de cette page est calculé sur le chiffre d'affaires et ne retire pas le coût de vos marchandises. Si vous achetez un produit 60 € pour le revendre 100 €, votre vraie marge est bien plus faible que le résultat affiché.",
     ),
 }
-LASTMOD = "2026-11-26"
+LASTMOD = "2026-12-25"
 MONTANTS = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000]
 # Montants retirés le 26/11/2026 (pages trop proches de leurs voisines) -> redirigés vers le montant le plus proche
 RETIRES = {}  # 2500/3500/6000 restaurés le 26/11/2026 : certaines étaient déjà indexées
@@ -42,7 +42,7 @@ def palier(ca, a, r):
     if ca <= 500:
         return (f"À ce niveau, la micro-entreprise sert souvent d'activité d'appoint, à côté d'un salaire, d'études ou des allocations chômage. "
                 f"Si vous touchez l'ARE, ces {eur(r['net'])} ne s'ajoutent pas simplement à vos allocations : France Travail réduit vos allocations en fonction du chiffre d'affaires que vous déclarez. "
-                f"Le <a href=\"../../\">simulateur ARE ou ARCE</a> vous aide à choisir la formule la plus intéressante.")
+                f"Le <a href=\"../../are-ou-arce/\">simulateur ARE ou ARCE</a> vous aide à choisir la formule la plus intéressante.")
     if ca <= 1500:
         return (f"Avec {eur(r['net'])} par mois, vous êtes dans la zone où l'activité commence à remplacer un revenu, sans encore permettre de vivre confortablement seul. "
                 f"C'est aussi le niveau où l'ACRE pèse le plus dans le budget : profitez de la première année pour augmenter vos tarifs ou votre nombre de clients.")
@@ -98,7 +98,7 @@ FOOT = """
 </div>
 
 <footer>
-  <span>Sources : <a href="https://www.autoentrepreneur.urssaf.fr/" target="_blank" rel="noopener">Urssaf auto-entrepreneur</a>, <a href="https://entreprendre.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public Entreprendre</a>. Barèmes en vigueur en novembre 2026.</span>
+  <span>Sources : <a href="https://www.autoentrepreneur.urssaf.fr/" target="_blank" rel="noopener">Urssaf auto-entrepreneur</a>, <a href="https://entreprendre.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public Entreprendre</a>. Barèmes 2027.</span>
   <span>Estimation indicative, qui ne remplace pas un conseil personnalisé.</span>
 </footer>
 </div>
@@ -115,13 +115,13 @@ def page(ca, key):
     taux = (r["cotis"] + r["cfp"] + r["impot"]) / ca
     an = ca * 12
     court = {"activité libérale": "libéral", "prestation de services": "services", "vente de marchandises": "vente"}.get(a['nom'], a['nom'])
-    title = f"{eur(ca)} de CA en {court} : combien net en 2026 ?"
+    title = f"{eur(ca)} de CA en {court} : combien net en 2027 ?"
     desc = (f"Micro-entrepreneur en {court} : sur {eur(ca)} de chiffre d'affaires par mois, il reste environ "
-            f"{eur(r['net'])} net après cotisations et impôt (2026).")
+            f"{eur(r['net'])} net après cotisations et impôt (2027).")
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}net/{slug(ca, key)}/", rel="../../")
     h += f"""
 <header>
-  <span class="tag">Micro-entreprise, barèmes 2026</span>
+  <span class="tag">Micro-entreprise, barèmes 2027</span>
   <h1>{eur(ca)} de chiffre d'affaires en {a['nom']} : combien vous reste-t-il ?</h1>
   <p class="lead">Avec {eur(ca)} encaissés dans le mois, un micro-entrepreneur en {a['nom']} garde environ <strong>{eur(r['net'])}</strong> après cotisations sociales, formation professionnelle et versement libératoire de l'impôt.</p>
 </header>
@@ -172,7 +172,7 @@ def page(ca, key):
 def tva_txt(an, a):
     if an <= a["tva"]:
         return (f"Sur un an, {eur(an)} de chiffre d'affaires reste sous le seuil de franchise en base de TVA de {eur(a['tva'])} pour cette activité. "
-                f"Vous facturez donc sans TVA, avec la mention « TVA non applicable, art. 293 B du CGI », et le calcul ci-dessus s'applique tel quel. "
+                f"Vous facturez donc sans TVA, avec la mention « TVA non applicable, art. L. 233-3 du CIBS », et le calcul ci-dessus s'applique tel quel. "
                 f"Il vous reste {eur(a['tva'] - an)} de marge annuelle avant d'atteindre ce seuil.")
     if an <= a["tva_maj"]:
         return (f"Sur un an, {eur(an)} dépasse le seuil de franchise de TVA ({eur(a['tva'])}) sans atteindre le seuil majoré ({eur(a['tva_maj'])}). "
@@ -255,12 +255,12 @@ def autres(ca, key):
 
 
 def hub():
-    title = "Micro-entrepreneur : combien net selon votre CA (2026)"
-    desc = "Tableaux 2026 du revenu net d'un micro-entrepreneur selon le chiffre d'affaires mensuel, en activité libérale, prestation de services et vente."
+    title = "Micro-entrepreneur : combien net selon votre CA (2027)"
+    desc = "Tableaux 2027 du revenu net d'un micro-entrepreneur selon le chiffre d'affaires mensuel, en activité libérale, prestation de services et vente."
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}net/", rel="../")
     h += """
 <header>
-  <span class="tag">Micro-entreprise, barèmes 2026</span>
+  <span class="tag">Micro-entreprise, barèmes 2027</span>
   <h1>Combien reste-t-il net selon votre chiffre d'affaires ?</h1>
   <p class="lead">Revenu net mensuel d'un micro-entrepreneur après cotisations sociales, formation professionnelle et versement libératoire, pour chaque type d'activité.</p>
 </header>

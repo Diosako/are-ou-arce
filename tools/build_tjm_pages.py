@@ -1,4 +1,4 @@
-"""Génère les pages « TJM de X € : combien net par mois ? » (micro-entreprise, barèmes 2026).
+"""Génère les pages « TJM de X € : combien net par mois ? » (micro-entreprise, barèmes 2027).
 
 Usage : python3 tools/build_tjm_pages.py   puis   python3 tools/seo.py
 """
@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from build_net_pages import ACTS, calc, eur, pct, HEAD, FOOT, BASE, ROOT  # noqa: E402
 
-LASTMOD = "2026-12-06"
+LASTMOD = "2026-12-25"
 TJMS = [150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800]
 # Rythmes : 45 semaines facturables (7 semaines sans facturation), comme sur le reste du site
 RYTHMES = [(3, 135), (4, 180), (5, 225)]
@@ -59,8 +59,8 @@ def page(tjm):
     ca4, r4 = mois(tjm, 180, s)
     alerte = (f" Attention : à ce rythme, vous dépassez le plafond de la micro-entreprise ({eur(s['plafond'])} par an)."
               if tjm * 180 > s["plafond"] else "")
-    title = f"TJM {tjm} € : combien net par mois en freelance ? (2026)"
-    desc = (f"Un TJM de {tjm} € sur 180 jours facturés donne environ {eur(r4['net'])} net par mois en micro-entreprise (services, 2026). "
+    title = f"TJM {tjm} € : combien net par mois en freelance ? (2027)"
+    desc = (f"Un TJM de {tjm} € sur 180 jours facturés donne environ {eur(r4['net'])} net par mois en micro-entreprise (services, 2027). "
             f"Détail selon le rythme et l'activité.")
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}tjm/{tjm}-euros/", rel="../../")
 
@@ -92,7 +92,7 @@ def page(tjm):
          f"En micro-entreprise, avec 4 jours facturés par semaine (180 jours par an), un TJM de {tjm} € donne environ {eur(r4['net'])} net par mois en prestation de services "
          f"et {eur(rl4['net'])} en activité libérale, après cotisations et versement libératoire, avant vos frais professionnels."),
         (f"Un TJM de {tjm} € est-il HT ou TTC ?",
-         "Un TJM s'exprime presque toujours hors taxes. Tant que vous êtes en franchise de TVA, HT et TTC sont identiques et vos factures portent la mention « TVA non applicable, art. 293 B du CGI ». "
+         "Un TJM s'exprime presque toujours hors taxes. Tant que vous êtes en franchise de TVA, HT et TTC sont identiques et vos factures portent la mention « TVA non applicable, art. L. 233-3 du CIBS ». "
          "Au-delà du seuil, vous ajoutez 20 % de TVA à ce tarif."),
         (f"Quel est le taux horaire équivalent à un TJM de {tjm} € ?",
          f"Sur une journée de {HEURES} heures facturées, un TJM de {tjm} € correspond à environ {eur(tjm / HEURES)} de l'heure."),
@@ -103,14 +103,14 @@ def page(tjm):
 
     h += f"""
 <header>
-  <span class="tag">TJM, micro-entreprise 2026</span>
+  <span class="tag">TJM, micro-entreprise 2027</span>
   <h1>TJM de {eur(tjm)} : combien net par mois ?</h1>
   <p class="lead">À {eur(tjm)} par jour et 4 jours facturés par semaine, un micro-entrepreneur en prestation de services touche environ <strong>{eur(r4['net'])} net par mois</strong>, et {eur(rl4['net'])} en activité libérale.{alerte}</p>
 </header>
 
 <section class="answer" aria-label="Réponse courte">
   <h2>Combien rapporte un TJM de {eur(tjm)} ?</h2>
-  <p>Le net dépend surtout du nombre de jours que vous facturez vraiment. Voici le revenu mensuel moyen sur l'année, après cotisations sociales, formation professionnelle et versement libératoire (barèmes 2026, hors ACRE et hors frais).</p>
+  <p>Le net dépend surtout du nombre de jours que vous facturez vraiment. Voici le revenu mensuel moyen sur l'année, après cotisations sociales, formation professionnelle et versement libératoire (barèmes 2027, hors ACRE et hors frais).</p>
   {table}
 </section>
 
@@ -158,17 +158,17 @@ def page(tjm):
 
 def hub():
     s = ACTS["prestation-de-services"]
-    title = "TJM freelance : combien net par mois selon votre tarif (2026)"
-    desc = "Tableau 2026 du revenu net mensuel d'un freelance en micro-entreprise selon son TJM, de 150 € à 800 € par jour, à 3, 4 ou 5 jours facturés par semaine."
+    title = "TJM freelance : combien net par mois selon votre tarif (2027)"
+    desc = "Tableau 2027 du revenu net mensuel d'un freelance en micro-entreprise selon son TJM, de 150 € à 800 € par jour, à 3, 4 ou 5 jours facturés par semaine."
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}tjm/", rel="../")
     rows = "\n".join(
         f'    <div class="row"><a href="{t}-euros/">TJM de {eur(t)}</a><span>{eur(mois(t, 135, s)[1]["net"])} · <strong>{eur(mois(t, 180, s)[1]["net"])}</strong> · {eur(mois(t, 225, s)[1]["net"])}</span></div>'
         for t in TJMS)
     h += f"""
 <header>
-  <span class="tag">TJM, micro-entreprise 2026</span>
+  <span class="tag">TJM, micro-entreprise 2027</span>
   <h1>Combien net par mois selon votre TJM ?</h1>
-  <p class="lead">Revenu net mensuel moyen d'un freelance en micro-entreprise (prestation de services, versement libératoire, barèmes 2026), à 3, 4 et 5 jours facturés par semaine.</p>
+  <p class="lead">Revenu net mensuel moyen d'un freelance en micro-entreprise (prestation de services, versement libératoire, barèmes 2027), à 3, 4 et 5 jours facturés par semaine.</p>
 </header>
 
 <section>

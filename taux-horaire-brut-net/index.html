@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taux horaire brut en net 2027 : calcul et tableau</title>
+<meta name="description" content="Taux horaire brut en net 2027 : 15 € brut de l'heure = 11,87 € net, soit 1 801 € net par mois à 35 h. Simulateur et tableau du SMIC à 40 €.">
+<link rel="canonical" href="https://combien-net.fr/taux-horaire-brut-net/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Taux horaire brut en net 2027 : calcul et tableau"><meta property="og:description" content="Taux horaire brut en net 2027 : 15 € brut de l'heure = 11,87 € net, soit 1 801 € net par mois à 35 h. Simulateur et tableau du SMIC à 40 €."><meta property="og:url" content="https://combien-net.fr/taux-horaire-brut-net/"><meta name="twitter:card" content="summary"><!--/seo:og-->
+<!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "Taux horaire brut en net", "item": "https://combien-net.fr/taux-horaire-brut-net/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Convertisseur taux horaire brut en net 2027", "url": "https://combien-net.fr/taux-horaire-brut-net/", "description": "Taux horaire brut en net 2027 : 15 € brut de l'heure = 11,87 € net, soit 1 801 € net par mois à 35 h. Simulateur et tableau du SMIC à 40 €.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Taux horaire brut en net 2027 : calcul et tableau", "url": "https://combien-net.fr/taux-horaire-brut-net/", "inLanguage": "fr-FR", "description": "Taux horaire brut en net 2027 : 15 € brut de l'heure = 11,87 € net, soit 1 801 € net par mois à 35 h. Simulateur et tableau du SMIC à 40 €.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../revenu-net-micro-entrepreneur/">Revenu net</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../salaire-brut-net/">Brut / net salarié</a><a href="../net/">Tableaux</a><a href="../tjm/">Net par TJM</a><a href="../are-ou-arce/">ARE / ARCE</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Taux horaire brut en net</span></nav><!--/seo:crumbs-->
+<header>
+  <h1>Taux horaire brut en net : combien par heure et par mois ?</h1>
+  <p class="lead">Entrez un taux horaire brut ou net et vos heures par semaine. Le simulateur donne le net de l'heure et le net du mois, heures supplémentaires comprises.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Votre taux</h2>
+    <div class="field">
+      <label for="taux">Taux horaire (€)</label>
+      <input type="number" id="taux" min="0" step="any" value="15" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="sens">Ce taux est</label>
+      <select id="sens">
+        <option value="brut">brut</option>
+        <option value="net">net</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="heures">Heures par semaine</label>
+      <input type="number" id="heures" min="0" max="48" step="any" value="35" inputmode="decimal">
+      <span class="hint">Au-delà de 35 h, les heures supplémentaires sont comptées (25 %, puis 50 % après 43 h).</span>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+<!--seo:sheet--><div class="sheet-head"><strong>Détail du calcul</strong><span>Barèmes 2027</span></div><!--/seo:sheet-->
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Net par mois</h3>
+        <div class="big" id="net">–</div>
+        <ul><li id="netAn"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Taux horaire net</h3>
+        <div class="big" id="th">–</div>
+        <ul><li id="thB"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Heures payées par mois</span><span id="rH"></span></div>
+      <div class="row"><span>Brut mensuel</span><span id="rBrut"></span></div>
+      <div class="row"><span>dont heures supplémentaires</span><span id="rHs"></span></div>
+      <div class="row"><span>Cotisations salariales</span><span id="rCot"></span></div>
+      <div class="row total"><span>Net avant impôt</span><span id="rNet"></span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="note">Salarié du privé, cotisations légales 2027, hors mutuelle, primes et congés payés versés en plus (CDD, intérim).</p>
+  </div>
+</div>
+
+<section>
+  <h2>Taux horaire brut en net : le tableau 2027</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Pour 35 heures par semaine, avant impôt et hors mutuelle</caption>
+    <thead><tr><th>Brut de l'heure</th><th>Net de l'heure</th><th>Brut par mois</th><th>Net par mois</th></tr></thead>
+    <tbody>
+      <tr><td>12,51 €</td><td>9,90 €</td><td>1 897 €</td><td>1 502 €</td></tr>
+      <tr><td>13,00 €</td><td>10,29 €</td><td>1 972 €</td><td>1 561 €</td></tr>
+      <tr><td>13,50 €</td><td>10,69 €</td><td>2 047 €</td><td>1 621 €</td></tr>
+      <tr><td>14,00 €</td><td>11,08 €</td><td>2 123 €</td><td>1 681 €</td></tr>
+      <tr><td>14,50 €</td><td>11,48 €</td><td>2 199 €</td><td>1 741 €</td></tr>
+      <tr><td>15,00 €</td><td>11,87 €</td><td>2 275 €</td><td>1 801 €</td></tr>
+      <tr><td>16,00 €</td><td>12,67 €</td><td>2 427 €</td><td>1 921 €</td></tr>
+      <tr><td>17,00 €</td><td>13,46 €</td><td>2 578 €</td><td>2 041 €</td></tr>
+      <tr><td>18,00 €</td><td>14,25 €</td><td>2 730 €</td><td>2 161 €</td></tr>
+      <tr><td>19,00 €</td><td>15,04 €</td><td>2 882 €</td><td>2 281 €</td></tr>
+      <tr><td>20,00 €</td><td>15,83 €</td><td>3 033 €</td><td>2 401 €</td></tr>
+      <tr><td>22,00 €</td><td>17,42 €</td><td>3 337 €</td><td>2 641 €</td></tr>
+      <tr><td>25,00 €</td><td>19,79 €</td><td>3 792 €</td><td>3 001 €</td></tr>
+      <tr><td>30,00 €</td><td>23,74 €</td><td>4 550 €</td><td>3 601 €</td></tr>
+      <tr><td>35,00 €</td><td>27,75 €</td><td>5 308 €</td><td>4 209 €</td></tr>
+      <tr><td>40,00 €</td><td>31,76 €</td><td>6 067 €</td><td>4 818 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Le premier taux est celui du <a href="../smic-net/">SMIC</a> au 1er janvier 2027.</p>
+</section>
+
+<section>
+  <h2>La méthode de calcul</h2>
+  <p>Un temps plein de 35 heures compte 151,67 heures par mois (35 × 52 ÷ 12). Multipliez votre taux horaire brut par ce nombre pour obtenir le brut mensuel. Retirez ensuite les cotisations salariales, soit 20,8 % du brut tant que le salaire ne dépasse pas 4 075 € par mois. En une seule opération : <strong>net horaire = brut horaire × 0,7916</strong>.</p>
+  <p>En CDD ou en intérim, l'indemnité de fin de mission et l'indemnité de congés payés s'ajoutent au salaire. Votre net réel est donc plus élevé que celui du tableau.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Combien font 15 € brut de l'heure en net ?</summary><p>11,87 € net de l'heure, soit 1 801 € net par mois pour 35 heures par semaine, avant impôt et hors mutuelle.</p></details>
+  <details><summary>Combien font 13 € brut de l'heure par mois ?</summary><p>1 972 € brut et 1 561 € net par mois pour 35 heures par semaine.</p></details>
+  <details><summary>Quel taux horaire pour gagner 2 000 € net par mois ?</summary><p>Environ 16,66 € brut de l'heure pour 35 heures par semaine.</p></details>
+  <details><summary>Le taux horaire d'un freelance se calcule-t-il de la même façon ?</summary><p>Non. Un freelance paie ses cotisations et ses congés lui-même, et ne facture pas toutes ses heures. Utilisez plutôt le calcul du taux horaire freelance.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien font 15 € brut de l'heure en net ?", "acceptedAnswer": {"@type": "Answer", "text": "11,87 € net de l'heure, soit 1 801 € net par mois pour 35 heures par semaine, avant impôt et hors mutuelle."}}, {"@type": "Question", "name": "Combien font 13 € brut de l'heure par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "1 972 € brut et 1 561 € net par mois pour 35 heures par semaine."}}, {"@type": "Question", "name": "Quel taux horaire pour gagner 2 000 € net par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 16,66 € brut de l'heure pour 35 heures par semaine."}}, {"@type": "Question", "name": "Le taux horaire d'un freelance se calcule-t-il de la même façon ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Un freelance paie ses cotisations et ses congés lui-même, et ne facture pas toutes ses heures. Utilisez plutôt le calcul du taux horaire freelance."}}]}</script>
+
+<div class="cta">
+  <h2>Vous préférez fixer votre propre tarif ?</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="more">
+    <a href="../are-ou-arce/"><strong>ARE ou ARCE</strong><span>Capital ARCE ou maintien de l'ARE à la création</span></a>
+    <a href="../revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
+    <a href="../tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour à facturer pour votre revenu visé</span></a>
+    <a href="../net/"><strong>Net selon le chiffre d'affaires</strong><span>Tableaux de 500 € à 7 000 € par mois</span></a>
+    <a href="../brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
+    <a href="../taux-horaire-freelance/"><strong>Taux horaire freelance</strong><span>Calculer son prix de l'heure</span></a>
+    <a href="../combien-facturer-freelance/"><strong>Combien facturer en freelance</strong><span>La méthode en 4 étapes</span></a>
+    <a href="../jours-factures-freelance/"><strong>Jours facturés par an</strong><span>Combien de jours facturables réellement</span></a>
+    <a href="../versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
+    <a href="../tjm/"><strong>Net selon le TJM</strong><span>Le revenu mensuel de 150 € à 800 € par jour</span></a>
+    <a href="../tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer et facturer</span></a>
+    <a href="../micro-bnc/"><strong>Micro-BNC 2027</strong><span>Le net et l'impôt en activité libérale</span></a>
+    <a href="../salaire-brut-net/"><strong>Salaire brut en net</strong><span>Non-cadre, cadre, fonction publique</span></a>
+    <a href="../brut-net/"><strong>Brut en net par montant</strong><span>Tableau de 1 500 € à 10 000 € brut par mois</span></a>
+    <a href="../smic-net/"><strong>SMIC net 2027</strong><span>Temps plein, temps partiel et 39 heures</span></a>
+    <a href="../heures-supplementaires-net/"><strong>Heures supplémentaires</strong><span>Le net avec majoration et exonération</span></a>
+    <a href="../impot-2027/"><strong>Impôt 2027</strong><span>Barème, décote et quotient familial</span></a>
+    <a href="../cotisations-plateformes-2027/"><strong>Plateformes 2027</strong><span>Le virement après commission et Urssaf</span></a>
+    <a href="../micro-entrepreneur-2027/"><strong>Micro-entrepreneur 2027</strong><span>Ce qui change au 1er janvier</span></a>
+    <a href="../facturation-electronique-micro-entrepreneur/"><strong>Facturation électronique</strong><span>Dates et obligations 2026-2027</span></a>
+    <a href="../compte-pro-micro-entrepreneur/"><strong>Compte pro micro-entrepreneur</strong><span>Obligatoire ou pas, et quelle offre</span></a>
+    <a href="../salaire-auto-entrepreneur/"><strong>Salaire auto-entrepreneur</strong><span>Le net par mois et le maximum possible</span></a>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : <a href="https://www.urssaf.fr/" target="_blank" rel="noopener">Urssaf</a>, <a href="https://www.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public</a>. Taux 2027.</span>
+  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>
+<!--seo:legal--><span><a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
+</footer>
+</div>
+<script src="../assets/paie.js"></script>
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function put(o){for(var k in o)$(k).textContent=o[k]}
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+function render(){
+  var t=val('taux'),h=Math.min(val('heures'),48),k=52/12;
+  if($('sens').value==='net'&&t){t=brutDepuisNet(t*PAIE.h35,function(b){return salairePrive(b,false)})/PAIE.h35}
+  var base=t*Math.min(h,35)*k,r=salairePrive(base,false),h25=Math.max(0,Math.min(h,43)-35)*k,h50=Math.max(0,h-43)*k,hs=heuresSup(t,h25,h50);
+  var brut=base+hs.brut,net=r.net+hs.net,hm=h*k,thn=t?salairePrive(t*PAIE.h35,false).net/PAIE.h35:0;
+  put({net:eur.format(net),netAn:eur.format(net*12)+' par an',th:eur2.format(thn),thB:eur2.format(t)+' brut de l\'heure',
+    rH:hm.toLocaleString('fr-FR',{maximumFractionDigits:2})+' h',rBrut:eur2.format(brut),rHs:eur2.format(hs.brut),rCot:'− '+eur2.format(brut-net),rNet:eur2.format(net)});
+  $('verdict').textContent=t&&t<PAIE.smicH-0.005?'Attention : ce taux est inférieur au SMIC ('+eur2.format(PAIE.smicH)+' brut de l\'heure).':'';
+  $('verdict').className='verdict'+(t&&t<PAIE.smicH-0.005?' warn':'');
+}
+$('form').addEventListener('input',render);render();
+</script>
+</body>
+</html>

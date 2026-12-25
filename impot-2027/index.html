@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur impôt 2027 : barème et calcul sur revenus 2026</title>
+<meta name="description" content="Estimez votre impôt 2027 sur les revenus 2026 : tranches relevées de 2,2 %, décote, enfants et quotient familial. À partir du net imposable ou du brut.">
+<link rel="canonical" href="https://combien-net.fr/impot-2027/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Simulateur impôt 2027 : barème et calcul sur revenus 2026"><meta property="og:description" content="Estimez votre impôt 2027 sur les revenus 2026 : tranches relevées de 2,2 %, décote, enfants et quotient familial. À partir du net imposable ou du brut."><meta property="og:url" content="https://combien-net.fr/impot-2027/"><meta name="twitter:card" content="summary"><!--/seo:og-->
+<!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "Impôt 2027", "item": "https://combien-net.fr/impot-2027/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur impôt sur le revenu 2027", "url": "https://combien-net.fr/impot-2027/", "description": "Estimez votre impôt 2027 sur les revenus 2026 : tranches relevées de 2,2 %, décote, enfants et quotient familial. À partir du net imposable ou du brut.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Simulateur impôt 2027 : barème et calcul sur revenus 2026", "url": "https://combien-net.fr/impot-2027/", "inLanguage": "fr-FR", "description": "Estimez votre impôt 2027 sur les revenus 2026 : tranches relevées de 2,2 %, décote, enfants et quotient familial. À partir du net imposable ou du brut.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../revenu-net-micro-entrepreneur/">Revenu net</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../salaire-brut-net/">Brut / net salarié</a><a href="../net/">Tableaux</a><a href="../tjm/">Net par TJM</a><a href="../are-ou-arce/">ARE / ARCE</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Impôt 2027</span></nav><!--/seo:crumbs-->
+<header>
+  <h1>Impôt 2027 : combien allez-vous payer ?</h1>
+  <p class="lead">Entrez vos revenus de 2026 et votre foyer. Le simulateur applique les tranches, la décote et le quotient familial de la loi de finances pour 2027.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Votre foyer</h2>
+    <div class="field">
+      <label for="mode">Vous partez de</label>
+      <select id="mode">
+        <option value="net">net imposable de l'année (cumul de la fiche de paie)</option>
+        <option value="brut">salaire brut mensuel</option>
+        <option value="rni">revenu net imposable (avis d'impôt)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="rev">Votre montant (€)</label>
+      <input type="number" id="rev" min="0" step="any" value="24000" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="rev2">Montant du conjoint (€)</label>
+      <input type="number" id="rev2" min="0" step="any" value="0" inputmode="decimal">
+      <span class="hint">Même type de montant. Utilisé seulement si vous êtes mariés ou pacsés.</span>
+    </div>
+    <div class="field">
+      <label for="sit">Situation</label>
+      <select id="sit">
+        <option value="s">Célibataire, divorcé ou veuf</option>
+        <option value="c">Marié ou pacsé</option>
+        <option value="p">Parent isolé (case T)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="enf">Enfants à charge</label>
+      <select id="enf">
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+<!--seo:sheet--><div class="sheet-head"><strong>Détail du calcul</strong><span>Barème de l'impôt 2027</span></div><!--/seo:sheet-->
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Impôt 2027 estimé</h3>
+        <div class="big" id="imp">–</div>
+        <ul><li id="impM"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Tranche marginale</h3>
+        <div class="big" id="tmi">–</div>
+        <ul><li id="parts"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Revenu net imposable</span><span id="rRni"></span></div>
+      <div class="row"><span>Impôt avant décote</span><span id="rBrut"></span></div>
+      <div class="row"><span>Décote</span><span id="rDec"></span></div>
+      <div class="row total"><span>Impôt sur le revenu</span><span id="rImp"></span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="note">Avant réductions et crédits d'impôt (dons, garde d'enfant, emploi à domicile). Salaires avec la déduction de 10 %, sans son minimum ni son maximum : au-delà d'environ 140 000 € de salaire par personne, l'estimation est trop basse.</p>
+  </div>
+</div>
+
+<section>
+  <h2>Le barème 2027, sur les revenus de 2026</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <thead><tr><th>Revenu imposable par part</th><th>Taux</th></tr></thead>
+    <tbody>
+      <tr><td>jusqu'à 11 855 €</td><td>0 %</td></tr>
+      <tr><td>de 11 856 € à 30 230 €</td><td>11 %</td></tr>
+      <tr><td>de 30 231 € à 86 438 €</td><td>30 %</td></tr>
+      <tr><td>de 86 439 € à 185 919 €</td><td>41 %</td></tr>
+      <tr><td>au-delà de 185 919 €</td><td>45 %</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Les tranches sont relevées de 2,2 % par rapport à 2026. Ce barème figure dans la loi de finances adoptée le 18 décembre 2026. Au 25 décembre 2026, le Conseil constitutionnel ne s'était pas encore prononcé et la loi n'était pas publiée : les montants restent donc à confirmer.</p>
+</section>
+
+<section>
+  <h2>Combien d'impôt selon le revenu ?</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Impôt 2027 selon le revenu net imposable du foyer, avant réductions et crédits</caption>
+    <thead><tr><th>Revenu net imposable</th><th>Célibataire</th><th>Couple</th><th>Couple, 2 enfants</th></tr></thead>
+    <tbody>
+      <tr><td>15 000 €</td><td>0 €</td><td>0 €</td><td>0 €</td></tr>
+      <tr><td>18 000 €</td><td>67 €</td><td>0 €</td><td>0 €</td></tr>
+      <tr><td>20 000 €</td><td>386 €</td><td>0 €</td><td>0 €</td></tr>
+      <tr><td>25 000 €</td><td>1 185 €</td><td>0 €</td><td>0 €</td></tr>
+      <tr><td>30 000 €</td><td>1 984 €</td><td>0 €</td><td>0 €</td></tr>
+      <tr><td>35 000 €</td><td>3 452 €</td><td>291 €</td><td>0 €</td></tr>
+      <tr><td>40 000 €</td><td>4 952 €</td><td>1 090 €</td><td>0 €</td></tr>
+      <tr><td>50 000 €</td><td>7 952 €</td><td>2 687 €</td><td>793 €</td></tr>
+      <tr><td>60 000 €</td><td>10 952 €</td><td>3 992 €</td><td>2 391 €</td></tr>
+      <tr><td>80 000 €</td><td>16 952 €</td><td>9 904 €</td><td>6 210 €</td></tr>
+      <tr><td>100 000 €</td><td>24 444 €</td><td>15 904 €</td><td>12 210 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Comment l'impôt est calculé</h2>
+  <ol class="steps">
+    <li><strong>Déduction de 10 %.</strong> Elle est retirée d'office des salaires pour vos frais professionnels.</li>
+    <li><strong>Division par le nombre de parts.</strong> 1 part pour une personne seule, 2 pour un couple, une demi-part pour chacun des deux premiers enfants, une part à partir du troisième.</li>
+    <li><strong>Barème par tranche.</strong> Seule la partie du revenu située dans une tranche est taxée à son taux. Passer dans la tranche à 30 % ne fait pas taxer tout votre revenu à 30 %.</li>
+    <li><strong>Plafond du quotient familial.</strong> L'avantage est limité à 1 847 € par demi-part liée aux enfants, et à 4 356 € pour le premier enfant d'un parent isolé.</li>
+    <li><strong>Décote.</strong> Elle réduit les petits impôts : 915 € pour une personne seule ou 1 513 € pour un couple, moins 45,25 % de l'impôt.</li>
+  </ol>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>À partir de quel revenu paie-t-on l'impôt en 2027 ?</summary><p>Une personne seule sans enfant commence à payer vers 18 000 € de revenu net imposable, soit environ 20 000 € de salaire net imposable sur l'année, grâce à la décote.</p></details>
+  <details><summary>Combien d'impôt pour 2 000 € net par mois ?</summary><p>Avec 24 000 € de salaire net imposable sur l'année, une personne seule paie environ 642 € d'impôt en 2027, soit 54 € par mois.</p></details>
+  <details><summary>Le barème 2027 est-il définitif ?</summary><p>Il a été adopté par le Parlement le 18 décembre 2026. Il doit encore passer le contrôle du Conseil constitutionnel puis être publié au Journal officiel.</p></details>
+  <details><summary>Et si je suis micro-entrepreneur ?</summary><p>Votre revenu imposable correspond au chiffre d'affaires après abattement (71 %, 50 % ou 34 % selon l'activité), sauf si vous avez choisi le versement libératoire. Utilisez le simulateur de revenu net micro-entrepreneur.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "À partir de quel revenu paie-t-on l'impôt en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Une personne seule sans enfant commence à payer vers 18 000 € de revenu net imposable, soit environ 20 000 € de salaire net imposable sur l'année, grâce à la décote."}}, {"@type": "Question", "name": "Combien d'impôt pour 2 000 € net par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec 24 000 € de salaire net imposable sur l'année, une personne seule paie environ 642 € d'impôt en 2027, soit 54 € par mois."}}, {"@type": "Question", "name": "Le barème 2027 est-il définitif ?", "acceptedAnswer": {"@type": "Answer", "text": "Il a été adopté par le Parlement le 18 décembre 2026. Il doit encore passer le contrôle du Conseil constitutionnel puis être publié au Journal officiel."}}, {"@type": "Question", "name": "Et si je suis micro-entrepreneur ?", "acceptedAnswer": {"@type": "Answer", "text": "Votre revenu imposable correspond au chiffre d'affaires après abattement (71 %, 50 % ou 34 % selon l'activité), sauf si vous avez choisi le versement libératoire. Utilisez le simulateur de revenu net micro-entrepreneur."}}]}</script>
+
+<div class="cta">
+  <h2>Un revenu en plus à côté de votre salaire ?</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="more">
+    <a href="../are-ou-arce/"><strong>ARE ou ARCE</strong><span>Capital ARCE ou maintien de l'ARE à la création</span></a>
+    <a href="../revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
+    <a href="../tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour à facturer pour votre revenu visé</span></a>
+    <a href="../net/"><strong>Net selon le chiffre d'affaires</strong><span>Tableaux de 500 € à 7 000 € par mois</span></a>
+    <a href="../brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
+    <a href="../taux-horaire-freelance/"><strong>Taux horaire freelance</strong><span>Calculer son prix de l'heure</span></a>
+    <a href="../combien-facturer-freelance/"><strong>Combien facturer en freelance</strong><span>La méthode en 4 étapes</span></a>
+    <a href="../jours-factures-freelance/"><strong>Jours facturés par an</strong><span>Combien de jours facturables réellement</span></a>
+    <a href="../versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
+    <a href="../tjm/"><strong>Net selon le TJM</strong><span>Le revenu mensuel de 150 € à 800 € par jour</span></a>
+    <a href="../tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer et facturer</span></a>
+    <a href="../micro-bnc/"><strong>Micro-BNC 2027</strong><span>Le net et l'impôt en activité libérale</span></a>
+    <a href="../salaire-brut-net/"><strong>Salaire brut en net</strong><span>Non-cadre, cadre, fonction publique</span></a>
+    <a href="../brut-net/"><strong>Brut en net par montant</strong><span>Tableau de 1 500 € à 10 000 € brut par mois</span></a>
+    <a href="../smic-net/"><strong>SMIC net 2027</strong><span>Temps plein, temps partiel et 39 heures</span></a>
+    <a href="../taux-horaire-brut-net/"><strong>Taux horaire brut en net</strong><span>Le net de l'heure et du mois</span></a>
+    <a href="../heures-supplementaires-net/"><strong>Heures supplémentaires</strong><span>Le net avec majoration et exonération</span></a>
+    <a href="../cotisations-plateformes-2027/"><strong>Plateformes 2027</strong><span>Le virement après commission et Urssaf</span></a>
+    <a href="../micro-entrepreneur-2027/"><strong>Micro-entrepreneur 2027</strong><span>Ce qui change au 1er janvier</span></a>
+    <a href="../facturation-electronique-micro-entrepreneur/"><strong>Facturation électronique</strong><span>Dates et obligations 2026-2027</span></a>
+    <a href="../compte-pro-micro-entrepreneur/"><strong>Compte pro micro-entrepreneur</strong><span>Obligatoire ou pas, et quelle offre</span></a>
+    <a href="../salaire-auto-entrepreneur/"><strong>Salaire auto-entrepreneur</strong><span>Le net par mois et le maximum possible</span></a>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : loi de finances pour 2027 (texte adopté le 18 décembre 2026), <a href="https://www.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public</a>.</span>
+  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>
+<!--seo:legal--><span><a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
+</footer>
+</div>
+<script src="../assets/paie.js"></script>
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function put(o){for(var k in o)$(k).textContent=o[k]}
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+function rni(v,m){if(m==='rni')return v;if(m==='brut')v=salairePrive(v,false).imposable*12;return v*0.9}
+function render(){
+  var m=$('mode').value,c=$('sit').value==='c',e=parseInt($('enf').value,10);
+  $('rev2').closest('.field').style.display=c?'':'none';
+  var r=rni(val('rev'),m)+(c?rni(val('rev2'),m):0),i=impotRevenu(r,c,e,$('sit').value==='p');
+  put({imp:eur.format(i.net),impM:eur.format(i.net/12)+' par mois en moyenne',tmi:Math.round(i.tmi*100)+' %',parts:i.parts.toLocaleString('fr-FR')+(i.parts>=2?' parts':' part'),
+    rRni:eur.format(r),rBrut:eur.format(i.brut),rDec:'− '+eur.format(i.decote),rImp:eur.format(i.net)});
+  $('verdict').textContent=i.net?'Votre impôt représente '+pc.format(i.net/r)+' de votre revenu net imposable. La tranche de '+Math.round(i.tmi*100)+' % ne s\'applique qu\'à la dernière partie de ce revenu.':'Avec ces revenus, votre foyer ne paie pas d\'impôt sur le revenu.';
+}
+$('mode').addEventListener('change',function(){$('rev').value={net:24000,brut:2500,rni:21600}[$('mode').value];$('rev2').value=0});
+$('form').addEventListener('input',render);$('form').addEventListener('change',render);render();
+</script>
+</body>
+</html>

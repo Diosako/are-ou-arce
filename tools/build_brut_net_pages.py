@@ -1,34 +1,35 @@
 """Génère les pages « X € brut en net », le tableau /brut-net/ et la page /smic-net/.
 
-Taux moyens identiques au simulateur salaire-brut-net : 22 % de cotisations pour un non-cadre,
-25 % pour un cadre, 16 % dans la fonction publique.  À relancer avant tools/seo.py.
+Calcul ligne par ligne avec les taux légaux 2027 (tools/bareme.py), hors mutuelle et prévoyance.  À relancer avant tools/seo.py.
 """
 import json
 import os
 
+import bareme as B
+
 BASE = "https://combien-net.fr/"
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-LASTMOD = "2026-12-19"
-
-STATUTS = [("nc", "Non-cadre du privé", 0.22), ("ca", "Cadre du privé", 0.25), ("fp", "Fonction publique", 0.16)]
-HEURES = 151.67  # 35 h par semaine
-# SMIC au 1er décembre 2026 (décret du 25 novembre 2026)
-SMIC_H = 12.51
-SMIC_M = round(SMIC_H * HEURES, 2)  # 1 897,35 €
-SMIC_NET = 1502  # net indicatif communiqué pour le 1er décembre 2026
+LASTMOD = B.MAJ
+HEURES = B.H35
+SMIC_H, SMIC_M = B.SMIC_H, B.SMIC_M
+SMIC_NET = B.prive(SMIC_M)["net"]
 SMIC_HIST = [("1er janvier 2026", 12.02, 1823.03), ("1er juin 2026", 12.31, 1867.02), ("1er décembre 2026", 12.51, SMIC_M)]
-MONTANTS = list(range(1500, 5001, 100))
+MONTANTS = list(range(1500, 5001, 100)) + [5500, 6000, 7000, 8000, 10000]
 PAS = [0.03, 0.075, 0.12]  # exemples de taux de prélèvement à la source
 
 
 def eur(v, dec=False):
-    if dec:
-        return f"{v:,.2f}".replace(",", " ").replace(".", ",") + " €"
-    return f"{round(v):,}".replace(",", " ") + " €"
+    t = f"{v:,.2f}" if dec else f"{round(v):,}"
+    return t.replace(",", "\u202f").replace(".", ",") + "\u00a0€"
 
 
-def num(v):
-    return f"{v:.1f}".replace(".", ",").replace(",0", "")
+def num(v, d=1):
+    t = f"{v:.{d}f}"
+    return (t.rstrip("0").rstrip(".") if "." in t else t).replace(".", ",")
+
+
+def pct(x):
+    return num(x * 100) + " %"
 
 
 HEAD = """<!DOCTYPE html>
@@ -56,8 +57,8 @@ FOOT = """
 </div>
 
 <footer>
-  <span>Sources : <a href="https://www.service-public.fr/particuliers/vosdroits/F2300" target="_blank" rel="noopener">Service-Public (SMIC)</a>, <a href="https://www.urssaf.fr/" target="_blank" rel="noopener">Urssaf</a>. Taux de cotisations moyens 2026.</span>
-  <span>Estimation indicative : le montant exact dépend de votre convention collective, de votre mutuelle et de votre prévoyance. Seule votre fiche de paie fait foi.</span>
+  <span>Sources : <a href="https://www.service-public.fr/particuliers/vosdroits/F2300" target="_blank" rel="noopener">Service-Public (SMIC)</a>, <a href="https://www.urssaf.fr/" target="_blank" rel="noopener">Urssaf</a>. Taux légaux 2027.</span>
+  <span>Calcul hors mutuelle, prévoyance et cas particuliers (Alsace-Moselle, apprentis, contractuels). Seule votre fiche de paie fait foi.</span>
 </footer>
 </div>
 </body>
@@ -72,80 +73,96 @@ def faq_block(faq):
     return f'<section class="faq">\n  <h2>Questions fréquentes</h2>\n{html}\n</section>\n<script type="application/ld+json">{ld}</script>'
 
 
-def palier(b):
+def palier(b, r):
+    """Texte propre à chaque niveau de salaire."""
     ratio = b / SMIC_M
-    if b < 2000:
-        return (f"Avec {eur(b)} brut, vous êtes à {num(ratio)} fois le SMIC. À ce niveau, vérifiez vos droits à la "
-                f"prime d'activité versée par la CAF : selon la composition de votre foyer, elle peut s'ajouter à votre salaire net.")
-    if b < 2700:
-        return (f"{eur(b)} brut, c'est {num(ratio)} fois le SMIC, proche du salaire médian en France. "
-                f"Pour un non-cadre, le net reste sous la barre des 2 100 € par mois avant impôt.")
-    if b < 3600:
-        return (f"Avec {eur(b)} brut ({num(ratio)} fois le SMIC), vous faites partie des salaires supérieurs à la médiane. "
-                f"À ce niveau, l'écart entre cadre et non-cadre dépasse {eur(b * 0.03)} par mois : il vient surtout de la retraite complémentaire et de la prévoyance.")
-    return (f"{eur(b)} brut représente {num(ratio)} fois le SMIC. Le taux de prélèvement à la source devient le premier poste "
-            f"qui sépare votre net avant impôt de ce que vous recevez vraiment : un taux de 12 % retire {eur(b * 0.78 * 0.12)} par mois à un non-cadre.")
+    if b < SMIC_M:
+        h = b / SMIC_H * 12 / 52
+        return (f"{eur(b)} brut, c'est moins que le SMIC à temps plein ({eur(SMIC_M, True)}). Ce salaire correspond donc à un temps partiel : "
+                f"payé au SMIC, il représente environ {num(h)} heures par semaine. Selon votre foyer, la prime d'activité de la CAF peut s'ajouter au net.")
+    if b < 2400:
+        return (f"{eur(b)} brut représente {num(ratio, 2)} fois le SMIC, soit {eur(r['net'] - SMIC_NET)} net de plus qu'un temps plein au SMIC. "
+                f"À ce niveau, vérifiez vos droits à la prime d'activité : elle dépend de la composition et des revenus de votre foyer.")
+    if b <= B.PMSS:
+        return (f"{eur(b)} brut représente {num(ratio, 2)} fois le SMIC. Tout le salaire reste sous le plafond de la Sécurité sociale "
+                f"({eur(B.PMSS)} par mois en 2027) : chaque tranche de 100 € brut en plus rapporte donc {eur(B.prive(b)['net'] / b * 100, True)} net.")
+    sup = b - B.PMSS
+    return (f"{eur(b)} brut dépasse le plafond de la Sécurité sociale ({eur(B.PMSS)} par mois en 2027) de {eur(sup)}. Sur cette partie, vous ne payez plus la retraite "
+            f"plafonnée (6,90 %) mais une retraite complémentaire plus élevée (8,64 % au lieu de 3,15 %), et une petite cotisation d'équilibre de 0,14 % s'applique à tout le salaire.")
 
 
 def page(b):
-    n = {k: b * (1 - t) for k, _, t in STATUTS}
-    nc, ca, fp = n["nc"], n["ca"], n["fp"]
-    title = f"{eur(b)} brut en net : combien par mois en 2026 ?"
-    desc = (f"{eur(b)} brut par mois donnent environ {eur(nc)} net pour un non-cadre, {eur(ca)} pour un cadre "
-            f"et {eur(fp)} dans la fonction publique (2026). Annuel, horaire et après impôt.")
+    nc, ca, fp = B.prive(b), B.prive(b, True), B.titulaire(b)
+    n = nc["net"]
+    title = f"{eur(b)} brut en net : combien par mois en 2027 ?"
+    desc = (f"{eur(b)} brut par mois donnent {eur(n)} net avant impôt dans le privé et {eur(fp['net'])} pour un fonctionnaire (2027). "
+            f"Cotisations, net annuel, horaire et après impôt.")
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}brut-net/{b}-euros/", rel="../../")
-    ca_freelance = nc / 0.77
-    rows_statut = "\n".join(
-        f'    <div class="row"><span>{lib} ({round(t * 100)} % de cotisations)</span><span>{eur(b * (1 - t))}</span></div>'
-        for _, lib, t in STATUTS)
+    ca_freelance = n / 0.77
     rows_pas = "\n".join(
-        f'    <div class="row"><span>Taux de prélèvement à {num(p * 100)} %</span><span>{eur(nc * (1 - p))}</span></div>'
+        f'    <div class="row"><span>Taux de prélèvement à {num(p * 100)} %</span><span>{eur(n - nc["imposable"] * p)}</span></div>'
         for p in PAS)
-    voisins = [m for m in MONTANTS if m != b and abs(m - b) <= 500]
+    i = MONTANTS.index(b)
+    voisins = MONTANTS[max(0, i - 4):i] + MONTANTS[i + 1:i + 5]
     rows_voisins = "\n".join(
-        f'    <div class="row"><a href="../{m}-euros/">{eur(m)} brut</a><span>{eur(m * 0.78)} net non-cadre</span></div>'
-        for m in voisins)
+        f'    <div class="row"><a href="../{m}-euros/">{eur(m)} brut</a><span>{eur(B.prive(m)["net"])} net</span></div>' for m in voisins)
     faq = [
         (f"Combien font {eur(b)} brut en net par mois ?",
-         f"Environ {eur(nc)} net avant impôt pour un salarié non-cadre du privé, {eur(ca)} pour un cadre et {eur(fp)} pour un fonctionnaire."),
+         f"{eur(n)} net avant impôt pour un salarié du privé après cotisations légales, hors mutuelle et prévoyance, et {eur(fp['net'])} pour un fonctionnaire titulaire avec 20 % de primes."),
         (f"Combien font {eur(b)} brut par mois en net par an ?",
-         f"Sur 12 mois, {eur(b * 12)} brut donnent environ {eur(nc * 12)} net pour un non-cadre et {eur(ca * 12)} pour un cadre, avant prélèvement à la source."),
+         f"Sur 12 mois, {eur(b * 12)} brut donnent environ {eur(n * 12)} net avant prélèvement à la source dans le privé."),
         (f"Quel taux horaire net pour {eur(b)} brut par mois ?",
-         f"Sur une base de 35 heures par semaine ({num(HEURES)} heures par mois), {eur(b)} brut correspondent à {eur(b / HEURES, True)} brut de l'heure, "
-         f"soit environ {eur(nc / HEURES, True)} net pour un non-cadre."),
+         f"Sur une base de 35 heures par semaine (151,67 heures par mois), {eur(b)} brut correspondent à {eur(b / HEURES, True)} brut de l'heure, soit {eur(n / HEURES, True)} net."),
     ]
     h += f"""
 <header>
   <h1>{eur(b)} brut en net : combien par mois ?</h1>
-  <p class="lead">Pour {eur(b)} brut par mois, un salarié non-cadre du privé touche environ <strong>{eur(nc)} net</strong> avant impôt. Un cadre touche environ {eur(ca)}, un fonctionnaire environ {eur(fp)}.</p>
+  <p class="lead">Pour {eur(b)} brut par mois en 2027, un salarié du privé touche <strong>{eur(n)} net</strong> avant impôt. Un fonctionnaire titulaire touche environ {eur(fp['net'])}.</p>
 </header>
 
 <section>
-  <h2>Le net selon votre statut</h2>
+  <h2>Le détail des cotisations</h2>
   <div class="rows">
-{rows_statut}
+    <div class="row"><span>Salaire brut</span><span>{eur(b, True)}</span></div>
+    <div class="row"><span>Retraite de base</span><span>− {eur(nc["retraite"], True)}</span></div>
+    <div class="row"><span>Retraite complémentaire Agirc-Arrco</span><span>− {eur(nc["compl"], True)}</span></div>
+    <div class="row"><span>CSG et CRDS</span><span>− {eur(nc["csg"], True)}</span></div>
+    <div class="row total"><span>Net avant impôt</span><span>{eur(n, True)}</span></div>
   </div>
-  <p>{palier(b)}</p>
-  <p><a href="../../salaire-brut-net/">Refaire le calcul avec votre taux de prélèvement dans le simulateur</a>.</p>
+  <p>Les cotisations légales prennent {pct(nc["total"] / b)} du brut. Votre part de mutuelle et de prévoyance, fixée par l'entreprise, se retire en plus : elle figure sur votre fiche de paie.</p>
+  <p>{palier(b, nc)}</p>
+</section>
+
+<section>
+  <h2>Cadre, non-cadre, fonctionnaire</h2>
+  <div class="rows">
+    <div class="row"><span>Non-cadre du privé</span><span>{eur(n)}</span></div>
+    <div class="row"><span>Cadre du privé</span><span>{eur(ca["net"])}</span></div>
+    <div class="row"><span>Fonctionnaire titulaire (20 % de primes)</span><span>{eur(fp["net"])}</span></div>
+  </div>
+  <p>À brut égal, un cadre et un non-cadre paient presque les mêmes cotisations légales : la seule ligne en plus est l'Apec ({eur(ca["apec"], True)} ici). L'écart que l'on voit parfois sur les fiches de paie vient surtout du contrat de prévoyance et de la mutuelle.</p>
+  <p><a href="../../salaire-brut-net/">Refaire le calcul avec votre mutuelle et votre taux d'impôt dans le simulateur</a>.</p>
 </section>
 
 <section>
   <h2>Par an, par heure et après impôt</h2>
   <div class="rows">
     <div class="row"><span>Brut annuel (12 mois)</span><span>{eur(b * 12)}</span></div>
-    <div class="row"><span>Net annuel non-cadre</span><span>{eur(nc * 12)}</span></div>
+    <div class="row"><span>Net annuel avant impôt</span><span>{eur(n * 12)}</span></div>
     <div class="row"><span>Brut horaire (35 h)</span><span>{eur(b / HEURES, True)}</span></div>
-    <div class="row"><span>Net horaire non-cadre</span><span>{eur(nc / HEURES, True)}</span></div>
+    <div class="row"><span>Net horaire</span><span>{eur(n / HEURES, True)}</span></div>
+    <div class="row"><span>Net imposable par mois</span><span>{eur(nc["imposable"])}</span></div>
   </div>
-  <p>Le prélèvement à la source est ensuite retiré du net. Son taux dépend des revenus de votre foyer. Pour un non-cadre à {eur(b)} brut :</p>
+  <p>Le prélèvement à la source se calcule sur le net imposable, un peu plus élevé que le net payé. Son taux dépend des revenus de votre foyer. Ce que vous recevez, selon ce taux :</p>
   <div class="rows">
 {rows_pas}
   </div>
+  <p><a href="../../impot-2027/">Estimer votre impôt 2027</a> à partir de votre revenu et de votre foyer.</p>
 </section>
 
 <section>
   <h2>Le même revenu en freelance</h2>
-  <p>Pour garder {eur(nc)} par mois en micro-entreprise de services, après cotisations Urssaf, formation et versement libératoire, il faut encaisser environ <strong>{eur(ca_freelance)} de chiffre d'affaires par mois</strong>. Sur 180 jours facturés par an, cela demande un tarif journalier d'environ {eur(ca_freelance * 12 / 180)}, sans compter les congés payés ni la mutuelle, que vous financez seul.</p>
+  <p>Pour garder {eur(n)} par mois en micro-entreprise de services, après cotisations Urssaf, formation et versement libératoire, il faut encaisser environ <strong>{eur(ca_freelance)} de chiffre d'affaires par mois</strong>. Sur 180 jours facturés par an, cela demande un tarif journalier d'environ {eur(ca_freelance * 12 / 180)}, sans compter les congés payés ni la mutuelle, que vous financez seul.{" Attention, ce chiffre d'affaires annuel dépasse le plafond de la micro-entreprise de services (" + eur(83600) + ")." if ca_freelance * 12 > 83600 else ""}</p>
   <p><a href="../../tarif-journalier-freelance/">Calculer votre tarif journalier</a> ou <a href="../../revenu-net-micro-entrepreneur/">simuler votre revenu net en micro-entreprise</a>.</p>
 </section>
 
@@ -154,7 +171,7 @@ def page(b):
   <div class="rows">
 {rows_voisins}
   </div>
-  <p><a href="../">Voir le tableau complet de 1 500 € à 5 000 € brut</a> ou <a href="../../smic-net/">le SMIC net 2026</a>.</p>
+  <p><a href="../">Voir le tableau complet de {eur(MONTANTS[0])} à {eur(MONTANTS[-1])} brut</a> ou <a href="../../smic-net/">le SMIC net 2027</a>.</p>
 </section>
 
 {faq_block(faq)}
@@ -163,72 +180,102 @@ def page(b):
 
 
 def hub():
-    title = "Salaire brut en net : tableau 2026 de 1 500 € à 5 000 €"
-    desc = "Tableau 2026 du salaire net selon le brut mensuel, de 1 500 € à 5 000 € : non-cadre, cadre et fonction publique, avant impôt."
+    title = f"Salaire brut en net : tableau 2027 de {eur(MONTANTS[0])} à {eur(MONTANTS[-1])}"
+    desc = f"Tableau 2027 du salaire net selon le brut mensuel, de {eur(MONTANTS[0])} à {eur(MONTANTS[-1])} : privé et fonction publique, net annuel et net horaire, avant impôt."
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}brut-net/", rel="../")
     rows = "\n".join(
-        f'      <tr><td><a href="{m}-euros/">{eur(m)}</a></td><td>{eur(m * 0.78)}</td><td>{eur(m * 0.75)}</td><td>{eur(m * 0.84)}</td></tr>'
+        f'      <tr><td><a href="{m}-euros/">{eur(m)}</a></td><td>{eur(B.prive(m)["net"])}</td><td>{eur(B.titulaire(m)["net"])}</td><td>{eur(B.prive(m)["net"] * 12)}</td><td>{eur(B.prive(m)["net"] / HEURES, True)}</td></tr>'
         for m in MONTANTS)
     h += f"""
 <header>
-  <h1>Salaire brut en net : le tableau 2026</h1>
-  <p class="lead">Le salaire net mensuel avant impôt pour chaque brut de 1 500 € à 5 000 €. Cliquez sur un montant pour le détail : annuel, horaire, après prélèvement à la source.</p>
+  <h1>Salaire brut en net : le tableau 2027</h1>
+  <p class="lead">Le salaire net mensuel avant impôt pour chaque brut de {eur(MONTANTS[0])} à {eur(MONTANTS[-1])}. Cliquez sur un montant pour voir le détail des cotisations et le net après prélèvement à la source.</p>
 </header>
 
 <section>
   <div class="table-wrap">
   <table class="answer-table">
-    <caption>Net mensuel avant impôt selon le brut (taux moyens 2026)</caption>
-    <thead><tr><th>Brut mensuel</th><th>Non-cadre</th><th>Cadre</th><th>Fonction publique</th></tr></thead>
+    <caption>Net avant impôt selon le brut, cotisations légales 2027, hors mutuelle et prévoyance</caption>
+    <thead><tr><th>Brut mensuel</th><th>Net privé</th><th>Net fonctionnaire</th><th>Net annuel (privé)</th><th>Net horaire (35 h)</th></tr></thead>
     <tbody>
 {rows}
     </tbody>
   </table>
   </div>
-  <p>Taux de cotisations salariales moyens : 22 % pour un non-cadre, 25 % pour un cadre, 16 % dans la fonction publique. Pour un montant précis, utilisez le <a href="../salaire-brut-net/">simulateur brut en net</a>.</p>
+  <p>Fonctionnaire : titulaire dont les primes représentent 20 % du brut. Pour ajouter votre mutuelle, votre taux d'impôt ou un 13e mois, utilisez le <a href="../salaire-brut-net/">simulateur brut en net</a>.</p>
+</section>
+
+<section>
+  <h2>Pourquoi pas 22 % ou 25 % ?</h2>
+  <p>Beaucoup de tableaux retirent 22 % du brut pour un non-cadre et 25 % pour un cadre. Ces moyennes mélangent les cotisations légales avec la mutuelle et la prévoyance, qui changent d'une entreprise à l'autre. Ici, chaque cotisation est calculée au taux légal : elles prennent {pct(B.prive(2500)["total"] / 2500)} de {eur(2500)} brut et {pct(B.prive(5000)["total"] / 5000)} de {eur(5000)} brut. Il reste à retirer la part de mutuelle indiquée sur votre fiche de paie.</p>
 </section>
 """
     return h + FOOT
 
 
 def smic():
-    net_h = SMIC_NET / HEURES
-    brut39 = SMIC_M + 17.33 * SMIC_H * 1.25
-    title = "SMIC net 2026 : montant au 1er décembre (horaire, mensuel)"
-    desc = (f"SMIC au 1er décembre 2026 : {eur(SMIC_H, True)} brut de l'heure, {eur(SMIC_M, True)} brut par mois pour 35 h, "
-            f"soit environ {eur(SMIC_NET)} net. Historique 2026 et SMIC 39 h.")
+    def net_h(heures):
+        """Net mensuel au SMIC pour une durée hebdomadaire donnée (heures sup. à 25 % au-delà de 35 h)."""
+        if heures <= 35:
+            brut = SMIC_H * heures * 52 / 12
+            return brut, B.prive(brut)["net"]
+        hs = (heures - 35) * 52 / 12
+        bh, nh = B.heures_sup(SMIC_H, hs)
+        return SMIC_M + bh, SMIC_NET + nh
+    b39, n39 = net_h(39)
+    title = "SMIC net 2027 : montant au 1er janvier, horaire et mensuel"
+    desc = (f"SMIC au 1er janvier 2027 : {eur(SMIC_H, True)} brut de l'heure, {eur(SMIC_M, True)} brut et {eur(SMIC_NET, True)} net par mois pour 35 h. "
+            f"Net à temps partiel et à 39 h.")
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}smic-net/", rel="../")
     hist = "\n".join(
         f'      <tr><td>{d}</td><td>{eur(hh, True)}</td><td>{eur(m, True)}</td></tr>' for d, hh, m in SMIC_HIST)
+    durees = "\n".join(
+        f'      <tr><td>{hh} h</td><td>{eur(net_h(hh)[0], True)}</td><td>{eur(net_h(hh)[1])}</td></tr>' for hh in (15, 20, 24, 25, 28, 30, 32, 35, 39))
     faq = [
-        ("Quel est le montant du SMIC net en décembre 2026 ?",
-         f"Depuis le 1er décembre 2026, le SMIC vaut {eur(SMIC_H, True)} brut de l'heure, soit {eur(SMIC_M, True)} brut par mois pour 35 heures par semaine et environ {eur(SMIC_NET)} net avant prélèvement à la source."),
-        ("Combien de fois le SMIC a-t-il augmenté en 2026 ?",
-         "Trois montants se sont succédé en 2026 : 12,02 € brut de l'heure au 1er janvier, 12,31 € au 1er juin, puis 12,51 € au 1er décembre."),
-        ("Quel est le SMIC pour 39 heures par semaine ?",
-         f"Avec 4 heures supplémentaires par semaine majorées de 25 %, le SMIC atteint environ {eur(brut39)} brut par mois, hors exonération de cotisations sur les heures supplémentaires."),
+        ("Quel est le montant du SMIC net au 1er janvier 2027 ?",
+         f"{eur(SMIC_NET, True)} net par mois pour 35 heures par semaine, soit {eur(SMIC_M, True)} brut et {eur(SMIC_H, True)} brut de l'heure. C'est le montant en vigueur depuis le 1er décembre 2026."),
+        ("Le SMIC augmente-t-il au 1er janvier 2027 ?",
+         "Non. Il a été relevé le 1er décembre 2026 et le gouvernement a confirmé le 17 décembre qu'il restait à 12,51 € brut de l'heure en janvier. Seul le SMIC de Mayotte augmente à cette date."),
+        ("Quel est le SMIC net pour 39 heures par semaine ?",
+         f"Environ {eur(n39)} net par mois, pour {eur(b39)} brut, avec 4 heures supplémentaires par semaine majorées de 25 %. Les heures supplémentaires supportent moins de cotisations que les heures normales."),
+        ("Quel est le SMIC net pour 24 heures par semaine ?",
+         f"{eur(net_h(24)[1])} net par mois, pour {eur(net_h(24)[0], True)} brut."),
     ]
     h += f"""
 <header>
-  <h1>SMIC net 2026 : combien au 1er décembre ?</h1>
-  <p class="lead">Depuis le 1er décembre 2026, le SMIC est de <strong>{eur(SMIC_H, True)} brut de l'heure</strong>, soit {eur(SMIC_M, True)} brut par mois pour 35 heures et environ <strong>{eur(SMIC_NET)} net</strong> avant impôt.</p>
+  <h1>SMIC net 2027 : combien par mois ?</h1>
+  <p class="lead">Au 1er janvier 2027, le SMIC est de <strong>{eur(SMIC_H, True)} brut de l'heure</strong>, soit {eur(SMIC_M, True)} brut par mois pour 35 heures et <strong>{eur(SMIC_NET, True)} net</strong> avant impôt. Il n'a pas changé depuis le 1er décembre 2026.</p>
 </header>
 
 <section>
   <h2>Le SMIC en un coup d'œil</h2>
   <div class="rows">
     <div class="row"><span>Brut horaire</span><span>{eur(SMIC_H, True)}</span></div>
-    <div class="row"><span>Net horaire (environ)</span><span>{eur(net_h, True)}</span></div>
+    <div class="row"><span>Net horaire</span><span>{eur(SMIC_NET / HEURES, True)}</span></div>
     <div class="row"><span>Brut mensuel (35 h)</span><span>{eur(SMIC_M, True)}</span></div>
     <div class="row"><span>Brut annuel</span><span>{eur(SMIC_M * 12)}</span></div>
-    <div class="row"><span>Brut mensuel (39 h, heures sup. à 25 %)</span><span>{eur(brut39)}</span></div>
-    <div class="row total"><span>Net mensuel (35 h, environ)</span><span>{eur(SMIC_NET)}</span></div>
+    <div class="row"><span>Net annuel</span><span>{eur(SMIC_NET * 12)}</span></div>
+    <div class="row total"><span>Net mensuel (35 h)</span><span>{eur(SMIC_NET, True)}</span></div>
   </div>
-  <p>Au niveau du SMIC, les cotisations salariales prennent environ 21 % du brut. Le net exact dépend de votre mutuelle et de votre convention collective. À ce niveau de salaire, la prime d'activité de la CAF peut s'ajouter au net selon la composition de votre foyer.</p>
+  <p>Le net affiché ne tient pas compte de votre part de mutuelle. À ce niveau de salaire, la prime d'activité de la CAF peut s'ajouter au net selon la composition de votre foyer.</p>
 </section>
 
 <section>
-  <h2>Les revalorisations de 2026</h2>
+  <h2>SMIC net à temps partiel et à 39 heures</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Montants mensuels selon la durée de travail hebdomadaire</caption>
+    <thead><tr><th>Par semaine</th><th>Brut mensuel</th><th>Net mensuel</th></tr></thead>
+    <tbody>
+{durees}
+    </tbody>
+  </table>
+  </div>
+  <p>À 39 heures, les 4 heures en plus sont majorées de 25 % et ne supportent que la CSG et la CRDS. <a href="../heures-supplementaires-net/">Calculer le net de vos heures supplémentaires</a>.</p>
+</section>
+
+<section>
+  <h2>Les dernières revalorisations</h2>
   <div class="table-wrap">
   <table class="answer-table">
     <thead><tr><th>Depuis le</th><th>Brut horaire</th><th>Brut mensuel (35 h)</th></tr></thead>
@@ -242,11 +289,11 @@ def smic():
 <section>
   <h2>Au-dessus du SMIC</h2>
   <div class="rows">
-    <div class="row"><a href="../brut-net/2000-euros/">2 000 € brut en net</a><span>{eur(2000 * 0.78)} net non-cadre</span></div>
-    <div class="row"><a href="../brut-net/2500-euros/">2 500 € brut en net</a><span>{eur(2500 * 0.78)} net non-cadre</span></div>
-    <div class="row"><a href="../brut-net/3000-euros/">3 000 € brut en net</a><span>{eur(3000 * 0.78)} net non-cadre</span></div>
+    <div class="row"><a href="../brut-net/2000-euros/">{eur(2000)} brut en net</a><span>{eur(B.prive(2000)["net"])} net</span></div>
+    <div class="row"><a href="../brut-net/2500-euros/">{eur(2500)} brut en net</a><span>{eur(B.prive(2500)["net"])} net</span></div>
+    <div class="row"><a href="../brut-net/3000-euros/">{eur(3000)} brut en net</a><span>{eur(B.prive(3000)["net"])} net</span></div>
   </div>
-  <p><a href="../brut-net/">Tout le tableau brut en net</a> ou <a href="../salaire-brut-net/">le simulateur</a>.</p>
+  <p><a href="../brut-net/">Tout le tableau brut en net</a>, <a href="../taux-horaire-brut-net/">le net par taux horaire</a> ou <a href="../salaire-brut-net/">le simulateur</a>.</p>
 </section>
 
 {faq_block(faq)}

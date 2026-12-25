@@ -1,8 +1,8 @@
 # combien-net.fr
 
-> Simulateurs et guides gratuits pour les micro-entrepreneurs et freelances en France, à jour des barèmes Urssaf 2026 : revenu net, tarif journalier (TJM), taux horaire, ARE ou ARCE, versement libératoire.
+> Simulateurs et guides gratuits pour les micro-entrepreneurs et freelances en France, à jour des barèmes 2027 : revenu net, tarif journalier (TJM), taux horaire, ARE ou ARCE, versement libératoire.
 
-Chiffres clés 2026 utilisés par le site (cotisations sociales sur le chiffre d'affaires encaissé) : 12,3 % en vente de marchandises, 21,2 % en prestations de services BIC, 25,6 % en activité libérale BNC (23,2 % pour la Cipav). Versement libératoire : 1 %, 1,7 % et 2,2 %. Franchise de TVA : 37 500 € (services et libéral), 85 000 € (vente).
+Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (cotisations sociales sur le chiffre d'affaires encaissé) : 12,3 % en vente de marchandises, 21,2 % en prestations de services BIC, 25,6 % en activité libérale BNC (23,2 % pour la Cipav). Versement libératoire : 1 %, 1,7 % et 2,2 %. Franchise de TVA : 37 500 € (services et libéral), 85 000 € (vente).
 
 ## Simulateurs
 
@@ -11,12 +11,17 @@ Chiffres clés 2026 utilisés par le site (cotisations sociales sur le chiffre d
 - [ARE ou ARCE](https://combien-net.fr/are-ou-arce/): comparer le capital ARCE et le maintien mensuel de l'ARE à la création d'une micro-entreprise
 - [Revenu net micro-entrepreneur](https://combien-net.fr/revenu-net-micro-entrepreneur/): ce qu'il reste après cotisations, formation, impôt et frais
 - [Tarif journalier freelance](https://combien-net.fr/tarif-journalier-freelance/): le TJM à facturer pour atteindre un revenu net visé
-- [Salaire brut en net](https://combien-net.fr/salaire-brut-net/): conversion brut/net 2026 (non-cadre 22 %, cadre 25 %, fonction publique 15 à 17 %), prélèvement à la source, équivalent en chiffre d'affaires freelance
+- [Salaire brut en net](https://combien-net.fr/salaire-brut-net/): conversion 2027 ligne par ligne aux taux légaux (environ 20,8 % du brut dans le privé sous 4 075 € par mois, cadre ou non-cadre), mutuelle et prélèvement à la source
+- [Taux horaire brut en net](https://combien-net.fr/taux-horaire-brut-net/): net de l'heure et du mois, tableau du SMIC à 40 € brut
+- [Heures supplémentaires](https://combien-net.fr/heures-supplementaires-net/): net avec majoration de 25 % ou 50 %, réduction de cotisations et exonération d'impôt
+- [Impôt 2027](https://combien-net.fr/impot-2027/): impôt sur les revenus de 2026, tranches, décote, quotient familial
+- [Cotisations prélevées par les plateformes](https://combien-net.fr/cotisations-plateformes-2027/): virement reçu après commission et Urssaf à partir du 1er janvier 2027
 
 ## Guides
 
-- [SMIC net 2026](https://combien-net.fr/smic-net/): depuis le 1er décembre 2026, 12,51 € brut de l'heure, 1 897,35 € brut par mois (35 h), environ 1 502 € net ; historique des revalorisations 2026
-- [Salaire brut en net par montant](https://combien-net.fr/brut-net/): tableau de 1 500 € à 5 000 € brut par mois (non-cadre, cadre, fonction publique), une page par montant avec annuel, horaire et prélèvement à la source
+- [Micro-entrepreneur 2027](https://combien-net.fr/micro-entrepreneur-2027/): ce qui change au 1er janvier (plateformes, mention de TVA art. L. 233-3 du CIBS, facture électronique)
+- [SMIC net 2027](https://combien-net.fr/smic-net/): 12,51 € brut de l'heure, 1 897,35 € brut et 1 501,94 € net par mois (35 h), inchangé au 1er janvier 2027 ; temps partiel et 39 heures
+- [Salaire brut en net par montant](https://combien-net.fr/brut-net/): tableau de 1 500 € à 10 000 € brut par mois, une page par montant avec le détail des cotisations
 
 - [Revenu net selon le chiffre d'affaires](https://combien-net.fr/net/): tableaux de 500 € à 7 000 € par mois, par type d'activité
 - [Brut / net auto-entrepreneur](https://combien-net.fr/brut-net-auto-entrepreneur/)
@@ -28,4 +33,4 @@ Chiffres clés 2026 utilisés par le site (cotisations sociales sur le chiffre d
 - [TJM HT ou TTC](https://combien-net.fr/tjm-ht-ou-ttc/)
 - [Facturation électronique micro-entrepreneur](https://combien-net.fr/facturation-electronique-micro-entrepreneur/): réception obligatoire depuis le 1er septembre 2026 via une plateforme agréée, émission B2B et e-reporting au 1er septembre 2027, franchise de TVA comprise
 - [Compte pro micro-entrepreneur](https://combien-net.fr/compte-pro-micro-entrepreneur/): compte dédié obligatoire au-delà de 10 000 € de chiffre d'affaires 2 années civiles consécutives, ou dès le départ en activité commerciale ; offre « pro » non obligatoire
-- [Micro-BNC 2026](https://combien-net.fr/micro-bnc/): net, abattement de 34 % et impôt en activité libérale
+- [Micro-BNC 2027](https://combien-net.fr/micro-bnc/): net, abattement de 34 % et impôt en activité libérale

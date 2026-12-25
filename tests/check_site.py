@@ -1,0 +1,63 @@
+"""Contrôle du site : liens internes, JSON-LD, titres, sitemap, restes de 2026, puis exécution de chaque simulateur dans Chrome.
+Lancer : python3 tests/check_site.py"""
+import functools, http.server, json, pathlib, re, threading
+from playwright.sync_api import sync_playwright
+R = pathlib.Path(__file__).resolve().parent.parent
+B = "https://combien-net.fr/"
+pages = sorted(p for p in R.rglob("index.html") if ".git" not in p.parts)
+err, titres = [], {}
+sm = set(re.findall(r"<loc>(.*?)</loc>", (R / "sitemap.xml").read_text()))
+for p in pages:
+    s = p.read_text(); n = p.parent.relative_to(R).as_posix()
+    for h in re.findall(r'(?:href|src)="([^"#]*)"', s):
+        if h.startswith(("http", "mailto", "data:")) or not h: continue
+        t = (p.parent / h).resolve()
+        if not (t.is_file() or (t / "index.html").is_file()): err.append(f"{n} lien cassé {h}")
+    for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        try: json.loads(j)
+        except Exception as e: err.append(f"{n} JSON-LD {e}")
+    t = re.search(r"<title>(.*?)</title>", s).group(1); d = re.search(r'name="description" content="([^"]*)"', s)
+    if t in titres: err.append(f"{n} titre en double avec {titres[t]}")
+    titres[t] = n
+    if len(t) > 65: err.append(f"{n} titre long {len(t)}")
+    if d and len(d.group(1)) > 170: err.append(f"{n} description longue {len(d.group(1))}")
+    if s.count("<h1") != 1: err.append(f"{n} h1 x{s.count('<h1')}")
+    u = B + ("" if n == "." else n + "/")
+    if u not in sm and "http-equiv" not in s and n != "confidentialite": err.append(f"absent du sitemap {u}")
+for u in sm:
+    if not (R / u[len(B):] / "index.html").is_file(): err.append(f"sitemap sans page {u}")
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8765), functools.partial(H, directory=str(R)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    c = b.new_context(viewport={"width": 390, "height": 844})
+    c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
+    pg = c.new_page(); js = []
+    pg.on("pageerror", lambda e: js.append(f"{pg.url} {e}"))
+    for p in pages:
+        n = p.parent.relative_to(R).as_posix(); pg.goto(f"http://127.0.0.1:8765/{'' if n == '.' else n + '/'}")
+        w = pg.evaluate("document.documentElement.scrollWidth")
+        if w > 391: err.append(f"{n} déborde sur mobile ({w}px)")
+        t = pg.inner_text("body")
+        if re.search(r"NaN|undefined|Infinity", t): err.append(f"{n} affiche NaN/undefined")
+    def go(slug, vals, ids):
+        pg.goto(f"http://127.0.0.1:8765/{slug}")
+        for k, v in vals:
+            el = pg.locator("#" + k)
+            if v is True: el.check()
+            elif el.evaluate("e=>e.tagName") == "SELECT": el.select_option(v)
+            else: el.fill(str(v))
+        return [re.sub(r"\s", " ", pg.inner_text("#" + i)) for i in ids]
+    for a in [("", [("amt", 5000)], ["net", "t-out"]),
+              ("salaire-brut-net/", [("statut", "ca"), ("brut", 5000)], ["rNet", "rVerse"]),
+              ("salaire-brut-net/", [("netIn", 2000), ("mut", 30)], ["rBrut", "rNet"]),
+              ("taux-horaire-brut-net/", [("taux", 12.51), ("heures", 39)], ["rBrut", "rNet", "th"]),
+              ("heures-supplementaires-net/", [("taux", 15), ("h25", 8)], ["r25", "net"]),
+              ("impot-2027/", [("mode", "rni"), ("rev", 100000), ("sit", "c"), ("enf", "2")], ["imp", "tmi", "parts"]),
+              ("impot-2027/", [("mode", "brut"), ("rev", 1897.35)], ["rRni", "imp"]),
+              ("cotisations-plateformes-2027/", [("ca", 600), ("com", 16.6667), ("act", "bicCom"), ("vl", True), ("direct", 100)], ["rVir", "pre", "rDirU"])]:
+        print(a[0] or "accueil", a[1], "→", go(*a))
+    err += js; b.close()
+print(len(pages), "pages contrôlées,", len(err), "problème(s)"); print("\n".join(err[:60]))

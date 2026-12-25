@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heures supplémentaires : calcul du net en 2027</title>
+<meta name="description" content="Calculez le net de vos heures supplémentaires en 2027 : majoration 25 % et 50 %, réduction de cotisations et exonération d'impôt. 8 h à 15 € = 136 € net.">
+<link rel="canonical" href="https://combien-net.fr/heures-supplementaires-net/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!--seo:og--><meta property="og:type" content="website"><meta property="og:site_name" content="Combien Net"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Heures supplémentaires : calcul du net en 2027"><meta property="og:description" content="Calculez le net de vos heures supplémentaires en 2027 : majoration 25 % et 50 %, réduction de cotisations et exonération d'impôt. 8 h à 15 € = 136 € net."><meta property="og:url" content="https://combien-net.fr/heures-supplementaires-net/"><meta name="twitter:card" content="summary"><!--/seo:og-->
+<!--seo:adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8619584213276132" crossorigin="anonymous"></script><!--/seo:adsense-->
+<!--seo:ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://combien-net.fr/"}, {"@type": "ListItem", "position": 2, "name": "Heures supplémentaires", "item": "https://combien-net.fr/heures-supplementaires-net/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur d'heures supplémentaires net 2027", "url": "https://combien-net.fr/heures-supplementaires-net/", "description": "Calculez le net de vos heures supplémentaires en 2027 : majoration 25 % et 50 %, réduction de cotisations et exonération d'impôt. 8 h à 15 € = 136 € net.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous navigateurs", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Heures supplémentaires : calcul du net en 2027", "url": "https://combien-net.fr/heures-supplementaires-net/", "inLanguage": "fr-FR", "description": "Calculez le net de vos heures supplémentaires en 2027 : majoration 25 % et 50 %, réduction de cotisations et exonération d'impôt. 8 h à 15 € = 136 € net.", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "combien-net.fr", "url": "https://combien-net.fr/"}}</script><!--/seo:ld-->
+</head>
+<body>
+<div class="wrap">
+<!--seo:nav--><nav class="topnav" aria-label="Navigation principale"><a class="brand" href="../">combien-<b>net</b>.fr</a><a href="../revenu-net-micro-entrepreneur/">Revenu net</a><a href="../tarif-journalier-freelance/">TJM</a><a href="../salaire-brut-net/">Brut / net salarié</a><a href="../net/">Tableaux</a><a href="../tjm/">Net par TJM</a><a href="../are-ou-arce/">ARE / ARCE</a></nav><!--/seo:nav-->
+
+<!--seo:crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a> › <span aria-current="page">Heures supplémentaires</span></nav><!--/seo:crumbs-->
+<header>
+  <h1>Heures supplémentaires : combien en net ?</h1>
+  <p class="lead">Entrez votre taux horaire et vos heures du mois. Le simulateur applique la majoration, la réduction de cotisations et l'exonération d'impôt.</p>
+<!--seo:maj--><p class="maj">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time>, barèmes 2027</p><!--/seo:maj-->
+</header>
+
+<div class="tool">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Vos heures</h2>
+    <div class="field">
+      <label for="taux">Taux horaire brut (€)</label>
+      <input type="number" id="taux" min="0" step="any" value="15" inputmode="decimal">
+      <span class="hint">Salaire brut mensuel divisé par 151,67 pour un temps plein.</span>
+    </div>
+    <div class="field">
+      <label for="h25">Heures majorées à 25 % dans le mois</label>
+      <input type="number" id="h25" min="0" step="any" value="8" inputmode="decimal">
+      <span class="hint">De la 36e à la 43e heure de la semaine.</span>
+    </div>
+    <div class="field">
+      <label for="h50">Heures majorées à 50 % dans le mois</label>
+      <input type="number" id="h50" min="0" step="any" value="0" inputmode="decimal">
+      <span class="hint">À partir de la 44e heure de la semaine.</span>
+    </div>
+    <div class="field">
+      <label for="tmi">Votre tranche d'imposition</label>
+      <select id="tmi">
+        <option value="0">0 % (non imposable)</option>
+        <option value="0.11">11 %</option>
+        <option value="0.3">30 %</option>
+        <option value="0.41">41 %</option>
+        <option value="0.45">45 %</option>
+      </select>
+      <span class="hint">Sert à estimer l'impôt économisé.</span>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+<!--seo:sheet--><div class="sheet-head"><strong>Détail du calcul</strong><span>Barèmes 2027</span></div><!--/seo:sheet-->
+    <div class="tiles">
+      <div class="tile net">
+        <h3>Net en plus sur la paie</h3>
+        <div class="big" id="net">–</div>
+        <ul><li id="netAn"></li></ul>
+      </div>
+      <div class="tile">
+        <h3>Net par heure</h3>
+        <div class="big" id="th">–</div>
+        <ul><li id="thB"></li></ul>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Heures majorées à 25 %</span><span id="r25"></span></div>
+      <div class="row"><span>Heures majorées à 50 %</span><span id="r50"></span></div>
+      <div class="row"><span>CSG et CRDS</span><span id="rCsg"></span></div>
+      <div class="row"><span>Cotisations retraite</span><span id="rRet"></span></div>
+      <div class="row"><span>Impôt économisé</span><span id="rImp"></span></div>
+      <div class="row total"><span>Net en plus</span><span id="rNet"></span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="note">Majorations légales de 25 % et 50 %. Un accord d'entreprise peut prévoir un autre taux, d'au moins 10 %. Salaire sous 4 075 € brut par mois.</p>
+  </div>
+</div>
+
+<section>
+  <h2>Ce que rapporte une heure supplémentaire</h2>
+  <div class="table-wrap">
+  <table class="answer-table">
+    <caption>Pour une heure supplémentaire, montants 2027</caption>
+    <thead><tr><th>Taux horaire brut</th><th>Brut à 25 %</th><th>Net à 25 %</th><th>Net à 50 %</th></tr></thead>
+    <tbody>
+      <tr><td>12,51 €</td><td>15,64 €</td><td>14,15 €</td><td>16,98 €</td></tr>
+      <tr><td>13,00 €</td><td>16,25 €</td><td>14,70 €</td><td>17,64 €</td></tr>
+      <tr><td>14,00 €</td><td>17,50 €</td><td>15,83 €</td><td>19,00 €</td></tr>
+      <tr><td>15,00 €</td><td>18,75 €</td><td>16,96 €</td><td>20,36 €</td></tr>
+      <tr><td>16,00 €</td><td>20,00 €</td><td>18,09 €</td><td>21,71 €</td></tr>
+      <tr><td>18,00 €</td><td>22,50 €</td><td>20,36 €</td><td>24,43 €</td></tr>
+      <tr><td>20,00 €</td><td>25,00 €</td><td>22,62 €</td><td>27,14 €</td></tr>
+      <tr><td>25,00 €</td><td>31,25 €</td><td>28,27 €</td><td>33,93 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Pourquoi le net est plus élevé que sur une heure normale</h2>
+  <p>Trois avantages se cumulent. L'heure est majorée de 25 % ou 50 %. Une réduction pouvant atteindre 11,31 % efface les cotisations de retraite, et il ne reste que la CSG et la CRDS, soit environ 9,5 % du brut. Enfin, ces heures sont exonérées d'impôt sur le revenu jusqu'à 7 500 € nets par an.</p>
+  <p>Conséquence : une heure supplémentaire à 25 % rapporte environ 43 % de net de plus qu'une heure normale. Les heures exonérées comptent toujours dans votre revenu fiscal de référence.</p>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Combien rapportent 8 heures supplémentaires à 15 € brut ?</summary><p>150,00 € brut et 135,70 € net avec une majoration de 25 %, sans impôt dans la limite de 7 500 € nets par an.</p></details>
+  <details><summary>Les heures supplémentaires sont-elles imposables en 2027 ?</summary><p>Non, jusqu'à 7 500 € nets par an et par salarié. Au-delà, elles sont imposées comme le reste du salaire. Elles apparaissent quand même sur la déclaration de revenus.</p></details>
+  <details><summary>À partir de quand passe-t-on de 25 % à 50 % ?</summary><p>Les 8 premières heures au-delà de 35 heures par semaine, de la 36e à la 43e, sont majorées de 25 %. Les suivantes le sont de 50 %, sauf accord d'entreprise ou de branche différent.</p></details>
+  <details><summary>Combien gagne-t-on au SMIC pour 39 heures ?</summary><p>Environ 1 747 € net par mois en 2027, contre 1 502 € pour 35 heures.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien rapportent 8 heures supplémentaires à 15 € brut ?", "acceptedAnswer": {"@type": "Answer", "text": "150,00 € brut et 135,70 € net avec une majoration de 25 %, sans impôt dans la limite de 7 500 € nets par an."}}, {"@type": "Question", "name": "Les heures supplémentaires sont-elles imposables en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, jusqu'à 7 500 € nets par an et par salarié. Au-delà, elles sont imposées comme le reste du salaire. Elles apparaissent quand même sur la déclaration de revenus."}}, {"@type": "Question", "name": "À partir de quand passe-t-on de 25 % à 50 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Les 8 premières heures au-delà de 35 heures par semaine, de la 36e à la 43e, sont majorées de 25 %. Les suivantes le sont de 50 %, sauf accord d'entreprise ou de branche différent."}}, {"@type": "Question", "name": "Combien gagne-t-on au SMIC pour 39 heures ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 1 747 € net par mois en 2027, contre 1 502 € pour 35 heures."}}]}</script>
+
+<div class="cta">
+  <h2>Des heures en plus, ou des clients à vous ?</h2>
+  <p>Le Kit 5 Premiers Clients rassemble les messages de prospection et le tableau de suivi pour décrocher vos premières missions en freelance.</p>
+  <a class="btn" href="https://bouzidi837.gumroad.com/l/kit-premiers-clients" target="_blank" rel="noopener">Voir le kit</a>
+</div>
+
+<!--seo:all--><section class="allnav">
+  <h2>Tous les simulateurs et guides</h2>
+  <div class="more">
+    <a href="../are-ou-arce/"><strong>ARE ou ARCE</strong><span>Capital ARCE ou maintien de l'ARE à la création</span></a>
+    <a href="../revenu-net-micro-entrepreneur/"><strong>Revenu net micro-entrepreneur</strong><span>Ce qu'il reste après cotisations et impôt</span></a>
+    <a href="../tarif-journalier-freelance/"><strong>Tarif journalier (TJM)</strong><span>Le prix par jour à facturer pour votre revenu visé</span></a>
+    <a href="../net/"><strong>Net selon le chiffre d'affaires</strong><span>Tableaux de 500 € à 7 000 € par mois</span></a>
+    <a href="../brut-net-auto-entrepreneur/"><strong>Brut / net auto-entrepreneur</strong><span>Du chiffre d'affaires au revenu net</span></a>
+    <a href="../taux-horaire-freelance/"><strong>Taux horaire freelance</strong><span>Calculer son prix de l'heure</span></a>
+    <a href="../combien-facturer-freelance/"><strong>Combien facturer en freelance</strong><span>La méthode en 4 étapes</span></a>
+    <a href="../jours-factures-freelance/"><strong>Jours facturés par an</strong><span>Combien de jours facturables réellement</span></a>
+    <a href="../versement-liberatoire-micro-entreprise/"><strong>Versement libératoire</strong><span>Faut-il choisir cette option ?</span></a>
+    <a href="../tjm/"><strong>Net selon le TJM</strong><span>Le revenu mensuel de 150 € à 800 € par jour</span></a>
+    <a href="../tjm-ht-ou-ttc/"><strong>TJM HT ou TTC</strong><span>Ce qu'il faut annoncer et facturer</span></a>
+    <a href="../micro-bnc/"><strong>Micro-BNC 2027</strong><span>Le net et l'impôt en activité libérale</span></a>
+    <a href="../salaire-brut-net/"><strong>Salaire brut en net</strong><span>Non-cadre, cadre, fonction publique</span></a>
+    <a href="../brut-net/"><strong>Brut en net par montant</strong><span>Tableau de 1 500 € à 10 000 € brut par mois</span></a>
+    <a href="../smic-net/"><strong>SMIC net 2027</strong><span>Temps plein, temps partiel et 39 heures</span></a>
+    <a href="../taux-horaire-brut-net/"><strong>Taux horaire brut en net</strong><span>Le net de l'heure et du mois</span></a>
+    <a href="../impot-2027/"><strong>Impôt 2027</strong><span>Barème, décote et quotient familial</span></a>
+    <a href="../cotisations-plateformes-2027/"><strong>Plateformes 2027</strong><span>Le virement après commission et Urssaf</span></a>
+    <a href="../micro-entrepreneur-2027/"><strong>Micro-entrepreneur 2027</strong><span>Ce qui change au 1er janvier</span></a>
+    <a href="../facturation-electronique-micro-entrepreneur/"><strong>Facturation électronique</strong><span>Dates et obligations 2026-2027</span></a>
+    <a href="../compte-pro-micro-entrepreneur/"><strong>Compte pro micro-entrepreneur</strong><span>Obligatoire ou pas, et quelle offre</span></a>
+    <a href="../salaire-auto-entrepreneur/"><strong>Salaire auto-entrepreneur</strong><span>Le net par mois et le maximum possible</span></a>
+  </div>
+</section><!--/seo:all-->
+<footer>
+  <span>Sources : <a href="https://www.urssaf.fr/" target="_blank" rel="noopener">Urssaf</a>, <a href="https://www.service-public.gouv.fr/" target="_blank" rel="noopener">Service-Public</a>, article 81 quater du Code général des impôts.</span>
+  <span>Estimation indicative. Aucune donnée saisie ne quitte votre navigateur.</span>
+<!--seo:legal--><span><a href="../confidentialite/">Confidentialité et cookies</a></span><!--/seo:legal-->
+</footer>
+</div>
+<script src="../assets/paie.js"></script>
+<script>
+var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+var pc=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
+function $(id){return document.getElementById(id)}
+function val(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function put(o){for(var k in o)$(k).textContent=o[k]}
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+function render(){
+  var t=val('taux'),a=val('h25'),b=val('h50'),r=heuresSup(t,a,b),h=a+b,tmi=parseFloat($('tmi').value),an=r.net*12;
+  var imp=r.brut*(1-0.9825*PAIE.csgD)*0.9*tmi;
+  put({net:eur2.format(r.net),netAn:eur.format(an)+' par an si vous en faites autant chaque mois',th:eur2.format(h?r.net/h:0),thB:h?'contre '+eur2.format(salairePrive(t*PAIE.h35,false).net/PAIE.h35)+' pour une heure normale':'',
+    r25:eur2.format(t*a*1.25),r50:eur2.format(t*b*1.5),rCsg:'− '+eur2.format(r.brut-r.net),rRet:eur2.format(0),rImp:eur2.format(imp),rNet:eur2.format(r.net)});
+  $('verdict').textContent=an>7500?'À ce rythme, vous dépassez 7 500 € nets sur l\'année : le surplus devient imposable.':'À ce rythme, vous restez sous la limite de 7 500 € nets par an : ces heures ne sont pas imposées.';
+}
+$('form').addEventListener('input',render);render();
+</script>
+</body>
+</html>

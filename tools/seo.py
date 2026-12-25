@@ -23,10 +23,15 @@ PAGES = {
     "versement-liberatoire-micro-entreprise/": ("Versement libératoire", "Faut-il choisir cette option ?", "guide"),
     "tjm/": ("Net selon le TJM", "Le revenu mensuel de 150 € à 800 € par jour", "guide"),
     "tjm-ht-ou-ttc/": ("TJM HT ou TTC", "Ce qu'il faut annoncer et facturer", "guide"),
-    "micro-bnc/": ("Micro-BNC 2026", "Le net et l'impôt en activité libérale", "guide"),
+    "micro-bnc/": ("Micro-BNC 2027", "Le net et l'impôt en activité libérale", "guide"),
     "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
-    "brut-net/": ("Brut en net par montant", "Tableau de 1 500 € à 5 000 € brut par mois", "guide"),
-    "smic-net/": ("SMIC net 2026", "Le montant au 1er décembre 2026", "guide"),
+    "brut-net/": ("Brut en net par montant", "Tableau de 1 500 € à 10 000 € brut par mois", "guide"),
+    "smic-net/": ("SMIC net 2027", "Temps plein, temps partiel et 39 heures", "guide"),
+    "taux-horaire-brut-net/": ("Taux horaire brut en net", "Le net de l'heure et du mois", "outil"),
+    "heures-supplementaires-net/": ("Heures supplémentaires", "Le net avec majoration et exonération", "outil"),
+    "impot-2027/": ("Impôt 2027", "Barème, décote et quotient familial", "outil"),
+    "cotisations-plateformes-2027/": ("Plateformes 2027", "Le virement après commission et Urssaf", "outil"),
+    "micro-entrepreneur-2027/": ("Micro-entrepreneur 2027", "Ce qui change au 1er janvier", "guide"),
     "facturation-electronique-micro-entrepreneur/": ("Facturation électronique", "Dates et obligations 2026-2027", "guide"),
     "compte-pro-micro-entrepreneur/": ("Compte pro micro-entrepreneur", "Obligatoire ou pas, et quelle offre", "guide"),
     "salaire-auto-entrepreneur/": ("Salaire auto-entrepreneur", "Le net par mois et le maximum possible", "guide"),
@@ -50,7 +55,7 @@ OFFRES = {  # marqueur dans la page -> partenaires affichés
     "offres-banque": ["shine", "qonto", "tide", "indy"],
     "offres-facturation": ["indy", "shine", "qonto", "fraispro"],
 }
-OUTILS_PAGES = ["revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
+OUTILS_PAGES = ["micro-entrepreneur-2027/", "cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "brut-net-auto-entrepreneur/",
                 "micro-bnc/", "versement-liberatoire-micro-entreprise/", "combien-facturer-freelance/", "net/"]
 
 
@@ -108,7 +113,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk
 
 # Simulateurs où le résultat parle d'une activité indépendante : une ligne partenaire juste sous la fiche,
 # au moment où le visiteur voit son net (c'est là qu'il se demande comment se lancer).
-AFF_PAGES = ["revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
+AFF_PAGES = ["cotisations-plateformes-2027/", "revenu-net-micro-entrepreneur/", "tarif-journalier-freelance/", "are-ou-arce/", "micro-bnc/"]
 
 
 def aff_html():
@@ -121,26 +126,24 @@ def aff_html():
 
 APPS = {
     "are-ou-arce/": "Simulateur ARE ou ARCE 2026",
-    "revenu-net-micro-entrepreneur/": "Simulateur de revenu net micro-entrepreneur 2026",
-    "tarif-journalier-freelance/": "Calculateur de tarif journalier freelance 2026",
-    "salaire-brut-net/": "Simulateur salaire brut en net 2026",
-    "micro-bnc/": "Simulateur micro-BNC 2026",
+    "revenu-net-micro-entrepreneur/": "Simulateur de revenu net micro-entrepreneur 2027",
+    "tarif-journalier-freelance/": "Calculateur de tarif journalier freelance 2027",
+    "salaire-brut-net/": "Simulateur salaire brut en net 2027",
+    "micro-bnc/": "Simulateur micro-BNC 2027",
+    "taux-horaire-brut-net/": "Convertisseur taux horaire brut en net 2027",
+    "heures-supplementaires-net/": "Calculateur d'heures supplémentaires net 2027",
+    "impot-2027/": "Simulateur impôt sur le revenu 2027",
+    "cotisations-plateformes-2027/": "Simulateur de virement des plateformes 2027",
 }
 
 
-MAJ = "2026-12-06"
-MAJ_TXT = "6 décembre 2026"
-# Pages mises à jour après la date générale : slug -> (date ISO, date en toutes lettres)
+MAJ = "2026-12-25"
+MAJ_TXT = "25 décembre 2026"
+# Pages non revues lors du passage aux barèmes 2027 : slug -> (date ISO, date en toutes lettres)
 MAJ_PAGES = {
-    "tarif-journalier-freelance/": ("2026-12-14", "14 décembre 2026"),
+    "are-ou-arce/": ("2026-12-06", "6 décembre 2026"),
     "facturation-electronique-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
-    "compte-pro-micro-entrepreneur/": ("2026-12-14", "14 décembre 2026"),
-    "salaire-auto-entrepreneur/": ("2026-12-17", "17 décembre 2026"),
-    "smic-net/": ("2026-12-19", "19 décembre 2026"),
-    "micro-bnc/": ("2026-12-19", "19 décembre 2026"),
-    "brut-net/": ("2026-12-19", "19 décembre 2026"),
 }
-MAJ_PAGES.update({f"brut-net/{m}-euros/": ("2026-12-19", "19 décembre 2026") for m in range(1500, 5001, 100)})
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
@@ -150,7 +153,7 @@ ANSWERS = {
          "<p><strong>L'ARCE</strong> vous verse en capital 60 % de vos droits au chômage restants (moins 3 % de participation aux retraites complémentaires), en deux fois : à la création puis six mois plus tard. "
          "<strong>Le maintien de l'ARE</strong> continue de vous verser votre allocation chaque mois, réduite de 70 % de votre revenu (chiffre d'affaires après abattement). "
          "L'ARCE convient si vous avez besoin d'argent pour lancer l'activité ou si vous visez vite un bon chiffre d'affaires ; le maintien de l'ARE protège mieux si vos revenus démarrent lentement.</p>"),
-    "revenu-net-micro-entrepreneur/": ("Combien reste-t-il net à un micro-entrepreneur en 2026 ?",
+    "revenu-net-micro-entrepreneur/": ("Combien reste-t-il net à un micro-entrepreneur en 2027 ?",
          "<p>Après cotisations sociales, formation professionnelle et versement libératoire, un micro-entrepreneur garde environ <strong>72 % de son chiffre d'affaires en activité libérale</strong>, <strong>77 % en prestation de services</strong> et <strong>87 % en vente de marchandises</strong>, avant ses frais professionnels.</p>"
          "<table class=\"answer-table\"><thead><tr><th>Activité</th><th>Prélèvements</th><th>Net pour 1 000 € encaissés</th></tr></thead><tbody>"
          "<tr><td>Libéral (BNC)</td><td>28 %</td><td>720 €</td></tr><tr><td>Services (BIC)</td><td>23 %</td><td>770 €</td></tr><tr><td>Vente</td><td>13,4 %</td><td>866 €</td></tr></tbody></table>"),
@@ -183,8 +186,8 @@ ANSWERS = {
          "<p>En général, <strong>oui si votre foyer est imposable</strong> (tranche à 11 % ou plus) : le versement libératoire coûte 1 % du chiffre d'affaires en vente, 1,7 % en services et 2,2 % en libéral, moins que l'impôt au barème dans la plupart des cas. "
          "<strong>Non si vous êtes non imposable</strong> : vous paieriez un impôt que vous ne devriez pas. L'option est réservée aux foyers sous un plafond de revenu fiscal de référence.</p>"),
     "salaire-brut-net/": ("Comment calculer son salaire net à partir du brut ?",
-         "<p>Retirez environ <strong>22 % du brut pour un salarié non-cadre</strong>, <strong>25 % pour un cadre</strong> et 15 à 17 % pour un fonctionnaire. "
-         "Exemple : <strong>2 500 € brut donnent environ 1 950 € net</strong> avant impôt pour un non-cadre, et 1 875 € pour un cadre. Le prélèvement à la source est ensuite retiré du net.</p>"),
+         "<p>Dans le privé, multipliez le brut par <strong>0,79</strong> : les cotisations légales prennent environ 20,8 % du salaire tant qu'il ne dépasse pas 4 075 € par mois. Retirez ensuite votre part de mutuelle. "
+         "Exemple : <strong>2 500 € brut donnent 1 979 € net</strong> avant impôt en 2027, que vous soyez cadre ou non-cadre à un euro près.</p>"),
     "facturation-electronique-micro-entrepreneur/": ("La facturation électronique est-elle obligatoire pour un micro-entrepreneur ?",
          "<p><strong>Oui.</strong> Depuis le <strong>1er septembre 2026</strong>, toute micro-entreprise doit pouvoir <strong>recevoir</strong> les factures électroniques de ses fournisseurs via une plateforme agréée, y compris en franchise de TVA. "
          "À partir du <strong>1er septembre 2027</strong>, elle devra aussi <strong>émettre</strong> ses factures aux clients professionnels en format électronique et transmettre ses données de vente (e-reporting).</p>"),
@@ -192,7 +195,7 @@ ANSWERS = {
          "<p><strong>Non, une offre bancaire « pro » n'est pas obligatoire.</strong> Un <strong>compte dédié</strong> à l'activité (qui peut être un second compte personnel) devient obligatoire quand le chiffre d'affaires dépasse <strong>10 000 € pendant 2 années civiles consécutives</strong>. "
          "Pour une activité commerciale (vente, achat-revente), le compte dédié est obligatoire dès le départ.</p>"),
     "net/": ("Combien reste-t-il net selon le chiffre d'affaires ?",
-         "<p>Pour <strong>1 000 € de chiffre d'affaires mensuel</strong>, un micro-entrepreneur garde environ <strong>720 € en activité libérale</strong>, <strong>770 € en prestation de services</strong> et <strong>866 € en vente de marchandises</strong>, après cotisations, formation et versement libératoire (barèmes 2026). Les tableaux ci-dessous donnent le résultat de 500 € à 7 000 € par mois.</p>"),
+         "<p>Pour <strong>1 000 € de chiffre d'affaires mensuel</strong>, un micro-entrepreneur garde environ <strong>720 € en activité libérale</strong>, <strong>770 € en prestation de services</strong> et <strong>866 € en vente de marchandises</strong>, après cotisations, formation et versement libératoire (barèmes 2027). Les tableaux ci-dessous donnent le résultat de 500 € à 7 000 € par mois.</p>"),
 }
 
 
@@ -238,14 +241,17 @@ def process(path):
     h1 = re.sub("<[^>]+>", "", h1.group(1)) if h1 else title
     h1 = h1.replace("\u00a0", " ").split(" : ")[0]  # libellé court pour le fil d'Ariane
 
+    # Espace insécable devant « : ? ! » dans le titre et le chapeau (évite un « : » seul en début de ligne)
+    html = re.sub(r'(<h1>.*?</h1>|<p class="lead">.*?</p>)', lambda m: re.sub(r" (?=[:?!»])", "\u00a0", m.group(0)), html, flags=re.S)
+
     # 00. Normalisations du gabarit (refonte bulletin de paie) : polices allégées, pas d'étiquette au-dessus du titre
     html = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">', FONTS, html)
     html = re.sub(r'\s*<span class="tag">.*?</span>', "", html)
     if '<div class="results" aria-live="polite">' in html:
-        html = put(html, "sheet", '<div class="sheet-head"><strong>Détail du calcul</strong><span>' + ("Règles France Travail 2026" if slug == "are-ou-arce/" else "Barèmes Urssaf 2026") + '</span></div>',
+        html = put(html, "sheet", '<div class="sheet-head"><strong>Détail du calcul</strong><span>' + ("Règles France Travail 2026" if slug == "are-ou-arce/" else "Barème de l'impôt 2027" if slug == "impot-2027/" else "Barèmes 2027") + '</span></div>',
                    '<div class="results" aria-live="polite">', before=False)
     if slug in AFF_PAGES:
-        html = put(html, "aff", aff_html(), '<p class="note">Estimation' if '<p class="note">Estimation' in html else '<p class="note">Montants bruts')
+        html = put(html, "aff", aff_html(), next((a for a in ('<p class="note">Estimation', '<p class="note">Montants bruts') if a in html), '<p class="note">Les cotisations se calculent'))
 
     # 0a. Balises Open Graph / Twitter (aperçu des liens partagés)
     dm = re.search(r'<meta name="description" content="([^"]*)"', html)
@@ -309,7 +315,7 @@ def process(path):
     if slug == "confidentialite/":
         html = re.sub(r"<!--seo:maj-->.*?<!--/seo:maj-->\n?", "", html, flags=re.S)
     else:
-        html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time> avec les barèmes Urssaf 2026</p>', "</header>")
+        html = put(html, "maj", f'<p class="maj">Mis à jour le <time datetime="{maj}">{maj_txt}</time>{", barèmes 2027" if slug not in MAJ_PAGES else ""}</p>', "</header>")
 
     # 3 ter. Réponse courte sous le titre
     if slug in ANSWERS:
