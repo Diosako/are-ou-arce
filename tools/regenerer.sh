@@ -9,6 +9,7 @@ python3 tools/build_net_en_brut_pages.py
 python3 tools/build_micro_pages.py
 python3 tools/build_facture_pages.py
 python3 tools/build_site_pages.py
+python3 tools/build_augmentation.py
 python3 tools/build_reference_pages.py
 python3 tools/build_rubriques.py
 python3 tools/seo.py

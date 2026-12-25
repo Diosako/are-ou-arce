@@ -58,3 +58,15 @@ for a, l in zip([1500, 1897.35, 2500, 3400, 3700, 5000, 20000], all_):
 for x, v in zip([([1501.94], 0, 0, 0, 0, 0), ([1501.94], 0, 1, 1, 0, 1), ([1400, 900], 1, 2, 0, 148, 0), ([1800], 1, 3, 0, 0, 1), ([500], 0, 0, 0, 0, 0), ([2400], 0, 0, 0, 0, 0)], pas):
     assert abs(v - B.prime_activite(x[0], bool(x[1]), x[2], bool(x[3]), x[4], bool(x[5]))) < 0.01, x
 print("ok paie.js = bareme.py sur", len(bruts) * 5 + len(foyers) + 1 + 25 + 14 + 6, "cas")
+
+# augmentation : étude moicombien.fr (barèmes 2026, célibataire non cadre), paliers inchangés par les barèmes 2027
+for b, gain in ((2300, 35.57), (2500, 35.57), (3000, 67.36), (3600, 57.00)):
+    ok(f"gardé sur 100 € d'augmentation à {b} € brut", B.augmentation(b), gain, 0.1)
+cas = [(b, ca, co, e, cj, au, lo) for b in (1500, 1897.35, 2300, 2700, 3400, 5000, 9000) for ca, co, e, cj, au, lo in
+       ((0, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 1), (0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 1, 2, 1900, 150, 0), (0, 1, 3, 2600, 0, 1))]
+js = f"const p=require('{R}/assets/paie.js');console.log(JSON.stringify({json.dumps(cas)}.map(x=>p.disponible(x[0],{{cadre:!!x[1],couple:!!x[2],enfants:x[3],conjoint:x[4],autres:x[5],logement:!!x[6]}}).reste)))"
+for x, v in zip(cas, json.loads(subprocess.check_output(["node", "-e", js]))):
+    assert abs(v - B.disponible(x[0], bool(x[1]), bool(x[2]), x[3], x[4], x[5], bool(x[6]))["reste"]) < 0.01, x
+h = json.loads(subprocess.check_output(["node", "-e", f"const p=require('{R}/assets/paie.js');console.log(p.haussePour(2300,100,{{enfants:0}}))"]))
+assert abs(B.augmentation(2300, h) - 100) < 0.01, h
+print("ok revenu disponible sur", len(cas), "foyers")

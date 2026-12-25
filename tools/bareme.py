@@ -146,6 +146,21 @@ def prime_activite(revenus, couple=False, enfants=0, isole=False, autres=0, loge
     return m if m >= PA_MIN else 0
 
 
+# ------------------------------------------------ revenu disponible et augmentation
+def disponible(brut, cadre=False, couple=False, enfants=0, brut_conjoint=0, autres=0, logement=False):
+    """Ce qui reste au foyer chaque mois : nets + prime d'activité − impôt (abattement de 10 %). Un parent seul est compté comme parent isolé pour l'impôt."""
+    fiches = [prive(b, c) for b, c in ((brut, cadre), (brut_conjoint if couple else 0, False)) if b > 0]
+    nets = [f["net"] for f in fiches]
+    imp = impot(sum(f["imposable"] for f in fiches) * 12 * 0.9, couple, enfants, not couple and enfants > 0)["net"] / 12
+    pa = prime_activite(nets, couple, enfants, False, autres, logement)
+    return dict(net=sum(nets), impot=imp, prime=pa, reste=sum(nets) - imp + pa)
+
+
+def augmentation(brut, hausse=100, **k):
+    """Ce que le foyer garde d'une hausse de salaire brut mensuel."""
+    return disponible(brut + hausse, **k)["reste"] - disponible(brut, **k)["reste"]
+
+
 # ------------------------------------------------ allocation chômage (ARE)
 ARE_FIXE, ARE_MIN, ARE_SEUIL_CSG, ARE_DEGR = 13.18, 32.13, 61.0, 92.57
 SJR_MAX = 4 * PMSS * 12 / 365

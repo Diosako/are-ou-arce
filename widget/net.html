@@ -122,6 +122,21 @@ function primeActivite(revenus, couple, enfants, isole, autres, logement) {
   var res = pro + autres + log, m = f + PA.taux * pro + bonus - Math.max(res, f);
   return {forfait: f, part: PA.taux * pro, bonus: bonus, ressources: Math.max(res, f), logement: log, montant: pro > 0 && m >= PA.min ? m : 0};
 }
+/* Ce qui reste au foyer chaque mois : nets + prime d'activité − impôt (abattement de 10 %) */
+function disponible(brut, o) {
+  var f = [salairePrive(brut, o.cadre)], somme = function (k) { return f.reduce(function (a, x) { return a + x[k]; }, 0); };
+  if (brut <= 0) f = [];
+  if (o.couple && o.conjoint > 0) f.push(salairePrive(o.conjoint, false));
+  var net = somme("net"), imp = impotRevenu(somme("imposable") * 12 * 0.9, o.couple, o.enfants, !o.couple && o.enfants > 0).net / 12;
+  var pa = primeActivite(f.map(function (x) { return x.net; }), o.couple, o.enfants, false, o.autres || 0, o.logement).montant;
+  return {net: net, impot: imp, prime: pa, reste: net - imp + pa};
+}
+/* Hausse de brut nécessaire pour garder un montant donné en plus chaque mois */
+function haussePour(brut, gain, o) {
+  var lo = 0, hi = gain * 6 + 500, base = disponible(brut, o).reste;
+  for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (disponible(brut + m, o).reste - base < gain) lo = m; else hi = m; }
+  return hi;
+}
 /* Allocation chômage (ARE), salaire stable à temps plein */
 var ARE = {fixe: 13.18, min: 32.13, seuilCsg: 61, degr: 92.57};
 function arrondi(x) { return Math.round((x + 1e-9) * 100) / 100; }
@@ -135,7 +150,7 @@ function dureeChomage(mois, age, rupture) {
   var d = Math.max(182, Math.ceil(mois * 365 / 12 * 0.75 - 1e-9));
   return Math.min(d, rupture ? (age < 55 ? 456 : 624) : (age < 55 ? 548 : age < 57 ? 685 : 822));
 }
-if (typeof module !== "undefined") module.exports = {PAIE: PAIE, salairePrive: salairePrive, salaireTitulaire: salaireTitulaire, brutDepuisNet: brutDepuisNet, heuresSup: heuresSup, impotRevenu: impotRevenu, salaireAnnuel: salaireAnnuel, primeNette: primeNette, precarite: precarite, paForfait: paForfait, primeActivite: primeActivite, allocation: allocation, dureeChomage: dureeChomage};
+if (typeof module !== "undefined") module.exports = {PAIE: PAIE, salairePrive: salairePrive, salaireTitulaire: salaireTitulaire, brutDepuisNet: brutDepuisNet, heuresSup: heuresSup, impotRevenu: impotRevenu, salaireAnnuel: salaireAnnuel, primeNette: primeNette, precarite: precarite, paForfait: paForfait, primeActivite: primeActivite, allocation: allocation, disponible: disponible, haussePour: haussePour, dureeChomage: dureeChomage};
 /* Barèmes micro-entrepreneur 2027 (inchangés par rapport à 2026) partagés par les simulateurs */
 var MICRO = {
   activites: {

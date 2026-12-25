@@ -43,6 +43,7 @@ PAGES = {
     "brut-net/": ("Brut en net par montant", "Tableau de 1 500 € à 10 000 € brut par mois", "guide"),
     "net-en-brut/": ("Net en brut", "Le brut à demander pour le net voulu", "outil"),
     "brut-annuel/": ("Salaire annuel brut en net", "De 23 à 120 k€, sur 12, 13 ou 14 mois", "outil"),
+    "augmentation-net/": ("Augmentation : le gain réel", "Après cotisations, impôt et prime d'activité", "outil"),
     "smic-net/": ("SMIC net 2027", "Temps plein, temps partiel et 39 heures", "guide"),
     "prime-brut-net/": ("Prime brute en net", "13e mois, prime exceptionnelle, prime Macron", "outil"),
     "salaire-interim-net/": ("Salaire intérim net", "Avec IFM et congés payés", "outil"),
@@ -179,6 +180,7 @@ APPS = {
     "prime-brut-net/": "Simulateur prime brute en net 2027",
     "salaire-interim-net/": "Simulateur salaire intérim net 2027",
     "prime-precarite-cdd/": "Calculateur de prime de précarité CDD 2027",
+    "augmentation-net/": "Simulateur d'augmentation de salaire 2027",
     "prime-activite/": "Simulateur de prime d'activité 2027",
     "allocation-chomage/": "Simulateur d'allocation chômage 2027",
     "facture-auto-entrepreneur/": "Générateur de facture auto-entrepreneur 2027",
@@ -200,6 +202,8 @@ MAJ_PAGES = {
 
 # Réponse courte placée juste sous le titre : format visé par l'encadré « position zéro » de Google et par les réponses IA.
 ANSWERS = {
+    "augmentation-net/": ("Combien reste-t-il d'une augmentation ?",
+         "<p>Sur 100 € brut d'augmentation, une personne seule garde environ <strong>67 € au SMIC</strong>, <strong>36 € entre 2 200 € et 2 600 € brut</strong> par mois et 67 € à 3 000 €, une fois retirés les cotisations, l'impôt et la baisse de la prime d'activité. Aide au logement non comptée.</p>"),
     "net-en-brut/": ("Comment passer du net au brut ?",
          "<p>Dans le privé, divisez le net avant impôt par <strong>0,79</strong> tant que le brut ne dépasse pas 4 075 € par mois. Pour 2 000 € net : 2 000 ÷ 0,7916 = <strong>2 527 € brut par mois</strong>, soit 30 318 € brut par an. Pour un fonctionnaire titulaire, il faut environ 2 476 € brut.</p>"),
     "acre-auto-entrepreneur/": ("Que donne l'ACRE en 2027 ?",

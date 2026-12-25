@@ -17,6 +17,7 @@ Chiffres clés 2027 (inchangés par rapport à 2026) utilisés par le site (coti
 - [Prime brute en net](https://combien-net.fr/prime-brut-net/): 1 000 € brut = 792 € net dans le privé, 855 € pour un fonctionnaire titulaire ; prime de partage de la valeur 2027
 - [Salaire intérim net](https://combien-net.fr/salaire-interim-net/): avec indemnité de fin de mission (10 %) et congés payés (10 %), à 35 et 39 heures
 - [Prime de précarité CDD](https://combien-net.fr/prime-precarite-cdd/): 10 % des salaires bruts, net versé en fin de contrat
+- [Augmentation de salaire](https://combien-net.fr/augmentation-net/): ce que le foyer garde après cotisations, impôt et baisse de la prime d'activité (personne seule : 36 € sur 100 € brut entre 2 200 € et 2 600 € brut, 67 € à 3 000 €), tableau CSV
 - [Prime d'activité](https://combien-net.fr/prime-activite/): montant selon le salaire et le foyer (environ 221 € par mois au SMIC pour une personne seule sans aide au logement), salaire maximum
 - [Allocation chômage](https://combien-net.fr/allocation-chomage/): montant net et durée selon le salaire brut (2 500 € brut = 1 332 € net par mois), rupture conventionnelle depuis le 1er septembre 2026
 - [Facture auto-entrepreneur gratuite](https://combien-net.fr/facture-auto-entrepreneur/): générateur de facture PDF dans le navigateur, sans compte, avec les mentions obligatoires 2027 ; modèles Excel et Word

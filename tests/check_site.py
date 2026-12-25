@@ -69,6 +69,8 @@ with sync_playwright() as pw:
               ("salaire-interim-net/", [("taux", 13)], ["rI", "rC", "rT", "net"]),
               ("salaire-interim-net/", [("taux", 12.51), ("h25", 17.33)], ["rT", "net"]),
               ("prime-precarite-cdd/", [("sal", 2000), ("mois", 6), ("jours", 5)], ["net", "rC", "rN"]),
+              ("augmentation-net/", [], ["garde", "gardeS", "pour", "rC", "rI", "rP", "rG", "verdict"]),
+              ("augmentation-net/", [("brut", 3000), ("aug", 5), ("unite", "p"), ("sit", "c"), ("conj", 1900), ("enf", "2"), ("cadre", True)], ["garde", "pour", "rP", "verdict"]),
               ("prime-activite/", [("n1", 1501.94)], ["pa", "tot"]),
               ("prime-activite/", [("sit", "c"), ("enf", "2"), ("n1", 1400), ("n2", 900), ("autres", 148)], ["pa", "rF", "rR"]),
               ("allocation-chomage/", [("sal", 3000)], ["net", "dur", "rJ"]),
