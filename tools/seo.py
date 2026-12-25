@@ -3,11 +3,24 @@
 À relancer après build_net_pages.py ou build_guide.py :  python3 tools/seo.py
 Le script est idempotent : il remplace ce qu'il a déjà inséré (entre les marqueurs <!--seo:...-->).
 """
+import hashlib
 import json
 import pathlib
 import re
 
 from rubriques import POPULAIRES, RUB, rubrique
+
+_VUES = {}
+
+
+def empreinte(nom):
+    """Numéro de version d'un fichier : change avec son contenu, pour que le navigateur ne garde pas l'ancien en cache."""
+    if nom not in _VUES:
+        d = pathlib.Path(__file__).resolve().parent.parent / "assets"
+        brut = (d / nom).read_bytes() + ((d / "recherche.js").read_bytes() if nom == "site.js" else b"")
+        _VUES[nom] = hashlib.sha1(brut).hexdigest()[:8]
+    return _VUES[nom]
+
 
 BASE = "https://combien-net.fr/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -382,7 +395,7 @@ def process(path):
     ici = rubrique(slug) if slug else None
     nav = (f'<div class="tete"><div class="in"><a class="brand" href="{rel(depth, "")}">combien-<b>net</b>.fr</a><nav class="menu" aria-label="Navigation principale">'
            + "".join(f'<a href="{rel(depth, r)}"{" aria-current=\"true\"" if r == ici else ""}>{d["menu"]}</a>' for r, d in RUB.items())
-           + f'</nav><a class="chercher" href="{rel(depth, "")}#outils"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>Rechercher</a></div></div>')
+           + f'</nav><a class="chercher" href="{rel(depth, "")}#outils"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>Rechercher</a></div></div>')
     html = html.replace('<div class="wrap">', block("nav", nav) + '\n<div class="wrap">', 1)
     html = put(html, "js", f'<script defer src="{rel(depth, "")}assets/site.js"></script>', "</head>")
 
@@ -486,6 +499,7 @@ def process(path):
             + "<div><h2>Le site</h2>" + ul([("a-propos/", "À propos"), ("contact/", "Contact"), ("confidentialite/", "Confidentialité et cookies")]) + "</div></div></div>")
     html = re.sub(r"</footer>\s*</div>\n?", lambda m: "</footer>\n</div>\n" + block("pied", pied) + "\n", html, count=1)
 
+    html = re.sub(r'(assets/)([\w-]+\.(?:css|js))(?:\?v=\w+)?(?=")', lambda m: m.group(1) + m.group(2) + "?v=" + empreinte(m.group(2)), html)
     path.write_text(typo(html), encoding="utf-8")
     return True
 

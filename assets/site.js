@@ -6,7 +6,7 @@
   var charge;
   function donnees(cb) {
     if (window.RECHERCHE) return cb(window.RECHERCHE);
-    if (!charge) { charge = []; var s = document.createElement("script"); s.src = base + "assets/recherche.js"; s.onload = function () { charge.forEach(function (f) { f(window.RECHERCHE); }); }; document.head.appendChild(s); }
+    if (!charge) { charge = []; var s = document.createElement("script"); s.src = base + "assets/recherche.js" + (me.src.match(/\?.*$/) || [""])[0]; s.onload = function () { charge.forEach(function (f) { f(window.RECHERCHE); }); }; document.head.appendChild(s); }
     charge.push(cb);
   }
   /* « 2000 net », « 35k », « 35 000 € brut par an » : pages du montant le plus proche */
