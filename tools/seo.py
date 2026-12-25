@@ -30,13 +30,13 @@ PAGES = {
     "are-ou-arce/": ("ARE ou ARCE", "Capital ARCE ou maintien de l'ARE à la création", "outil"),
     "revenu-net-micro-entrepreneur/": ("Revenu net micro-entrepreneur", "Ce qu'il reste après cotisations et impôt", "outil"),
     "tarif-journalier-freelance/": ("Tarif journalier (TJM)", "Le prix par jour à facturer pour votre revenu visé", "outil"),
-    "net/": ("Net selon le chiffre d'affaires", "Tableaux de 500 € à 7 000 € par mois", "guide"),
+    "net/": ("Net selon le chiffre d'affaires", "Tableaux de 500 € à 10 000 € par mois", "guide"),
     "brut-net-auto-entrepreneur/": ("Brut / net auto-entrepreneur", "Du chiffre d'affaires au revenu net", "guide"),
     "taux-horaire-freelance/": ("Taux horaire freelance", "Calculer son prix de l'heure", "guide"),
     "combien-facturer-freelance/": ("Combien facturer en freelance", "La méthode en 4 étapes", "guide"),
     "jours-factures-freelance/": ("Jours facturés par an", "Combien de jours facturables réellement", "guide"),
     "versement-liberatoire-micro-entreprise/": ("Versement libératoire", "Faut-il choisir cette option ?", "guide"),
-    "tjm/": ("Net selon le TJM", "Le revenu mensuel de 150 € à 800 € par jour", "guide"),
+    "tjm/": ("Net selon le TJM", "Le revenu mensuel de 150 € à 1 000 € par jour", "guide"),
     "tjm-ht-ou-ttc/": ("TJM HT ou TTC", "Ce qu'il faut annoncer et facturer", "guide"),
     "micro-bnc/": ("Micro-BNC 2027", "Le net et l'impôt en activité libérale", "guide"),
     "salaire-brut-net/": ("Salaire brut en net", "Non-cadre, cadre, fonction publique", "outil"),
@@ -52,6 +52,7 @@ PAGES = {
     "taux-horaire-brut-net/": ("Taux horaire brut en net", "Le net de l'heure et du mois", "outil"),
     "heures-supplementaires-net/": ("Heures supplémentaires", "Le net avec majoration et exonération", "outil"),
     "impot-2027/": ("Impôt 2027", "Barème, décote et quotient familial", "outil"),
+    "baremes-2027/": ("Barèmes 2027", "SMIC, cotisations, impôt, TVA : tout sur une page", "guide"),
     "cotisations-plateformes-2027/": ("Plateformes 2027", "Le virement après commission et Urssaf", "outil"),
     "uber-eats-urssaf-2027/": ("Uber Eats et Urssaf 2027", "Le virement et le revenu de l'heure", "outil"),
     "malt-urssaf-2027/": ("Malt et Urssaf 2027", "Le virement après commission et cotisations", "outil"),
@@ -190,7 +191,7 @@ FICHES = {"are-ou-arce/": "Règles France Travail 2027", "impot-2027/": "Barème
 
 MAJ = "2026-12-25"
 SANS_BAREME = ("facture-auto-entrepreneur/", "devis-auto-entrepreneur/", "logiciel-facturation-gratuit-auto-entrepreneur/", "facturation-electronique-micro-entrepreneur/", "compte-pro-micro-entrepreneur/", "tva-non-applicable-cibs/")
-SITE = ("confidentialite/", "a-propos/", "contact/")  # pages sans barème ni maillage
+SITE = ("confidentialite/", "a-propos/", "contact/", "integrer/")  # pages sans barème ni maillage
 MAJ_TXT = "25 décembre 2026"
 # Pages non revues lors du passage aux barèmes 2027 : slug -> (date ISO, date en toutes lettres)
 MAJ_PAGES = {
@@ -241,7 +242,7 @@ ANSWERS = {
          "<tr><td>2 500 €</td><td>216 €</td><td>231 €</td></tr>"
          "<tr><td>3 000 €</td><td>260 €</td><td>278 €</td></tr>"
          "<tr><td>4 000 €</td><td>346 €</td><td>370 €</td></tr></tbody></table></div>"
-         "<p>Vous connaissez déjà votre tarif ? Les tableaux <a href=\"../tjm/\">net mensuel selon le TJM</a> donnent le résultat de 150 € à 800 € par jour.</p>"),
+         "<p>Vous connaissez déjà votre tarif ? Les tableaux <a href=\"../tjm/\">net mensuel selon le TJM</a> donnent le résultat de 150 € à 1 000 € par jour.</p>"),
     "taux-horaire-freelance/": ("Comment calculer son taux horaire en freelance ?",
          "<p>Calculez d'abord votre tarif journalier, puis divisez-le par le nombre d'heures facturées dans une journée (souvent 7). "
          "Exemple : 2 000 € net visés par mois en prestation de services, 180 jours facturés par an, donnent un TJM d'environ 173 €, soit <strong>un taux horaire d'environ 25 €</strong>.</p>"),
@@ -504,7 +505,7 @@ def process(path):
     pied = ('<div class="pied"><div class="in"><div class="mot"><a class="brand" href="' + rel(depth, "") + '">combien-<b>net</b>.fr</a><p>Site indépendant, sans lien avec l\'administration. Estimations indicatives, calculées dans votre navigateur.</p></div>'
             + "<div><h2>Rubriques</h2>" + ul([(r, d["nom"]) for r, d in RUB.items()]) + "</div>"
             + "<div><h2>Les plus utiles</h2>" + ul([(p, PAGES[p][0]) for p in POPULAIRES]) + "</div>"
-            + "<div><h2>Le site</h2>" + ul([("a-propos/", "À propos"), ("contact/", "Contact"), ("confidentialite/", "Confidentialité et cookies")]) + "</div></div></div>")
+            + "<div><h2>Le site</h2>" + ul([("baremes-2027/", "Barèmes 2027"), ("integrer/", "Simulateur pour votre site"), ("a-propos/", "À propos"), ("contact/", "Contact"), ("confidentialite/", "Confidentialité et cookies")]) + "</div></div></div>")
     html = re.sub(r"</footer>\s*</div>\n?", lambda m: "</footer>\n</div>\n" + block("pied", pied) + "\n", html, count=1)
 
     html = re.sub(r'(assets/)([\w-]+\.(?:css|js))(?:\?v=\w+)?(?=")', lambda m: m.group(1) + m.group(2) + "?v=" + empreinte(m.group(2)), html)

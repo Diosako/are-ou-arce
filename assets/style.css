@@ -269,3 +269,5 @@ footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:
 @media print{.tete,.pied,.sommaire,.cta,.outils,.rappel{display:none}}
 
 .contenu>.aff{padding-left:0;padding-right:0}
+
+.code{display:grid;gap:12px;justify-items:start}.code pre{margin:0;width:100%;padding:14px 16px;white-space:pre-wrap;word-break:break-all;background:var(--band);border-radius:10px;font-size:14px}

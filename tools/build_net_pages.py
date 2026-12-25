@@ -33,7 +33,7 @@ PROFILS = {
     ),
 }
 LASTMOD = "2026-12-25"
-MONTANTS = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000]
+MONTANTS = [500, 800, 1000, 1200, 1500, 1800, 2000, 2200, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 8000, 10000]
 # Montants retirés le 26/11/2026 (pages trop proches de leurs voisines) -> redirigés vers le montant le plus proche
 RETIRES = {}  # 2500/3500/6000 restaurés le 26/11/2026 : certaines étaient déjà indexées
 
@@ -248,9 +248,8 @@ def plafond_txt(an, a):
 def autres(ca, key):
     a = ACTS[key]
     out = []
-    for m in MONTANTS:
-        if m == ca:
-            continue
+    proches = sorted(sorted((m for m in MONTANTS if m != ca), key=lambda m: abs(MONTANTS.index(m) - MONTANTS.index(ca)))[:8])
+    for m in proches:
         out.append(f'    <div class="row"><a href="../{slug(m, key)}/">{eur(m)} en {a["nom"]}</a><span>{eur(calc(m, a)["net"])} net</span></div>')
     return "\n".join(out)
 
@@ -276,6 +275,15 @@ def hub():
   <div class="rows">
 {rows}
   </div>
+</section>
+"""
+    lignes = "".join(f"<tr><td>{eur(c)}</td>" + "".join(f"<td>{eur(calc(c / 12, ACTS[k])['net'] * 12) if c <= ACTS[k]['plafond'] else 'plafond dépassé'}</td>" for k in ("vente", "prestation-de-services", "activite-liberale")) + "</tr>"
+                     for c in (5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 50000, 60000, 70000, 80000, 100000, 150000, 200000))
+    h += f"""
+<section>
+  <h2>Et sur une année entière ?</h2>
+  <div class="table-wrap"><table class="answer-table"><thead><tr><th>Chiffre d'affaires annuel</th><th>Vente</th><th>Services</th><th>Libéral</th></tr></thead><tbody>{lignes}</tbody></table></div>
+  <p>Net par an après cotisations, formation et versement libératoire, avant vos frais et sans l'ACRE. En vente, retirez aussi le prix d'achat de vos marchandises.</p>
 </section>
 """
     h += """

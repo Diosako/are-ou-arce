@@ -36,7 +36,8 @@ def main():
             "montants": [dict(id="bn", titre="% brut par mois en net", desc="Net mensuel et annuel, cadre ou non", url="brut-net/%-euros/", valeurs=val("brut-net")),
                          dict(id="nb", titre="% net par mois en brut", desc="Le salaire à demander", url="net-en-brut/%-euros/", valeurs=val("net-en-brut")),
                          dict(id="an", titre="% brut par an en net", desc="Net par mois, sur 12 ou 13 mois", url="brut-annuel/%-euros/", valeurs=val("brut-annuel")),
-                         dict(id="tjm", titre="Tarif de % par jour", desc="Le revenu net du freelance", url="tjm/%-euros/", valeurs=val("tjm"))]}
+                         dict(id="tjm", titre="Tarif de % par jour", desc="Le revenu net du freelance", url="tjm/%-euros/", valeurs=val("tjm")),
+                         dict(id="ca", titre="% de chiffre d'affaires par mois", desc="Ce qu'il reste en services, vente et libéral", url="net/%-euros-prestation-de-services/", valeurs=sorted({int(re.match(r"\d+", x.name).group()) for x in (R / "net").iterdir() if x.is_dir()}))]}
     (R / "assets/recherche.js").write_text("window.RECHERCHE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(len(RUB), "rubriques, accueil et recherche générés")
 

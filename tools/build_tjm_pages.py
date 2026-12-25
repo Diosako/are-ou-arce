@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from build_net_pages import ACTS, calc, eur, pct, HEAD, FOOT, BASE, ROOT  # noqa: E402
 
 LASTMOD = "2026-12-25"
-TJMS = [150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800]
+TJMS = [150, 180, 200, 250, 280, 300, 320, 350, 380, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900, 1000]
 # Rythmes : 45 semaines facturables (7 semaines sans facturation), comme sur le reste du site
 RYTHMES = [(3, 135), (4, 180), (5, 225)]
 KEYS = ["prestation-de-services", "activite-liberale"]
@@ -85,7 +85,7 @@ def page(tjm):
 
     voisins = "\n".join(
         f'    <div class="row"><a href="../{t}-euros/">TJM {eur(t)}</a><span>{eur(mois(t, 180, s)[1]["net"])} net / mois</span></div>'
-        for t in TJMS if t != tjm)
+        for t in sorted(sorted((x for x in TJMS if x != tjm), key=lambda x: abs(TJMS.index(x) - TJMS.index(tjm)))[:8]))
 
     faq = [
         (f"Combien gagne un freelance à {tjm} € par jour ?",
@@ -159,7 +159,7 @@ def page(tjm):
 def hub():
     s = ACTS["prestation-de-services"]
     title = "TJM freelance : combien net par mois selon votre tarif (2027)"
-    desc = "Tableau 2027 du revenu net mensuel d'un freelance en micro-entreprise selon son TJM, de 150 € à 800 € par jour, à 3, 4 ou 5 jours facturés par semaine."
+    desc = "Tableau 2027 du revenu net mensuel d'un freelance en micro-entreprise selon son TJM, de 150 € à 1 000 € par jour, à 3, 4 ou 5 jours facturés par semaine."
     h = HEAD.format(title=title, desc=desc, canon=f"{BASE}tjm/", rel="../")
     rows = "\n".join(
         f'    <div class="row"><a href="{t}-euros/">TJM de {eur(t)}</a><span>{eur(mois(t, 135, s)[1]["net"])} · <strong>{eur(mois(t, 180, s)[1]["net"])}</strong> · {eur(mois(t, 225, s)[1]["net"])}</span></div>'

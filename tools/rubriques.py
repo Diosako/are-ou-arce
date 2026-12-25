@@ -5,7 +5,7 @@ RUB = {
         vedettes=["salaire-brut-net/", "net-en-brut/", "brut-annuel/", "smic-net/"],
         groupes=[("Convertir un salaire", ["salaire-brut-net/", "net-en-brut/", "brut-annuel/", "taux-horaire-brut-net/", "smic-net/", "brut-net/"]),
                  ("Primes et heures en plus", ["prime-brut-net/", "heures-supplementaires-net/"]),
-                 ("Intérim et fin de contrat", ["salaire-interim-net/", "prime-precarite-cdd/"]), ("Impôt", ["impot-2027/"])]),
+                 ("Intérim et fin de contrat", ["salaire-interim-net/", "prime-precarite-cdd/"]), ("Impôt et barèmes", ["impot-2027/", "baremes-2027/"])]),
     "auto-entrepreneur/": dict(menu="Auto-entrepreneur", nom="Auto-entrepreneur", h1="Auto-entrepreneur : calculer ce qu'il vous reste", lead="Cotisations, impôt, ACRE, plafonds et plateformes, avec les règles de 2027.",
         title="Simulateurs auto-entrepreneur 2027 : net, ACRE, plafonds", desc="Tous les calculs de l'auto-entrepreneur en 2027 : revenu net, cotisations, ACRE, plafond, versement libératoire, prélèvement Uber Eats et Malt.",
         vedettes=["revenu-net-micro-entrepreneur/", "acre-auto-entrepreneur/", "plafond-auto-entrepreneur/", "micro-entrepreneur-2027/"],
@@ -28,6 +28,7 @@ RUB = {
 }
 POPULAIRES = ["salaire-brut-net/", "net-en-brut/", "revenu-net-micro-entrepreneur/", "facture-auto-entrepreneur/", "prime-activite/", "allocation-chomage/"]
 MOTS = {  # synonymes pour la recherche
+    "baremes-2027/": "taux plafond securite sociale pmss smic urssaf cotisations bareme tableau",
     "salaire-brut-net/": "paie fiche de paie cadre non cadre fonctionnaire cotisations mutuelle", "net-en-brut/": "convertir negociation embauche demander salaire", "brut-annuel/": "k€ par an 13e mois treizieme embauche",
     "smic-net/": "salaire minimum temps partiel 20h 24h 30h 35h 39h", "prime-brut-net/": "13e mois treizieme ppv partage valeur macron exceptionnelle bonus", "heures-supplementaires-net/": "heures sup majoration 25 50",
     "taux-horaire-brut-net/": "heure horaire", "salaire-interim-net/": "ifm iccp mission interimaire agence", "prime-precarite-cdd/": "fin de contrat indemnite conges", "impot-2027/": "impots revenu tranches bareme quotient familial decote",

@@ -14,11 +14,11 @@
     var m = /(\d[\d\s.\u202f\u00a0]*)(?:,\d+)?\s*(k)?/.exec(q); if (!m) return [];
     var n = parseInt(m[1].replace(/\D/g, ""), 10) * (m[2] ? 1000 : 1), out = [];
     if (/^20[23]\d$/.test(String(n)) && !/€|euro|net|brut/.test(q)) return [];
-    var veut = {net: /\bnet\b/.test(q), an: /\ban|annuel|\bk\b/.test(q) || !!m[2], tjm: /tjm|jour/.test(q)};
+    var veut = {net: /\bnet\b/.test(q), an: /\ban|annuel|\bk\b/.test(q) || !!m[2], tjm: /tjm|jour/.test(q), ca: /chiffre|\bca\b|auto|micro|entrepreneur|encaiss/.test(q)};
     D.montants.forEach(function (f) {
       var a = f.valeurs, v = a.reduce(function (x, y) { return Math.abs(y - n) < Math.abs(x - n) ? y : x; });
       if (n < a[0] * .95 || n > a[a.length - 1] * 1.05) return;
-      if ((veut.an && f.id !== "an") || (veut.tjm && f.id !== "tjm")) return;
+      if ((veut.an && f.id !== "an") || (veut.tjm && f.id !== "tjm") || (veut.ca !== (f.id === "ca") && !veut.tjm && !veut.an)) return;
       out.push({t: f.titre.replace("%", fmt(v) + " €"), d: v === n ? f.desc : "Le montant le plus proche de " + fmt(n) + " €", u: f.url.replace("%", v), p: /en brut/.test(q) ? (f.id === "nb" ? 0 : 1) : 0});
     });
     return out.sort(function (a, b) { return a.p - b.p; });

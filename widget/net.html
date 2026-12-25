@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Simulateur de revenu net 2027</title>
+<link rel="canonical" href="https://combien-net.fr/">
+<style>
+*{box-sizing:border-box}
+:root{--fond:#fff;--encre:#16202b;--doux:#55616e;--bord:#8a97a5;--bande:#f1f5f8;--bleu:#1a4e8e}
+@media(prefers-color-scheme:dark){:root{--fond:#12181f;--encre:#e9edf1;--doux:#a3afbc;--bord:#6d7b8a;--bande:#1c2630;--bleu:#93bbec}}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:auto;padding:16px;border:1px solid var(--bord);border-radius:10px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--bande);border-radius:8px;border:0;margin:0 0 14px}
+.seg label{flex:1;cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:10px 4px;font-size:15px;white-space:nowrap;text-align:center;border-radius:6px;color:var(--doux);font-weight:600}
+.seg input:checked+span{background:var(--fond);color:var(--bleu);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.seg input:focus-visible+span{outline:2px solid var(--bleu)}
+label.c{display:block;font-weight:600;margin:0 0 12px}
+.c input,.c select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:inherit;color:inherit;background:var(--fond);border:1px solid var(--bord);border-radius:6px}
+.r{padding:14px 16px;background:var(--bande);border-radius:8px}
+.r p{margin:0;color:var(--doux);font-size:14px}.r strong{display:block;font-size:32px;line-height:1.25;color:var(--encre)}
+.s{margin:10px 0 0;font-size:14px;color:var(--doux)}a{color:var(--bleu)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <fieldset class="seg"><label><input type="radio" name="p" value="sal" checked><span>Salarié</span></label><label><input type="radio" name="p" value="ae"><span>Auto-entrepreneur</span></label></fieldset>
+  <label class="c"><span id="lm">Salaire brut par mois (€)</span><input id="m" type="number" inputmode="decimal" min="0" value="2500"></label>
+  <label class="c" id="cs">Statut<select id="s"><option value="nc">Non-cadre du privé</option><option value="ca">Cadre du privé</option><option value="fp">Fonctionnaire titulaire</option></select></label>
+  <label class="c" id="ca" hidden>Activité<select id="a"><option value="bicCom">Prestations de services</option><option value="bnc">Activité libérale</option><option value="vente">Vente de marchandises</option></select></label>
+  <div class="r" aria-live="polite"><p id="t">Net par mois, avant impôt</p><strong id="n"></strong><p id="d"></p></div>
+  <p class="s">Barèmes 2027, estimation. <a id="l" href="https://combien-net.fr/salaire-brut-net/" target="_blank" rel="nofollow noopener">Calcul détaillé sur combien-net.fr</a></p>
+</main>
+<script>
+/* Barèmes salariés 2027 partagés par les simulateurs. Même logique que tools/bareme.py. */
+var PAIE = {
+  smicH: 12.51, smicM: 1897.35, h35: 35 * 52 / 12, pmss: 4075,
+  vp: 0.069, vd: 0.004, aa1: 0.0315, ceg1: 0.0086, aa2: 0.0864, ceg2: 0.0108, cet: 0.0014,
+  csgD: 0.068, csgND: 0.029, apec: 0.00024, pension: 0.111, rafp: 0.05,
+  tranches: [[11855, 0], [30230, 0.11], [86438, 0.30], [185919, 0.41], [Infinity, 0.45]],
+  decote: {1: 915, 2: 1513}, decoteT: 0.4525, qfDemi: 1847, qfIsole: 4356
+};
+function assietteCsg(b) { var m = 4 * PAIE.pmss; return Math.min(b, m) * 0.9825 + Math.max(0, b - m); }
+function fiche(b, retraite, compl, apec) {
+  var a = assietteCsg(b), nd = a * PAIE.csgND, csg = a * PAIE.csgD + nd, total = retraite + compl + apec + csg;
+  return {retraite: retraite, compl: compl, apec: apec, csg: csg, total: total, net: b - total, imposable: b - total + nd};
+}
+/* Salarié du privé, cotisations légales, sans mutuelle ni prévoyance */
+function salairePrive(b, cadre) {
+  var P = PAIE, h = Math.min(b, 8 * P.pmss), t1 = Math.min(b, P.pmss), t2 = Math.max(0, h - P.pmss);
+  return fiche(b, t1 * P.vp + b * P.vd,
+    t1 * (P.aa1 + P.ceg1) + t2 * (P.aa2 + P.ceg2) + (b > P.pmss ? h * P.cet : 0),
+    cadre ? Math.min(b, 4 * P.pmss) * P.apec : 0);
+}
+/* Fonctionnaire titulaire, primes = part des primes dans le brut */
+function salaireTitulaire(b, primes) {
+  var tr = b * (1 - primes), pr = b * primes;
+  return fiche(b, tr * PAIE.pension, Math.min(pr, tr * 0.2) * PAIE.rafp, 0);
+}
+/* Brut correspondant à un net avant impôt */
+function brutDepuisNet(net, f) {
+  var lo = net, hi = net * 1.5 + 1;
+  for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2; if (f(m).net < net) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+/* Heures supplémentaires sous le plafond : la réduction de 11,31 % efface les cotisations retraite */
+function heuresSup(taux, h25, h50) {
+  var brut = taux * (h25 * 1.25 + h50 * 1.5);
+  return {brut: brut, net: brut * (1 - 0.9825 * (PAIE.csgD + PAIE.csgND))};
+}
+function baremeImpot(rni, parts) {
+  var q = rni / parts, bas = 0, tot = 0;
+  PAIE.tranches.forEach(function (t) { if (q > bas) tot += (Math.min(q, t[0]) - bas) * t[1]; bas = t[0]; });
+  return tot * parts;
+}
+function impotRevenu(rni, couple, enfants, isole) {
+  var P = PAIE, base = couple ? 2 : 1, demi = Math.min(enfants, 2) + Math.max(0, enfants - 2) * 2;
+  var iso = isole && enfants > 0 && !couple, parts = base + demi * 0.5 + (iso ? 0.5 : 0);
+  var plein = baremeImpot(rni, base), plafond = iso ? P.qfIsole + (demi - 1) * P.qfDemi : demi * P.qfDemi;
+  var brut = demi ? Math.max(baremeImpot(rni, parts), plein - plafond) : plein;
+  var dec = Math.max(0, P.decote[base] - P.decoteT * brut), net = Math.max(0, brut - dec);
+  if (net < 61) net = 0;
+  var tmi = 0, q = rni / parts, bas = 0;
+  P.tranches.forEach(function (t) { if (q > bas) tmi = t[1]; bas = t[0]; });
+  return {parts: parts, brut: brut, decote: Math.min(dec, brut), net: net, tmi: tmi};
+}
+/* Salaire annuel : plafonds régularisés sur 12 mois. statut : nc, ca ou fp */
+function salaireAnnuel(a, statut) {
+  var r = statut === "fp" ? salaireTitulaire(a / 12, 0.2) : salairePrive(a / 12, statut === "ca"), o = {};
+  for (var k in r) o[k] = r[k] * 12;
+  return o;
+}
+/* Net d'une prime versée en plus du salaire mensuel */
+function primeNette(salaire, montant, statut) {
+  if (statut === "fp") return montant * (1 - PAIE.rafp - 0.9825 * (PAIE.csgD + PAIE.csgND));
+  return salaireAnnuel(salaire * 12 + montant, statut).net - salaireAnnuel(salaire * 12, statut).net;
+}
+/* Intérim ou CDD : indemnité de fin de contrat puis congés payés */
+function precarite(base, taux, conges) {
+  var ind = base * taux, cp = (base + ind) * conges;
+  return {ind: ind, cp: cp, total: base + ind + cp};
+}
+/* Prime d'activité */
+var PA = {base: 638.28, taux: 0.5985, bonus: 240.63, min: 15};
+function paForfait(couple, enfants, isole) {
+  if (isole && enfants && !couple) return PA.base * (1.28412 + 0.42804 * enfants);
+  var k = 1 + (couple ? 0.5 : 0);
+  for (var i = 1; i <= enfants; i++) k += i >= 3 ? 0.4 : (i === 1 && !couple ? 0.5 : 0.3);
+  return PA.base * k;
+}
+function paBonus(net) {
+  var bas = 59 * PAIE.smicH, haut = 138 * PAIE.smicH;
+  return PA.bonus * Math.min(1, Math.max(0, (net - bas) / (haut - bas)));
+}
+function paLogement(n) { return (n === 1 ? 0.12 : n === 2 ? 0.24 : 0.297) * PA.base; }
+function primeActivite(revenus, couple, enfants, isole, autres, logement) {
+  var pro = revenus.reduce(function (a, b) { return a + b; }, 0), f = paForfait(couple, enfants, isole);
+  var bonus = revenus.reduce(function (a, b) { return a + paBonus(b); }, 0), log = logement ? paLogement(1 + (couple ? 1 : 0) + enfants) : 0;
+  var res = pro + autres + log, m = f + PA.taux * pro + bonus - Math.max(res, f);
+  return {forfait: f, part: PA.taux * pro, bonus: bonus, ressources: Math.max(res, f), logement: log, montant: pro > 0 && m >= PA.min ? m : 0};
+}
+/* Allocation chômage (ARE), salaire stable à temps plein */
+var ARE = {fixe: 13.18, min: 32.13, seuilCsg: 61, degr: 92.57};
+function arrondi(x) { return Math.round((x + 1e-9) * 100) / 100; }
+function allocation(salaire, primesAn) {
+  var sjr = arrondi(Math.min((salaire * 12 + primesAn) / 365, 4 * PAIE.pmss * 12 / 365));
+  var aj = arrondi(Math.min(Math.max(0.404 * sjr + ARE.fixe, 0.57 * sjr, ARE.min), 0.75 * sjr));
+  var ret = Math.min(0.03 * sjr, Math.max(0, aj - ARE.min)), ap = aj - ret, csg = Math.min(ap * 0.9825 * 0.067, Math.max(0, ap - ARE.seuilCsg));
+  return {sjr: sjr, jour: aj, netJour: ap - csg, brut: aj * 30, net: (ap - csg) * 30, retraite: ret * 30, csg: csg * 30};
+}
+function dureeChomage(mois, age, rupture) {
+  var d = Math.max(182, Math.ceil(mois * 365 / 12 * 0.75 - 1e-9));
+  return Math.min(d, rupture ? (age < 55 ? 456 : 624) : (age < 55 ? 548 : age < 57 ? 685 : 822));
+}
+if (typeof module !== "undefined") module.exports = {PAIE: PAIE, salairePrive: salairePrive, salaireTitulaire: salaireTitulaire, brutDepuisNet: brutDepuisNet, heuresSup: heuresSup, impotRevenu: impotRevenu, salaireAnnuel: salaireAnnuel, primeNette: primeNette, precarite: precarite, paForfait: paForfait, primeActivite: primeActivite, allocation: allocation, dureeChomage: dureeChomage};
+/* Barèmes micro-entrepreneur 2027 (inchangés par rapport à 2026) partagés par les simulateurs */
+var MICRO = {
+  activites: {
+    vente:   {label: "Vente de marchandises",                 cotis: 0.123, acre: {avant: 0.062, apres: 0.093}, cfp: 0.001, vl: 0.010, abatt: 0.71, plafond: 203100},
+    bicCom:  {label: "Prestations de services commerciales (BIC)", cotis: 0.212, acre: {avant: 0.106, apres: 0.159}, cfp: 0.001, vl: 0.017, abatt: 0.50, plafond: 83600},
+    bicArt:  {label: "Prestations de services artisanales (BIC)",  cotis: 0.212, acre: {avant: 0.106, apres: 0.159}, cfp: 0.003, vl: 0.017, abatt: 0.50, plafond: 83600},
+    bnc:     {label: "Activité libérale (BNC)",                cotis: 0.256, acre: {avant: 0.128, apres: 0.192}, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600},
+    cipav:   {label: "Profession libérale Cipav",              cotis: 0.232, acre: {avant: 0.134, apres: 0.174}, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600}
+  }
+};
+
+/* Taux de cotisations, avec ou sans ACRE (avant ou depuis le 1er juillet 2026) : taux publiés par l'Urssaf */
+function tauxCotis(act, acre) { var a = MICRO.activites[act]; return a.acre[acre] || a.cotis; }
+
+/* Taux global prélevé sur le chiffre d'affaires */
+function tauxGlobal(p) {
+  var a = MICRO.activites[p.act];
+  var cotis = tauxCotis(p.act, p.acre);
+  var impot = p.vl ? a.vl : (1 - a.abatt) * p.tmi;
+  return {cotis: cotis, cfp: a.cfp, impot: impot, total: cotis + a.cfp + impot};
+}
+
+/* Revenu net à partir d'un chiffre d'affaires mensuel */
+function revenuNet(p) {
+  var a = MICRO.activites[p.act], t = tauxGlobal(p);
+  var cotis = p.ca * t.cotis, cfp = p.ca * t.cfp, impot = p.ca * t.impot;
+  var net = p.ca - cotis - cfp - impot - p.frais;
+  return {cotis: cotis, cfp: cfp, impot: impot, net: net, taux: t.total,
+          caAnnuel: p.ca * 12, plafond: a.plafond, depasse: p.ca * 12 > a.plafond};
+}
+
+/* Tarif journalier nécessaire pour atteindre un revenu net mensuel */
+function tarifJour(p) {
+  var a = MICRO.activites[p.act], t = tauxGlobal(p);
+  var caAnnuel = (p.net + p.frais) * 12 / (1 - t.total);
+  var jours = p.joursSemaine * (52 - p.semainesOff);
+  var tjm = jours > 0 ? caAnnuel / jours : 0;
+  return {caAnnuel: caAnnuel, caMensuel: caAnnuel / 12, jours: jours, tjm: tjm,
+          horaire: tjm / 7, taux: t.total, plafond: a.plafond, depasse: caAnnuel > a.plafond};
+}
+
+if (typeof module !== "undefined") module.exports = {MICRO: MICRO, tauxCotis: tauxCotis, tauxGlobal: tauxGlobal, revenuNet: revenuNet, tarifJour: tarifJour};
+
+(function(){
+  var $=function(i){return document.getElementById(i)},eur=function(v){return Math.round(v).toLocaleString('fr-FR')+' €'};
+  var ae=function(){return document.querySelector('[name=p]:checked').value==='ae'};
+  function maj(){
+    var v=Math.min(1e6,Math.max(0,parseFloat($('m').value)||0)),net;
+    $('cs').hidden=ae();$('ca').hidden=!ae();$('lm').textContent=ae()?"Chiffre d'affaires par mois (€)":'Salaire brut par mois (€)';
+    if(ae())net=revenuNet({act:$('a').value,ca:v,vl:false,tmi:0,frais:0,acre:''}).net;
+    else net=($('s').value==='fp'?salaireTitulaire(v,0.2):salairePrive(v,$('s').value==='ca')).net;
+    $('t').textContent=ae()?'Reste par mois, avant impôt et frais':'Net par mois, avant impôt';
+    $('n').textContent=eur(net);$('d').textContent=eur(v-net)+' de cotisations, soit '+(v?((v-net)/v*100).toFixed(1).replace('.',','):0)+' %';
+    $('l').href='https://combien-net.fr/'+(ae()?'revenu-net-micro-entrepreneur/':'salaire-brut-net/');
+  }
+  if(/[?&]profil=ae/.test(location.search))document.querySelector('[value=ae]').checked=true;
+  document.addEventListener('input',maj);maj();
+})();
+</script>
+</body>
+</html>
