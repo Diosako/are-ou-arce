@@ -495,6 +495,8 @@ def process(path):
             groupe = next(g for _, g in RUB[r]["groupes"] if hub in g)
             tous = [p for _, g in RUB[r]["groupes"] for p in g]
             choix = [p for p in dict.fromkeys(groupe + RUB[r]["vedettes"] + tous) if p != slug][:4]
+            if r == "salarie/" and slug != "augmentation-net/" and "augmentation-net/" not in choix:  # simulateur sans autre lien entrant
+                choix.insert(2, "augmentation-net/")
             proches = ('<section class="proches">\n  <h2>Calculs proches</h2>\n  <ul class="outils-liste">\n'
                        + "\n".join(f'    <li><a href="{rel(depth, p)}"><strong>{PAGES[p][0]}</strong><span>{PAGES[p][1]}</span></a></li>' for p in choix)
                        + f'\n  </ul>\n  <p><a class="tout" href="{rel(depth, r)}">Tous les outils « {RUB[r]["nom"]} »</a></p>\n</section>\n')
