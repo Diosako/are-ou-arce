@@ -1,0 +1,38 @@
+name: Contrôle du site
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "17 5 * * 1"   # chaque lundi matin
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liens internes (bloquant)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --root-dir ${{ github.workspace }} --index-files index.html --no-progress './**/*.html'
+          fail: true
+      - name: Liens externes et partenaires (rapport)
+        if: always()
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --root-dir ${{ github.workspace }} --index-files index.html --no-progress --accept 200..=299,403,429 --max-retries 2 --exclude 'fonts\.(googleapis|gstatic)\.com' --exclude '^https://combien-net\.fr' './**/*.html'
+          fail: false
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vitesse, accessibilité et SEO
+        run: |
+          npm install --no-save --prefix /tmp/lh lighthouse@13
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 2
+          python3 tests/qualite.py --lighthouse /tmp/lh/node_modules/.bin/lighthouse

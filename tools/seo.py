@@ -359,6 +359,7 @@ def typo(html):
 
 def process(path):
     html = path.read_text(encoding="utf-8")
+    html = html.replace('<div class="wrap" role="main">', '<div class="wrap">')  # remis à la fin
     if 'http-equiv="refresh"' in html or '<div class="wrap">' not in html:
         return False
     slug = path.parent.relative_to(ROOT).as_posix() + "/"
@@ -515,6 +516,9 @@ def process(path):
             + "<div><h2>Les plus utiles</h2>" + ul([(p, PAGES[p][0]) for p in POPULAIRES]) + "</div>"
             + "<div><h2>Le site</h2>" + ul([("baremes-2027/", "Barèmes 2027"), ("integrer/", "Simulateur pour votre site"), ("a-propos/", "À propos"), ("contact/", "Contact"), ("confidentialite/", "Confidentialité et cookies")]) + "</div></div></div>")
     html = re.sub(r"</footer>\s*</div>\n?", lambda m: "</footer>\n</div>\n" + block("pied", pied) + "\n", html, count=1)
+
+    # Zone principale de la page, pour les lecteurs d'écran et les robots
+    html = html.replace('<div class="wrap">', '<div class="wrap" role="main">', 1)
 
     html = re.sub(r'(assets/)([\w-]+\.(?:css|js))(?:\?v=\w+)?(?=")', lambda m: m.group(1) + m.group(2) + "?v=" + empreinte(m.group(2)), html)
     path.write_text(typo(html), encoding="utf-8")
