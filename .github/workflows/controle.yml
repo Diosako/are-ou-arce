@@ -19,10 +19,11 @@ jobs:
           fail: true
       - name: Liens externes et partenaires (rapport)
         if: always()
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --root-dir ${{ github.workspace }} --index-files index.html --no-progress --accept 200..=299,403,429 --max-retries 2 --exclude 'fonts\.(googleapis|gstatic)\.com' --exclude '^https://combien-net\.fr' './**/*.html'
-          fail: false
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          grep -rhoE '<a [^>]*href="https?://[^"]+"' --include=index.html . | grep -oE 'https?://[^"]+' | sed 's/&amp;/\&/g' | grep -v '^https://combien-net.fr' | sort -u > /tmp/liens.txt
+          python3 tests/liens_externes.py /tmp/liens.txt
   qualite:
     runs-on: ubuntu-latest
     steps:

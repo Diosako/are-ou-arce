@@ -147,7 +147,8 @@ def write_ads_txt():
         f.unlink()
 
 
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">')
+def polices(depth):
+    return f'<link rel="preload" href="{rel(depth, "")}assets/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>'
 
 # Simulateurs où le résultat parle d'une activité indépendante : une ligne partenaire juste sous la fiche,
 # au moment où le visiteur voit son net (c'est là qu'il se demande comment se lancer).
@@ -374,7 +375,8 @@ def process(path):
     html = typo(html)
 
     # 00. Normalisations du gabarit (refonte bulletin de paie) : polices allégées, pas d'étiquette au-dessus du titre
-    html = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">', FONTS, html)
+    html = re.sub(r'<link rel="preconnect" href="https://fonts\.[^>]*>\s*', "", html)
+    html = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">', lambda m: polices(depth), html)
     html = re.sub(r'\s*<span class="tag">.*?</span>', "", html)
     if '<div class="results" aria-live="polite">' in html:
         html = put(html, "sheet", '<div class="sheet-head"><strong>Détail du calcul</strong><span>' + FICHES.get(slug, "Barèmes 2027") + '</span></div>',
