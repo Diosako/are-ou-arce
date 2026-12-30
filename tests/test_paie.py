@@ -79,5 +79,5 @@ js = src + ";console.log(JSON.stringify(" + json.dumps([[c[0], c[1]] + list(c[3:
 for c, v in zip(cas, json.loads(subprocess.check_output(["node", "-e", js]))):
     assert abs(v - C.tjm(c[0], c[2], avantages=100, frais=c[3], couple=bool(c[4]), enfants=c[5], conjoint=c[6])) < 0.01, (c[0], c[1], v)
 print("ok CDI ou freelance sur", len(cas), "cas")
-for b, l, s in ((2500, 176, 162), (3000, 212, 191), (3500, 246, 221), (4000, 279, 248), (4500, 314, 275)):  # montants écrits à la main (réponse courte, image, llms.txt)
+for b, l, s in ((2500, 176, 163), (3000, 212, 191), (3500, 246, 222), (4000, 279, 249), (4500, 314, 276)):  # montants écrits à la main (réponse courte, image, llms.txt)
     assert (round(C.tjm(b)), round(C.tjm(b, C.SER))) == (l, s), (b, C.tjm(b))

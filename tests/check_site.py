@@ -102,6 +102,6 @@ with sync_playwright() as pw:
         if not r or not r[0].endswith("/" + attendu): err.append(f"recherche {q} : {r[:1]}")
     pg.goto("http://127.0.0.1:8765/salarie/"); pg.click(".chercher"); pg.fill("dialog input", "devis"); pg.wait_for_timeout(150); pg.keyboard.press("Enter"); pg.wait_for_url("**/devis-auto-entrepreneur/")
     pg.goto("http://127.0.0.1:8765/widget/net.html"); w = pg.text_content("#n"); pg.goto("http://127.0.0.1:8765/widget/net.html?profil=ae"); w2 = pg.text_content("#n")
-    if [re.sub(r"\D", "", x) for x in (w, w2)] != ["1979", "1968"]: err.append(f"widget {w} {w2}")
+    if [re.sub(r"\D", "", x) for x in (w, w2)] != ["1979", "1965"]: err.append(f"widget {w} {w2}")
     err += js; b.close()
 print(len(pages), "pages contrôlées,", len(err), "problème(s)"); print("\n".join(err[:60]))

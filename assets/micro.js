@@ -2,7 +2,7 @@
 var MICRO = {
   activites: {
     vente:   {label: "Vente de marchandises",                 cotis: 0.123, acre: {avant: 0.062, apres: 0.093}, cfp: 0.001, vl: 0.010, abatt: 0.71, plafond: 203100},
-    bicCom:  {label: "Prestations de services commerciales (BIC)", cotis: 0.212, acre: {avant: 0.106, apres: 0.159}, cfp: 0.001, vl: 0.017, abatt: 0.50, plafond: 83600},
+    bicCom:  {label: "Prestations de services commerciales (BIC)", cotis: 0.212, acre: {avant: 0.106, apres: 0.159}, cfp: 0.002, vl: 0.017, abatt: 0.50, plafond: 83600},
     bicArt:  {label: "Prestations de services artisanales (BIC)",  cotis: 0.212, acre: {avant: 0.106, apres: 0.159}, cfp: 0.003, vl: 0.017, abatt: 0.50, plafond: 83600},
     bnc:     {label: "Activité libérale (BNC)",                cotis: 0.256, acre: {avant: 0.128, apres: 0.192}, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600},
     cipav:   {label: "Profession libérale Cipav",              cotis: 0.232, acre: {avant: 0.134, apres: 0.174}, cfp: 0.002, vl: 0.022, abatt: 0.34, plafond: 83600}

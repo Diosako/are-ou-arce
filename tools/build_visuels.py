@@ -37,13 +37,13 @@ V = [
      [("Services et libéral", "83 600 €"), ("Vente", "203 100 €"), ("TVA, services", "37 500 €"), ("TVA, vente", "85 000 €")], 0),
     ("allocation-chomage", "Combien touche-t-on au chômage ?", "Après un emploi stable à temps plein", ("Ancien brut", "Allocation nette"),
      [(eur(s) + (" (SMIC)" if s == SMIC_M else ""), eur(B.are(s)["net"])) for s in (SMIC_M, 2000, 2500, 3000, 3500)], 2),
-    ("uber-eats-urssaf-2027", "Uber Eats : combien après l'Urssaf ?", "Le virement reçu, sans ACRE", ("Courses", "Virement"), [(eur(c), eur(c * .787)) for c in (100, 200, 300, 500, 800)], 2),
+    ("uber-eats-urssaf-2027", "Uber Eats : combien après l'Urssaf ?", "Le virement reçu, sans ACRE", ("Courses", "Virement"), [(eur(c), eur(c * .786)) for c in (100, 200, 300, 500, 800)], 2),
     ("prime-brut-net", "1 000 € de prime brute, combien en net ?", "Salarié du privé, avant impôt", ("Prime brute", "Prime nette"), [(eur(m), eur(B.prime(2500, m))) for m in (500, 1000, 1500, 2000, 3000)], 1),
     ("malt-urssaf-2027", "Freelance sur Malt : combien recevrez-vous ?", "Après 10 % de commission et cotisations, en libéral", ("Mission", "Virement"), [(eur(m), eur(m * .642)) for m in (1500, 2000, 3000, 4500, 6000)], 1),
     ("salaire-interim-net", "Intérim : 13 € de l'heure, combien par mois ?", "35 heures, IFM et congés payés compris", ("Taux horaire", "Net par mois"),
      [(("SMIC" if t == B.SMIC_H else eur(t)) + "", eur(interim(t))) for t in (B.SMIC_H, 13, 14, 15, 16)], 1),
     ("are-ou-arce", "ARCE : quel capital pour lancer votre activité ?", "Montant brut après un licenciement, versé en deux fois", ("Ancien brut", "Capital"), [(eur(s) + (" (SMIC)" if s == SMIC_M else ""), eur(arce(s))) for s in (SMIC_M, 2000, 2500, 3000, 3500)], 2),
-    ("revenu-net-micro-entrepreneur", "3 000 € encaissés : combien gardez-vous ?", "Auto-entrepreneur, avant impôt et frais", ("Activité", "Il vous reste"), [("Vente", eur(3000 * .876)), ("Services", eur(3000 * .787)), ("Libéral", eur(3000 * .742))], 1),
+    ("revenu-net-micro-entrepreneur", "3 000 € encaissés : combien gardez-vous ?", "Auto-entrepreneur, avant impôt et frais", ("Activité", "Il vous reste"), [("Vente", eur(3000 * .876)), ("Services", eur(3000 * .786)), ("Libéral", eur(3000 * .742))], 1),
 ]
 PARTAGE = V + [
     ("cdi-ou-freelance", "CDI ou freelance : quel tarif pour vivre pareil ?", "Personne seule en libéral, 180 jours facturés, après impôt", ("Brut en CDI", "Tarif par jour"), [("2 500 €", "176 €"), ("3 000 €", "212 €"), ("3 500 €", "246 €"), ("4 000 €", "279 €"), ("4 500 €", "314 €")], 1),

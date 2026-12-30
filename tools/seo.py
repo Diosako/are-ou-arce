@@ -216,7 +216,7 @@ ANSWERS = {
     "plafond-auto-entrepreneur/": ("Quel est le plafond de chiffre d'affaires en 2027 ?",
          "<p><strong>83 600 € par an</strong> pour les services et les activités libérales, <strong>203 100 €</strong> pour la vente, la restauration et l'hôtellerie. La première année, le plafond se calcule au prorata des jours d'activité. Le statut n'est perdu qu'après deux années de suite au-dessus.</p>"),
     "uber-eats-urssaf-2027/": ("Combien reste-t-il après l'Urssaf chez Uber Eats ?",
-         "<p>Il reste <strong>78,7 % de vos courses</strong> : la plateforme retient 21,2 % de cotisations et 0,1 % de formation. Pour 300 € de courses, le virement est de <strong>236 €</strong>, ou 252 € avec l'ACRE obtenue depuis juillet 2026. Vos frais (essence, vélo, téléphone) restent à votre charge.</p>"),
+         "<p>Il reste <strong>78,6 % de vos courses</strong> : la plateforme retient 21,2 % de cotisations et 0,2 % de formation. Pour 300 € de courses, le virement est de <strong>236 €</strong>, ou 252 € avec l'ACRE obtenue depuis juillet 2026. Vos frais (essence, vélo, téléphone) restent à votre charge.</p>"),
     "malt-urssaf-2027/": ("Combien reçoit un freelance Malt après l'Urssaf ?",
          "<p>En activité libérale avec 10 % de commission, il reste <strong>64,2 % du montant payé par le client</strong>. Pour une mission à 2 000 € : 200 € de commission, 516 € de cotisations et formation, donc un virement de <strong>1 284 €</strong>. Les cotisations portent sur les 2 000 €, commission comprise.</p>"),
     "brut-annuel/": ("Comment calculer le net mensuel d'un salaire annuel ?",
@@ -232,7 +232,7 @@ ANSWERS = {
     "allocation-chomage/": ("Combien touche-t-on au chômage ?",
          "<p>L'allocation brute vaut au moins <strong>57 % du salaire brut</strong>, un peu plus pour les petits salaires. Après un emploi stable à temps plein : environ <strong>1 095 € net par mois après un SMIC</strong>, 1 332 € après 2 500 € brut et 1 830 € après 3 500 € brut.</p>"),
     "salaire-auto-entrepreneur/": ('Quel salaire net pour un auto-entrepreneur ?',
-         "<p>Le salaire net d'un auto-entrepreneur correspond à son chiffre d'affaires moins les cotisations (12,4 % en vente, 21,3 % en services, 25,8 % en libéral, formation professionnelle comprise). Pour 3 000 € encaissés par mois, il reste avant impôt <strong>2 628 € en vente</strong>, <strong>2 361 € en services</strong> et <strong>2 226 € en libéral</strong>. Le salaire net maximum, au plafond du régime, tourne autour de <strong>5 480 € par mois en services</strong> et <strong>5 170 € en libéral</strong>.</p>"),
+         "<p>Le salaire net d'un auto-entrepreneur correspond à son chiffre d'affaires moins les cotisations (12,4 % en vente, 21,4 % en services, 25,8 % en libéral, formation professionnelle comprise). Pour 3 000 € encaissés par mois, il reste avant impôt <strong>2 628 € en vente</strong>, <strong>2 358 € en services</strong> et <strong>2 226 € en libéral</strong>. Le salaire net maximum, au plafond du régime, tourne autour de <strong>5 476 € par mois en services</strong> et <strong>5 170 € en libéral</strong>.</p>"),
     "are-ou-arce/": ("ARE ou ARCE : laquelle choisir ?",
          "<p><strong>L'ARCE</strong> vous verse en capital 60 % de vos droits au chômage restants (moins 3 % de participation aux retraites complémentaires), en deux fois : à la création puis six mois plus tard. Pour 2 500 € brut par mois, cela fait environ 14 900 € après un licenciement et 12 400 € après une rupture conventionnelle. "
          "<strong>Le maintien de l'ARE</strong> continue de vous verser votre allocation chaque mois, réduite de 70 % de votre revenu (chiffre d'affaires après abattement). "
@@ -240,10 +240,10 @@ ANSWERS = {
     "revenu-net-micro-entrepreneur/": ("Combien reste-t-il net à un micro-entrepreneur en 2027 ?",
          "<p>Après cotisations sociales, formation professionnelle et versement libératoire, un micro-entrepreneur garde environ <strong>72 % de son chiffre d'affaires en activité libérale</strong>, <strong>77 % en prestation de services</strong> et <strong>87 % en vente de marchandises</strong>, avant ses frais professionnels.</p>"
          "<table class=\"answer-table\"><thead><tr><th>Activité</th><th>Prélèvements</th><th>Net pour 1 000 € encaissés</th></tr></thead><tbody>"
-         "<tr><td>Libéral (BNC)</td><td>28 %</td><td>720 €</td></tr><tr><td>Services (BIC)</td><td>23 %</td><td>770 €</td></tr><tr><td>Vente</td><td>13,4 %</td><td>866 €</td></tr></tbody></table>"),
+         "<tr><td>Libéral (BNC)</td><td>28 %</td><td>720 €</td></tr><tr><td>Services (BIC)</td><td>23,1 %</td><td>769 €</td></tr><tr><td>Vente</td><td>13,4 %</td><td>866 €</td></tr></tbody></table>"),
     "tarif-journalier-freelance/": ("Comment calculer son tarif journalier (TJM) en freelance ?",
          "<p><strong>TJM = (revenu net mensuel visé + frais mensuels) × 12 ÷ (1 − taux de prélèvement) ÷ nombre de jours facturés par an.</strong> "
-         "Exemple : pour toucher 2 000 € net par mois en prestation de services (23 % de prélèvements avec versement libératoire) sur 180 jours facturés, il faut 31 169 € de chiffre d'affaires, soit <strong>environ 173 € par jour</strong>.</p>"
+         "Exemple : pour toucher 2 000 € net par mois en prestation de services (23,1 % de prélèvements avec versement libératoire) sur 180 jours facturés, il faut 31 209 € de chiffre d'affaires, soit <strong>environ 173 € par jour</strong>.</p>"
          "<div class=\"table-wrap\"><table class=\"answer-table\"><caption>TJM minimum selon le net visé (180 jours facturés par an, versement libératoire, sans frais)</caption>"
          "<thead><tr><th>Net visé par mois</th><th>Prestation de services (BIC)</th><th>Activité libérale (BNC)</th></tr></thead><tbody>"
          "<tr><td>1 500 €</td><td>130 €</td><td>139 €</td></tr>"
@@ -279,7 +279,7 @@ ANSWERS = {
          "<p><strong>Non, une offre bancaire « pro » n'est pas obligatoire.</strong> Un <strong>compte dédié</strong> à l'activité (qui peut être un second compte personnel) devient obligatoire quand le chiffre d'affaires dépasse <strong>10 000 € pendant 2 années civiles consécutives</strong>. "
          "Pour une activité commerciale (vente, achat-revente), le compte dédié est obligatoire dès le départ.</p>"),
     "net/": ("Combien reste-t-il net selon le chiffre d'affaires ?",
-         "<p>Pour <strong>1 000 € de chiffre d'affaires mensuel</strong>, un micro-entrepreneur garde environ <strong>720 € en activité libérale</strong>, <strong>770 € en prestation de services</strong> et <strong>866 € en vente de marchandises</strong>, après cotisations, formation et versement libératoire (barèmes 2027). Les tableaux ci-dessous donnent le résultat de 500 € à 7 000 € par mois.</p>"),
+         "<p>Pour <strong>1 000 € de chiffre d'affaires mensuel</strong>, un micro-entrepreneur garde environ <strong>720 € en activité libérale</strong>, <strong>769 € en prestation de services</strong> et <strong>866 € en vente de marchandises</strong>, après cotisations, formation et versement libératoire (barèmes 2027). Les tableaux ci-dessous donnent le résultat de 500 € à 7 000 € par mois.</p>"),
 }
 
 

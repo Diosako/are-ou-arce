@@ -57,13 +57,14 @@
     <div class="field" id="tmiField">
       <label for="tmi">Votre tranche d'imposition</label>
       <select id="tmi">
+        <option value="auto" selected>Calcul automatique : une personne seule, sans autre revenu</option>
         <option value="0">0 % (non imposable)</option>
-        <option value="0.11" selected>11 %</option>
+        <option value="0.11">11 %</option>
         <option value="0.30">30 %</option>
         <option value="0.41">41 %</option>
         <option value="0.45">45 %</option>
       </select>
-      <span class="hint">Sans versement libératoire, l'impôt est estimé sur votre chiffre d'affaires après abattement.</span>
+      <span class="hint">Vous avez un salaire ou un conjoint ? Choisissez la tranche de votre foyer : elle s'applique alors à tout votre chiffre d'affaires après abattement.</span>
     </div>
     <div class="field">
       <label for="frais">Frais professionnels mensuels (€)</label>
@@ -103,13 +104,13 @@
 <!--seo:corps--><div class="corps"><nav class="sommaire" aria-label="Sur cette page"><p>Sur cette page</p><a href="#s-1">Les taux utilisés</a><a href="#s-2">Les outils pour gérer votre micro-entreprise</a></nav><div class="contenu"><!--/seo:corps-->
 <!--seo:answer--><section class="answer" aria-label="Réponse courte">
   <h2>Combien <span class="nb">reste-t-il</span> net à un <span class="nb">micro-entrepreneur</span> en 2027 ?</h2>
-  <p>Après cotisations sociales, formation professionnelle et versement libératoire, un micro-entrepreneur garde environ <strong>72 % de son chiffre d'affaires en activité libérale</strong>, <strong>77 % en prestation de services</strong> et <strong>87 % en vente de marchandises</strong>, avant ses frais professionnels.</p><table class="answer-table"><thead><tr><th>Activité</th><th>Prélèvements</th><th>Net pour 1 000 € encaissés</th></tr></thead><tbody><tr><td>Libéral (BNC)</td><td>28 %</td><td>720 €</td></tr><tr><td>Services (BIC)</td><td>23 %</td><td>770 €</td></tr><tr><td>Vente</td><td>13,4 %</td><td>866 €</td></tr></tbody></table>
+  <p>Après cotisations sociales, formation professionnelle et versement libératoire, un micro-entrepreneur garde environ <strong>72 % de son chiffre d'affaires en activité libérale</strong>, <strong>77 % en prestation de services</strong> et <strong>87 % en vente de marchandises</strong>, avant ses frais professionnels.</p><table class="answer-table"><thead><tr><th>Activité</th><th>Prélèvements</th><th>Net pour 1 000 € encaissés</th></tr></thead><tbody><tr><td>Libéral (BNC)</td><td>28 %</td><td>720 €</td></tr><tr><td>Services (BIC)</td><td>23,1 %</td><td>769 €</td></tr><tr><td>Vente</td><td>13,4 %</td><td>866 €</td></tr></tbody></table>
 </section><!--/seo:answer-->
 <section>
   <h2 id="s-1">Les taux utilisés</h2>
   <ol class="steps">
     <li><strong>Cotisations sociales 2027.</strong> 12,3 % pour la vente, 21,2 % pour les services BIC, 25,6 % pour les activités libérales, 23,2 % pour les professions relevant de la Cipav.</li>
-    <li><strong>Formation professionnelle.</strong> 0,1 % pour les commerçants, 0,3 % pour les artisans, 0,2 % pour les libéraux.</li>
+    <li><strong>Formation professionnelle.</strong> 0,1 % pour la vente, 0,2 % pour les services commerciaux et les libéraux, 0,3 % pour les artisans.</li>
     <li><strong>Versement libératoire.</strong> 1 % en vente, 1,7 % en services BIC, 2,2 % en libéral, prélevés sur le chiffre d'affaires.</li>
     <li><strong><a href="../acre-auto-entrepreneur/">ACRE</a>.</strong> Pour une création depuis le 1<sup>er</sup> juillet 2026, les cotisations de la première année sont réduites de 25 %. Avant cette date, la réduction était de 50 %.</li>
     <li><strong><a href="../plafond-auto-entrepreneur/">Plafonds 2027</a>.</strong> 203 100 € de chiffre d'affaires annuel en vente, 83 600 € en services et en libéral.</li>
@@ -149,7 +150,8 @@
 </div>
 <!--seo:pied--><div class="pied"><div class="in"><div class="mot"><a class="brand" href="../">combien-<b>net</b>.fr</a><p>Site indépendant, sans lien avec l'administration. Estimations indicatives, calculées dans votre navigateur.</p></div><div><h2>Rubriques</h2><ul><li><a href="../salarie/">Salarié</a></li><li><a href="../auto-entrepreneur/">Auto-entrepreneur</a></li><li><a href="../facturation/">Factures et TVA</a></li><li><a href="../freelance/">Freelance</a></li><li><a href="../aides-chomage/">Aides et chômage</a></li></ul></div><div><h2>Les plus utiles</h2><ul><li><a href="../salaire-brut-net/">Salaire brut en net</a></li><li><a href="../net-en-brut/">Net en brut</a></li><li><a href="../revenu-net-micro-entrepreneur/">Revenu net micro-entrepreneur</a></li><li><a href="../facture-auto-entrepreneur/">Facture gratuite</a></li><li><a href="../prime-activite/">Prime d'activité 2027</a></li><li><a href="../allocation-chomage/">Allocation chômage</a></li></ul></div><div><h2>Le site</h2><ul><li><a href="../baremes-2027/">Barèmes 2027</a></li><li><a href="../integrer/">Simulateur pour votre site</a></li><li><a href="../a-propos/">À propos</a></li><li><a href="../contact/">Contact</a></li><li><a href="../confidentialite/">Confidentialité et cookies</a></li></ul></div></div></div><!--/seo:pied-->
 
-<script src="../assets/micro.js?v=54f66e17"></script>
+<script src="../assets/paie.js?v=7f7f2fb2"></script>
+<script src="../assets/micro.js?v=94d97a5d"></script>
 <script>
 var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 var pct=new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1});
@@ -159,6 +161,10 @@ function render(){
   var vl=$('vl').checked;
   $('tmiField').style.display=vl?'none':'flex';
   var p={ca:num('ca'),act:$('act').value,acre:$('acre').value,vl:vl,tmi:parseFloat($('tmi').value),frais:num('frais')};
+  if($('tmi').value==='auto'){
+    var imposable=p.ca*12*(1-MICRO.activites[p.act].abatt);
+    p.tmi=imposable?impotRevenu(imposable,false,0,false).net/imposable:0;
+  }
   var r=revenuNet(p);
   $('net').textContent=eur.format(r.net);
   $('netAn').textContent=eur.format(r.net*12)+' par an';

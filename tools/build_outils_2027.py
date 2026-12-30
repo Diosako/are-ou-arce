@@ -438,7 +438,7 @@ def guide():
 
 <section>
   <h2>Votre net ne change pas</h2>
-  <p>Les taux de cotisations restent ceux de 2026 : 12,3 % pour la vente, 21,2 % pour les prestations de services BIC, 25,6 % pour les activités libérales et 23,2 % pour les professions de la Cipav. Pour {eur(2000)} encaissés dans le mois, il reste toujours {eur(2000 * .742)} en libéral, {eur(2000 * .787)} en services et {eur(2000 * .876)} en vente, avant impôt et avant vos frais.</p>
+  <p>Les taux de cotisations restent ceux de 2026 : 12,3 % pour la vente, 21,2 % pour les prestations de services BIC, 25,6 % pour les activités libérales et 23,2 % pour les professions de la Cipav. Pour {eur(2000)} encaissés dans le mois, il reste toujours {eur(2000 * .742)} en libéral, {eur(2000 * .786)} en services et {eur(2000 * .876)} en vente, avant impôt et avant vos frais.</p>
   <p>Vous créez votre activité ? <a href="../acre-auto-entrepreneur/">L'ACRE</a> réduit vos cotisations de 25 % la première année, et <a href="../plafond-auto-entrepreneur/">votre plafond</a> se calcule au prorata.</p>
   <p><a href="../revenu-net-micro-entrepreneur/">Calculer votre revenu net</a> ou <a href="../net/">voir les tableaux par chiffre d'affaires</a>.</p>
 </section>

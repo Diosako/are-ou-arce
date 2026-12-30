@@ -8,7 +8,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 ACTS = {
     "activite-liberale": dict(nom="activité libérale", art="à l'activité libérale", court="libéral (BNC)", cotis=0.256, cfp=0.002, vl=0.022, abatt=0.34, plafond=83600,
                               tva=37500, tva_maj=41250, impot_cat="BNC (bénéfices non commerciaux)"),
-    "prestation-de-services": dict(nom="prestation de services", art="à la prestation de services", court="services (BIC)", cotis=0.212, cfp=0.001, vl=0.017, abatt=0.50, plafond=83600,
+    "prestation-de-services": dict(nom="prestation de services", art="à la prestation de services", court="services (BIC)", cotis=0.212, cfp=0.002, vl=0.017, abatt=0.50, plafond=83600,
                                    tva=37500, tva_maj=41250, impot_cat="BIC (bénéfices industriels et commerciaux)"),
     "vente": dict(nom="vente de marchandises", art="à la vente de marchandises", court="vente", cotis=0.123, cfp=0.001, vl=0.010, abatt=0.71, plafond=203100,
                   tva=85000, tva_maj=93500, impot_cat="BIC (bénéfices industriels et commerciaux)"),
@@ -23,7 +23,7 @@ PROFILS = {
     ),
     "prestation-de-services": dict(
         qui="Ce barème concerne les prestations commerciales et artisanales : plombiers, électriciens, coiffeurs, chauffeurs VTC, livreurs, réparateurs, agents de nettoyage, déménageurs.",
-        specif="Les cotisations sociales prennent 21,2 % du chiffre d'affaires et l'abattement fiscal est de 50 %, plus favorable qu'en libéral. La contribution à la formation professionnelle affichée ici (0,1 %) est celle des commerçants ; un artisan inscrit au répertoire des métiers paie 0,3 %, soit quelques euros de plus par mois.",
+        specif="Les cotisations sociales prennent 21,2 % du chiffre d'affaires et l'abattement fiscal est de 50 %, plus favorable qu'en libéral. La contribution à la formation professionnelle affichée ici (0,2 %) est celle des services commerciaux ; un artisan inscrit au répertoire des métiers paie 0,3 %, soit quelques euros de plus par mois.",
         conseil="Ces métiers ont souvent des frais réels (véhicule, carburant, outillage, produits) qui ne sont pas déductibles en micro-entreprise. Retirez-les du net affiché pour connaître ce qui vous reste vraiment.",
     ),
     "vente": dict(
